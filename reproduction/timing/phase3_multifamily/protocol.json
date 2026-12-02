@@ -1,0 +1,67 @@
+{
+  "adam_lr": 0.001,
+  "base_implementation_sha256": {
+    "dataset.py": "208af319cb3cbfdf0d93bd59ae981477925cd2e73d94a8ceeb649ae0a753c6dd",
+    "evaluate.py": "060ced6fc7fe6138caeee79fef8d14fb91e1455b876518239427471347c69d8c",
+    "layout_cache.py": "d5dbd59f3d9e54ba1b43cf21d426c971fd0a2bcccf215482459219a669ebe86c",
+    "model.py": "1be118904bcaf1906f194cab956432d77155a6d76a8e690531f0e90b221ed127",
+    "phase3a_verify.py": "7e0ef4798792a3d2e324c987de36a7a074e4f7bcd7694fdf775e79c929baab80",
+    "routing_context.py": "2282da17c8d9b39ae94657936173f8779eb5ed1a4205964d1098d3c2f38e7e05",
+    "runtime.py": "e52485544228c1b058eed25c629e9e61dce97b2bd359451141e36a6f925c2bb1",
+    "stages.py": "60f75cad6bb5cf3bb547ba586129632a704803ad8863b8d4fd19fcd4056e7f7b",
+    "train.py": "524d5f7596eb17ab55001048d3ac149397fa93d65883c71de7d5e5c90ab10aaf"
+  },
+  "bidirectional_layers_B_to_D": 2,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 42026,
+  "checkpoint_order": "minimum val Huber followed by earliest epoch",
+  "device": "CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1",
+  "edge_chunk": 32768,
+  "epochs": 15,
+  "hard_subset_quantile": 0.9,
+  "head": "383281f9f7eca0f037d511a24749dca6cdd74837",
+  "held_out_groups": {
+    "secondary_test_layouts": 58,
+    "test": 35,
+    "val": 48
+  },
+  "huber_delta": 1.0,
+  "keep_finite_zeros": true,
+  "max_abs_metric_difference": 1e-06,
+  "paired_layout_method": "average the three paired seed differences per layout before resampling",
+  "place_groups": {
+    "B": "graph_only",
+    "D_all": "conditioner"
+  },
+  "registered_at_utc": "2026-12-02T06:11:32.187210+00:00",
+  "route_groups": {
+    "A": "geometry_mlp",
+    "B": "graph_only",
+    "C": "raw_raster",
+    "D_all": "conditioner",
+    "D_c64": "conditioner",
+    "D_shuffled": "conditioner"
+  },
+  "seed_spread": "sample standard deviation",
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "selection_seed": 42,
+  "sensitivity_groups": {
+    "B_all58": "B",
+    "D_all58": "D_all"
+  },
+  "sensitivity_seed": 42,
+  "sensitivity_test_sha256": "fff25752b2fca63c2773625a0c381b39f59fab3360b204a56b6ffbf8ddfce0cd",
+  "target_transform": "log1p(delay_ns / median_positive_valid_training_delay)",
+  "test_sha256": "ee41ca77b0abcbe9a644cd3c24b0984db261fbe2b4cff627f21780e4eb7fb708",
+  "training_groups_by_family": {
+    "RISCY": 85,
+    "RISCY-FPU": 85,
+    "zero-riscy": 86
+  },
+  "val_sha256": "6b4d60d383737aac2ead5926bda24c04e4c042db6269d2afed127e5b574ec1ac",
+  "width": 64
+}

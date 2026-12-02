@@ -1,0 +1,397 @@
+{
+  "first_snapshot_utc": "2026-12-02T06:57:16.264065+00:00",
+  "gpu0_other": 0,
+  "gpu0_ours": 0,
+  "gpu0_uuid": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+  "gpu1_uuid": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea",
+  "jobs": {
+    "1902156": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/cache/conditioner.log",
+      "observations": 70,
+      "peak_mib": 824
+    },
+    "1902980": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/A/train.log",
+      "observations": 96,
+      "peak_mib": 934
+    },
+    "1903672": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/A/test.log",
+      "observations": 64,
+      "peak_mib": 970
+    },
+    "1904100": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/B/train.log",
+      "observations": 139,
+      "peak_mib": 5934
+    },
+    "1904957": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/B/test.log",
+      "observations": 37,
+      "peak_mib": 6202
+    },
+    "1905175": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/C/train.log",
+      "observations": 166,
+      "peak_mib": 5976
+    },
+    "1906170": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/C/test.log",
+      "observations": 43,
+      "peak_mib": 6210
+    },
+    "1906531": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/D_c64/train.log",
+      "observations": 210,
+      "peak_mib": 5032
+    },
+    "1907832": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/D_c64/test.log",
+      "observations": 40,
+      "peak_mib": 6210
+    },
+    "1908068": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/D_all/train.log",
+      "observations": 555,
+      "peak_mib": 9358
+    },
+    "1911632": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/D_all/test.log",
+      "observations": 51,
+      "peak_mib": 8210
+    },
+    "1911928": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/route/D_shuffled/test.log",
+      "observations": 53,
+      "peak_mib": 8160
+    },
+    "1912298": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/place/B/train.log",
+      "observations": 167,
+      "peak_mib": 5892
+    },
+    "1913767": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/place/B/test.log",
+      "observations": 87,
+      "peak_mib": 4048
+    },
+    "1914324": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/place/D_all/train.log",
+      "observations": 559,
+      "peak_mib": 9336
+    },
+    "1917967": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/17/place/D_all/test.log",
+      "observations": 56,
+      "peak_mib": 7466
+    },
+    "1918632": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/A/train.log",
+      "observations": 70,
+      "peak_mib": 934
+    },
+    "1919185": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/A/test.log",
+      "observations": 35,
+      "peak_mib": 970
+    },
+    "1919393": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/B/train.log",
+      "observations": 141,
+      "peak_mib": 5934
+    },
+    "1920258": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/B/test.log",
+      "observations": 37,
+      "peak_mib": 6202
+    },
+    "1920480": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/C/train.log",
+      "observations": 163,
+      "peak_mib": 5976
+    },
+    "1921792": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/C/test.log",
+      "observations": 38,
+      "peak_mib": 6210
+    },
+    "1922016": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/D_c64/train.log",
+      "observations": 209,
+      "peak_mib": 5032
+    },
+    "1923308": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/D_c64/test.log",
+      "observations": 40,
+      "peak_mib": 6210
+    },
+    "1923544": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/D_all/train.log",
+      "observations": 554,
+      "peak_mib": 9362
+    },
+    "1927023": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/D_all/test.log",
+      "observations": 51,
+      "peak_mib": 8210
+    },
+    "1927385": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/D_shuffled/test.log",
+      "observations": 52,
+      "peak_mib": 8160
+    },
+    "1927678": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/place/B/train.log",
+      "observations": 134,
+      "peak_mib": 5890
+    },
+    "1928598": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/place/B/test.log",
+      "observations": 37,
+      "peak_mib": 4048
+    },
+    "1928817": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/place/D_all/train.log",
+      "observations": 552,
+      "peak_mib": 9330
+    },
+    "1932063": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/place/D_all/test.log",
+      "observations": 51,
+      "peak_mib": 7466
+    },
+    "1932355": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/B_all58/test.log",
+      "observations": 80,
+      "peak_mib": 6202
+    },
+    "1933086": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/42/route/D_all58/test.log",
+      "observations": 92,
+      "peak_mib": 8160
+    },
+    "1933654": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/A/train.log",
+      "observations": 72,
+      "peak_mib": 934
+    },
+    "1934210": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/A/test.log",
+      "observations": 36,
+      "peak_mib": 970
+    },
+    "1934415": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/B/train.log",
+      "observations": 135,
+      "peak_mib": 5182
+    },
+    "1935235": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/B/test.log",
+      "observations": 37,
+      "peak_mib": 6202
+    },
+    "1935529": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/C/train.log",
+      "observations": 167,
+      "peak_mib": 5182
+    },
+    "1936523": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/C/test.log",
+      "observations": 38,
+      "peak_mib": 6210
+    },
+    "1936748": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/D_c64/train.log",
+      "observations": 216,
+      "peak_mib": 5002
+    },
+    "1938356": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/D_c64/test.log",
+      "observations": 41,
+      "peak_mib": 6210
+    },
+    "1938599": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/D_all/train.log",
+      "observations": 560,
+      "peak_mib": 8800
+    },
+    "1942232": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/D_all/test.log",
+      "observations": 51,
+      "peak_mib": 8210
+    },
+    "1942528": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/route/D_shuffled/test.log",
+      "observations": 52,
+      "peak_mib": 8160
+    },
+    "1942894": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/place/B/train.log",
+      "observations": 135,
+      "peak_mib": 4760
+    },
+    "1943732": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/place/B/test.log",
+      "observations": 36,
+      "peak_mib": 4048
+    },
+    "1943942": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/place/D_all/train.log",
+      "observations": 555,
+      "peak_mib": 8794
+    },
+    "1947563": {
+      "gpu_uuids": [
+        "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      ],
+      "log": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_multifamily/runs/2026/place/D_all/test.log",
+      "observations": 50,
+      "peak_mib": 7466
+    }
+  },
+  "last_snapshot_utc": "2026-12-02T09:06:50.488182+00:00",
+  "maximum_snapshot_gap_seconds": 1.282003,
+  "peak_job_memory_mib": 9362,
+  "snapshots": 7178
+}

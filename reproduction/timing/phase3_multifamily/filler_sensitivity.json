@@ -1,0 +1,267 @@
+{
+  "d_all_group_mae_wins": 3,
+  "group_count": 35,
+  "group_deltas": {
+    "mae_ps": {
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_1": 0.08402269804468698,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_2": 0.18287862005387012,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_4": 0.1813306981824585,
+      "nvdla-small_freq_200_mp_1_fpu_55_fpa_1.0_p_4": 0.2119438923041157,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_1": 0.11953253403220465,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4": 0.06710892598455676,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_1": 0.10241434154793971,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_2": 0.24998416797925227,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_4": 0.03796000636940988,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_1": 0.14222754951463834,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2": 0.09683292208046446,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_4": 0.19507752279159796,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_1": -0.06253591498602962,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_2": 0.12000666782544656,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_4": 0.15724093617108537,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_1": 0.17960799482232748,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_2": 0.14347563895050186,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_4": 0.2963523743342771,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_1": -0.04631112289395656,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_2": -0.0792108390270414,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_4": 0.10107228079403541,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_1": 0.06552798798623893,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_2": 0.14680497918034252,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_4": 0.18845989223532555,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_1": 0.04447646101603642,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_2": 0.15292942572902835,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_4": 0.1378743437362937,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_1": 0.062184917528048445,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_2": 0.13783387839202632,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_4": 0.2332146194930793,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_1": 0.12771280542239083,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_4": 0.1621313249016314,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_1": 0.07166827677953158,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_2": 0.03318096995023634,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_4": 0.25075765885289325
+    },
+    "r2": {
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_1": 0.0017036020920093708,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_2": -0.010730790028936399,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_4": -0.008104072862943346,
+      "nvdla-small_freq_200_mp_1_fpu_55_fpa_1.0_p_4": -0.01972633172132854,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_1": 0.0028181198624339654,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4": 0.0007445155640490864,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_1": 0.004154257811499362,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_2": -0.013246530203788742,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_4": 0.015796539805696064,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_1": -0.004521744295978181,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2": -0.003001994446286238,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_4": -0.016317539616209964,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_1": 0.0141676339051503,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_2": -0.013055968142654528,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_4": -0.018595215510352037,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_1": -0.01483729747184559,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_2": -0.011366104095964946,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_4": -0.03479237218994469,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_1": 0.015076131943265403,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_2": 0.019772554322585623,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_4": -0.0019748389756630846,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_1": 0.008331113182502903,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_2": -0.003177748477239728,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_4": -0.011953157241898493,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_1": 0.01115227995311563,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_2": -0.005311347543936806,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_4": -0.003978946473213729,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_1": 0.004565597539603838,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_2": -0.0032163923707551056,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_4": -0.015653572416034822,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_1": -0.0017666568371765834,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_4": -0.005682689224930648,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_1": 0.004658353529699233,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_2": 0.009405259974991198,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_4": -0.014036383935054464
+    },
+    "rmse_ps": {
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_1": -0.054808578148314524,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_2": 0.3460246387009036,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_4": 0.2591752703336745,
+      "nvdla-small_freq_200_mp_1_fpu_55_fpa_1.0_p_4": 0.608698560265502,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_1": -0.08808239402232232,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4": -0.023339064266689746,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_1": -0.12831138168623113,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_2": 0.4137644654606589,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_4": -0.4905731570526086,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_1": 0.13857425410527924,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2": 0.09299567123369101,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_4": 0.50881849336632,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_1": -0.45440192889554964,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_2": 0.40465458471343396,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_4": 0.5980109815477945,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_1": 0.47045122755628555,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_2": 0.35102716619111973,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_4": 1.0815618908069595,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_1": -0.48954789305673785,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_2": -0.6245801781843561,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_4": 0.06224865606453989,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_1": -0.2589845465226652,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_2": 0.09786709772374635,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_4": 0.36710692011520507,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_1": -0.3451460146906058,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_2": 0.16405637501877735,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_4": 0.11898995799639778,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_1": -0.14358460563195763,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_2": 0.10206966134403572,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_4": 0.4819152358913392,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_1": 0.05413006334221393,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_4": 0.17593685831776185,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_1": -0.14365025097934492,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_2": -0.2833902981345524,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_4": 0.42490077075801125
+    },
+    "top1_recall": {
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_1": -0.017361567802183342,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_2": -0.04154614777806992,
+      "nvdla-small_freq_200_mp_1_fpu_50_fpa_1.0_p_4": -0.10054025563315327,
+      "nvdla-small_freq_200_mp_1_fpu_55_fpa_1.0_p_4": -0.10186645636172448,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_1": 0.034183006535947746,
+      "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4": -0.02398644244557424,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_1": 0.023728145129485956,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_2": -0.009476177941563524,
+      "nvdla-small_freq_200_mp_1_fpu_65_fpa_1.0_p_4": -0.010669125395152745,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_1": -0.04791528788881538,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2": 0.01713642980018526,
+      "nvdla-small_freq_200_mp_2_fpu_60_fpa_1.0_p_4": -0.018707033315706,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_1": -0.03671421024828314,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_2": -0.03186566177442812,
+      "nvdla-small_freq_500_mp_1_fpu_50_fpa_1.0_p_4": -0.08591178406846611,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_1": -0.07346128391793516,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_2": -0.027193330686780426,
+      "nvdla-small_freq_500_mp_1_fpu_55_fpa_1.0_p_4": -0.09848886532343581,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_1": -0.029792574976879427,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_2": -0.015934937847130404,
+      "nvdla-small_freq_500_mp_1_fpu_60_fpa_1.0_p_4": -0.002450655715988903,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_1": 0.0063349610663851474,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_2": -0.019566367001586482,
+      "nvdla-small_freq_500_mp_1_fpu_65_fpa_1.0_p_4": -0.029761904761904767,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_1": 0.02667460947842204,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_2": -0.0482758620689655,
+      "nvdla-small_freq_500_mp_2_fpu_50_fpa_1.0_p_4": -0.011393746687864303,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_1": 0.03245033112582779,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_2": -0.026500596263416,
+      "nvdla-small_freq_500_mp_2_fpu_55_fpa_1.0_p_4": -0.056645024513051534,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_1": -0.03100263852242746,
+      "nvdla-small_freq_500_mp_2_fpu_60_fpa_1.0_p_4": -0.0062673175880723075,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_1": -0.013762074897446075,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_2": 0.04189796457837691,
+      "nvdla-small_freq_500_mp_2_fpu_65_fpa_1.0_p_4": 0.032838983050847426
+    }
+  },
+  "metrics": {
+    "all58_equal_group": {
+      "mae_ps": {
+        "B": 6.395695381147513,
+        "D_all": 6.518431650749768,
+        "D_all - B": 0.12273626960225581
+      },
+      "r2": {
+        "B": 0.7076979158223375,
+        "D_all": 0.7041921519767509,
+        "D_all - B": -0.0035057638455866513
+      },
+      "rmse_ps": {
+        "B": 18.287053296760664,
+        "D_all": 18.395469825605854,
+        "D_all - B": 0.10841652884518993
+      },
+      "top1_recall": {
+        "B": 0.4151671400186315,
+        "D_all": 0.3922581999997593,
+        "D_all - B": -0.02290894001887217
+      }
+    },
+    "all58_equal_layout": {
+      "mae_ps": {
+        "B": 6.398618564238678,
+        "D_all": 6.525680234165322,
+        "D_all - B": 0.12706166992664425
+      },
+      "r2": {
+        "B": 0.7079694490727996,
+        "D_all": 0.7036912518398453,
+        "D_all - B": -0.004278197232954306
+      },
+      "rmse_ps": {
+        "B": 18.291724418212354,
+        "D_all": 18.424298122743195,
+        "D_all - B": 0.1325737045308415
+      },
+      "top1_recall": {
+        "B": 0.41712896567349367,
+        "D_all": 0.39295896059099056,
+        "D_all - B": -0.02417000508250311
+      }
+    },
+    "all58_micro": {
+      "mae_ps": {
+        "B": 6.398880207409689,
+        "D_all": 6.525937168424618,
+        "D_all - B": 0.12705696101492947
+      },
+      "r2": {
+        "B": 0.7075697286592195,
+        "D_all": 0.7033873570813338,
+        "D_all - B": -0.004182371577885702
+      },
+      "rmse_ps": {
+        "B": 18.309665094006718,
+        "D_all": 18.440133730160923,
+        "D_all - B": 0.13046863615420534
+      },
+      "top1_recall": {
+        "B": 0.4170699836548487,
+        "D_all": 0.39290511161598457,
+        "D_all - B": -0.024164872038864138
+      }
+    },
+    "primary35_equal_group": {
+      "mae_ps": {
+        "B": 6.395238006610746,
+        "D_all": 6.51787299152875,
+        "D_all - B": 0.12263498491800462
+      },
+      "r2": {
+        "B": 0.7077754206218104,
+        "D_all": 0.7042941440375539,
+        "D_all - B": -0.003481276584256565
+      },
+      "rmse_ps": {
+        "B": 18.282589373958853,
+        "D_all": 18.390300470208423,
+        "D_all - B": 0.1077110962495702
+      },
+      "top1_recall": {
+        "B": 0.4153013925938428,
+        "D_all": 0.39224157884475963,
+        "D_all - B": -0.02305981374908317
+      }
+    },
+    "primary35_micro": {
+      "mae_ps": {
+        "B": 6.395479466953209,
+        "D_all": 6.518091662951595,
+        "D_all - B": 0.12261219599838569
+      },
+      "r2": {
+        "B": 0.7073146053289987,
+        "D_all": 0.7039293708509268,
+        "D_all - B": -0.00338523447807193
+      },
+      "rmse_ps": {
+        "B": 18.302520210777917,
+        "D_all": 18.40806049030088,
+        "D_all - B": 0.10554027952296252
+      },
+      "top1_recall": {
+        "B": 0.41523726172916814,
+        "D_all": 0.3921806803049565,
+        "D_all - B": -0.02305658142421163
+      }
+    }
+  },
+  "pair_count": 23
+}

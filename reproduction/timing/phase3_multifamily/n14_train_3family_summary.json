@@ -1,0 +1,725 @@
+{
+  "assembly_wall_seconds": 1022.3514742889674,
+  "download": {
+    "objects": {
+      "RISCY-FPU-part-aa": {
+        "bytes": 21474836480,
+        "sha256": "9ab40ddfda31bf07743a4506336aacd4096f4f2033dd06a31500b3ef55020285",
+        "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-FPU-part-aa"
+      },
+      "RISCY-FPU-part-ab": {
+        "bytes": 21474836480,
+        "sha256": "3b0799abc30ac36e4675114cb2e27b6a2b48145c7abb00cffa8f28cf9b4994d3",
+        "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-FPU-part-ab"
+      },
+      "RISCY-FPU-part-ac": {
+        "bytes": 18438555829,
+        "sha256": "3c71179601302255e0474e350eeedbbf55061e31fbcfee222f8c45d51f829423",
+        "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-FPU-part-ac"
+      },
+      "RISCY-part-aa": {
+        "bytes": 21474836480,
+        "sha256": "11d722ae6fd9c94048f9a6c13a722b198950c96815d4dbe019e35c91120305fa",
+        "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-part-aa"
+      },
+      "RISCY-part-ab": {
+        "bytes": 21474836480,
+        "sha256": "0d969ff24c08cbaba68845c0f1e101e2d401cf2907e6d4d90162c37bf604f155",
+        "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-part-ab"
+      },
+      "RISCY-part-ac": {
+        "bytes": 1091600212,
+        "sha256": "b49863ecb1c0b09cd792b181f85fd0ea235a077c6dc1b12f638837033bef578b",
+        "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-part-ac"
+      }
+    },
+    "revision": "df74f33e302f927bf0548dc0d7936ca43b634f2a",
+    "wall_seconds": 2446.3751831479603
+  },
+  "families": {
+    "RISCY": {
+      "archive_objects": {
+        "RISCY-part-aa": {
+          "bytes": 21474836480,
+          "sha256": "11d722ae6fd9c94048f9a6c13a722b198950c96815d4dbe019e35c91120305fa",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-part-aa"
+        },
+        "RISCY-part-ab": {
+          "bytes": 21474836480,
+          "sha256": "0d969ff24c08cbaba68845c0f1e101e2d401cf2907e6d4d90162c37bf604f155",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-part-ab"
+        },
+        "RISCY-part-ac": {
+          "bytes": 1091600212,
+          "sha256": "b49863ecb1c0b09cd792b181f85fd0ea235a077c6dc1b12f638837033bef578b",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-part-ac"
+        }
+      },
+      "archive_only": 0,
+      "assembly_wall_seconds": 385.64809919393156,
+      "audit_reused_from_phase3a": false,
+      "audit_wall_seconds": 364.2757347129518,
+      "by_filler": {
+        "fi_ap": {
+          "all_stages_complete": 1728,
+          "archive_present": 1728,
+          "complete_with_congestion_input": 1470,
+          "complete_with_local_input": 0,
+          "congestion_and_drc_inputs": 1379,
+          "congestion_input": 1470,
+          "congestion_label": 1600,
+          "cts_complete": 1728,
+          "cts_net_edges": 1728,
+          "cts_nodes": 1728,
+          "drc_input": 1607,
+          "drc_label": 1585,
+          "eligible": 1470,
+          "eligible_groups": 1470,
+          "local_congestion_input": 0,
+          "pin_positions": 1728,
+          "place_complete": 1728,
+          "place_net_edges": 1728,
+          "place_nodes": 1728,
+          "place_route_with_local_input": 0,
+          "route_complete": 1728,
+          "route_net_edges": 1728,
+          "route_nodes": 1728,
+          "split_row": 1728,
+          "total_ids": 1728
+        },
+        "fi_ar": {
+          "all_stages_complete": 1728,
+          "archive_present": 1728,
+          "complete_with_congestion_input": 1477,
+          "complete_with_local_input": 0,
+          "congestion_and_drc_inputs": 1345,
+          "congestion_input": 1477,
+          "congestion_label": 1614,
+          "cts_complete": 1728,
+          "cts_net_edges": 1728,
+          "cts_nodes": 1728,
+          "drc_input": 1572,
+          "drc_label": 1612,
+          "eligible": 1477,
+          "eligible_groups": 1477,
+          "local_congestion_input": 0,
+          "pin_positions": 1728,
+          "place_complete": 1728,
+          "place_net_edges": 1728,
+          "place_nodes": 1728,
+          "place_route_with_local_input": 0,
+          "route_complete": 1728,
+          "route_net_edges": 1728,
+          "route_nodes": 1728,
+          "split_row": 1728,
+          "total_ids": 1728
+        }
+      },
+      "eligible_group_marginals": {
+        "fpa": {
+          "1.0": 557,
+          "1.5": 564,
+          "2.0": 566
+        },
+        "fpu": {
+          "50": 280,
+          "55": 285,
+          "60": 276,
+          "65": 282,
+          "70": 284,
+          "75": 280
+        },
+        "freq": {
+          "200": 564,
+          "50": 561,
+          "500": 562
+        },
+        "mp": {
+          "1": 423,
+          "2": 426,
+          "3": 423,
+          "4": 415
+        },
+        "p": {
+          "0": 206,
+          "1": 212,
+          "2": 210,
+          "3": 210,
+          "4": 209,
+          "5": 212,
+          "6": 215,
+          "7": 213
+        }
+      },
+      "extracted_layouts": 85,
+      "extracted_timing_bytes": 1184108930,
+      "extraction_wall_seconds": 385.0374779140111,
+      "family": "RISCY",
+      "gzip_and_tar_eof_verified": true,
+      "layout_count": 85,
+      "members": 24203,
+      "newly_transferred_raster_bytes": 245115520,
+      "npz_members": 24192,
+      "ordered_parts": [
+        "RISCY-part-aa",
+        "RISCY-part-ab",
+        "RISCY-part-ac"
+      ],
+      "overall": {
+        "all_stages_complete": 3456,
+        "archive_present": 3456,
+        "complete_with_congestion_input": 2947,
+        "complete_with_local_input": 0,
+        "congestion_and_drc_inputs": 2724,
+        "congestion_input": 2947,
+        "congestion_label": 3214,
+        "cts_complete": 3456,
+        "cts_net_edges": 3456,
+        "cts_nodes": 3456,
+        "drc_input": 3179,
+        "drc_label": 3197,
+        "eligible": 2947,
+        "eligible_groups": 1687,
+        "local_congestion_input": 0,
+        "pin_positions": 3456,
+        "place_complete": 3456,
+        "place_net_edges": 3456,
+        "place_nodes": 3456,
+        "place_route_with_local_input": 0,
+        "route_complete": 3456,
+        "route_net_edges": 3456,
+        "route_nodes": 3456,
+        "split_row": 3456,
+        "total_ids": 3456
+      },
+      "raster_transfer_wall_seconds": 105.44175912404899,
+      "reused_layouts": 0,
+      "selected": 85,
+      "selected_fillers": {
+        "fi_ap": 11,
+        "fi_ar": 74
+      },
+      "selected_marginals": {
+        "fpa": {
+          "1.0": 28,
+          "1.5": 28,
+          "2.0": 29
+        },
+        "fpu": {
+          "50": 14,
+          "55": 15,
+          "60": 14,
+          "65": 14,
+          "70": 14,
+          "75": 14
+        },
+        "freq": {
+          "200": 29,
+          "50": 28,
+          "500": 28
+        },
+        "mp": {
+          "1": 21,
+          "2": 22,
+          "3": 21,
+          "4": 21
+        },
+        "p": {
+          "0": 10,
+          "1": 11,
+          "2": 10,
+          "3": 11,
+          "4": 10,
+          "5": 11,
+          "6": 11,
+          "7": 11
+        }
+      },
+      "selected_raster_bytes": 245115520,
+      "split": "train",
+      "split_joined": {
+        "all_stages_complete": 3456,
+        "archive_present": 3456,
+        "complete_with_congestion_input": 2947,
+        "complete_with_local_input": 0,
+        "congestion_and_drc_inputs": 2724,
+        "congestion_input": 2947,
+        "congestion_label": 3214,
+        "cts_complete": 3456,
+        "cts_net_edges": 3456,
+        "cts_nodes": 3456,
+        "drc_input": 3179,
+        "drc_label": 3197,
+        "eligible": 2947,
+        "eligible_groups": 1687,
+        "local_congestion_input": 0,
+        "pin_positions": 3456,
+        "place_complete": 3456,
+        "place_net_edges": 3456,
+        "place_nodes": 3456,
+        "place_route_with_local_input": 0,
+        "route_complete": 3456,
+        "route_net_edges": 3456,
+        "route_nodes": 3456,
+        "split_row": 3456,
+        "total_ids": 3456
+      },
+      "split_only": 0
+    },
+    "RISCY-FPU": {
+      "archive_objects": {
+        "RISCY-FPU-part-aa": {
+          "bytes": 21474836480,
+          "sha256": "9ab40ddfda31bf07743a4506336aacd4096f4f2033dd06a31500b3ef55020285",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-FPU-part-aa"
+        },
+        "RISCY-FPU-part-ab": {
+          "bytes": 21474836480,
+          "sha256": "3b0799abc30ac36e4675114cb2e27b6a2b48145c7abb00cffa8f28cf9b4994d3",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-FPU-part-ab"
+        },
+        "RISCY-FPU-part-ac": {
+          "bytes": 18438555829,
+          "sha256": "3c71179601302255e0474e350eeedbbf55061e31fbcfee222f8c45d51f829423",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/RISCY-FPU-part-ac"
+        }
+      },
+      "archive_only": 0,
+      "assembly_wall_seconds": 522.1019981110003,
+      "audit_reused_from_phase3a": false,
+      "audit_wall_seconds": 498.8737358340295,
+      "by_filler": {
+        "fi_ap": {
+          "all_stages_complete": 1728,
+          "archive_present": 1728,
+          "complete_with_congestion_input": 1489,
+          "complete_with_local_input": 0,
+          "congestion_and_drc_inputs": 1386,
+          "congestion_input": 1489,
+          "congestion_label": 1599,
+          "cts_complete": 1728,
+          "cts_net_edges": 1728,
+          "cts_nodes": 1728,
+          "drc_input": 1594,
+          "drc_label": 1597,
+          "eligible": 1489,
+          "eligible_groups": 1489,
+          "local_congestion_input": 0,
+          "pin_positions": 1728,
+          "place_complete": 1728,
+          "place_net_edges": 1728,
+          "place_nodes": 1728,
+          "place_route_with_local_input": 0,
+          "route_complete": 1728,
+          "route_net_edges": 1728,
+          "route_nodes": 1728,
+          "split_row": 1728,
+          "total_ids": 1728
+        },
+        "fi_ar": {
+          "all_stages_complete": 1728,
+          "archive_present": 1728,
+          "complete_with_congestion_input": 1494,
+          "complete_with_local_input": 0,
+          "congestion_and_drc_inputs": 1392,
+          "congestion_input": 1494,
+          "congestion_label": 1603,
+          "cts_complete": 1728,
+          "cts_net_edges": 1728,
+          "cts_nodes": 1728,
+          "drc_input": 1604,
+          "drc_label": 1601,
+          "eligible": 1494,
+          "eligible_groups": 1494,
+          "local_congestion_input": 0,
+          "pin_positions": 1728,
+          "place_complete": 1728,
+          "place_net_edges": 1728,
+          "place_nodes": 1728,
+          "place_route_with_local_input": 0,
+          "route_complete": 1728,
+          "route_net_edges": 1728,
+          "route_nodes": 1728,
+          "split_row": 1728,
+          "total_ids": 1728
+        }
+      },
+      "eligible_group_marginals": {
+        "fpa": {
+          "1.0": 564,
+          "1.5": 565,
+          "2.0": 571
+        },
+        "fpu": {
+          "50": 280,
+          "55": 285,
+          "60": 285,
+          "65": 282,
+          "70": 283,
+          "75": 285
+        },
+        "freq": {
+          "200": 563,
+          "50": 567,
+          "500": 570
+        },
+        "mp": {
+          "1": 422,
+          "2": 423,
+          "3": 428,
+          "4": 427
+        },
+        "p": {
+          "0": 211,
+          "1": 214,
+          "2": 213,
+          "3": 212,
+          "4": 214,
+          "5": 210,
+          "6": 210,
+          "7": 216
+        }
+      },
+      "extracted_layouts": 85,
+      "extracted_timing_bytes": 1662105253,
+      "extraction_wall_seconds": 521.7736711780308,
+      "family": "RISCY-FPU",
+      "gzip_and_tar_eof_verified": true,
+      "layout_count": 85,
+      "members": 24203,
+      "newly_transferred_raster_bytes": 245115520,
+      "npz_members": 24192,
+      "ordered_parts": [
+        "RISCY-FPU-part-aa",
+        "RISCY-FPU-part-ab",
+        "RISCY-FPU-part-ac"
+      ],
+      "overall": {
+        "all_stages_complete": 3456,
+        "archive_present": 3456,
+        "complete_with_congestion_input": 2983,
+        "complete_with_local_input": 0,
+        "congestion_and_drc_inputs": 2778,
+        "congestion_input": 2983,
+        "congestion_label": 3202,
+        "cts_complete": 3456,
+        "cts_net_edges": 3456,
+        "cts_nodes": 3456,
+        "drc_input": 3198,
+        "drc_label": 3198,
+        "eligible": 2983,
+        "eligible_groups": 1700,
+        "local_congestion_input": 0,
+        "pin_positions": 3456,
+        "place_complete": 3456,
+        "place_net_edges": 3456,
+        "place_nodes": 3456,
+        "place_route_with_local_input": 0,
+        "route_complete": 3456,
+        "route_net_edges": 3456,
+        "route_nodes": 3456,
+        "split_row": 3456,
+        "total_ids": 3456
+      },
+      "raster_transfer_wall_seconds": 83.51040984899737,
+      "reused_layouts": 0,
+      "selected": 85,
+      "selected_fillers": {
+        "fi_ap": 10,
+        "fi_ar": 75
+      },
+      "selected_marginals": {
+        "fpa": {
+          "1.0": 28,
+          "1.5": 28,
+          "2.0": 29
+        },
+        "fpu": {
+          "50": 14,
+          "55": 14,
+          "60": 15,
+          "65": 14,
+          "70": 14,
+          "75": 14
+        },
+        "freq": {
+          "200": 28,
+          "50": 28,
+          "500": 29
+        },
+        "mp": {
+          "1": 21,
+          "2": 21,
+          "3": 22,
+          "4": 21
+        },
+        "p": {
+          "0": 10,
+          "1": 11,
+          "2": 11,
+          "3": 11,
+          "4": 11,
+          "5": 10,
+          "6": 10,
+          "7": 11
+        }
+      },
+      "selected_raster_bytes": 245115520,
+      "split": "train",
+      "split_joined": {
+        "all_stages_complete": 3456,
+        "archive_present": 3456,
+        "complete_with_congestion_input": 2983,
+        "complete_with_local_input": 0,
+        "congestion_and_drc_inputs": 2778,
+        "congestion_input": 2983,
+        "congestion_label": 3202,
+        "cts_complete": 3456,
+        "cts_net_edges": 3456,
+        "cts_nodes": 3456,
+        "drc_input": 3198,
+        "drc_label": 3198,
+        "eligible": 2983,
+        "eligible_groups": 1700,
+        "local_congestion_input": 0,
+        "pin_positions": 3456,
+        "place_complete": 3456,
+        "place_net_edges": 3456,
+        "place_nodes": 3456,
+        "place_route_with_local_input": 0,
+        "route_complete": 3456,
+        "route_net_edges": 3456,
+        "route_nodes": 3456,
+        "split_row": 3456,
+        "total_ids": 3456
+      },
+      "split_only": 0
+    },
+    "zero-riscy": {
+      "archive_objects": {
+        "zero-riscy-part-aa": {
+          "bytes": 21474836480,
+          "sha256": "2f7d7324d455f301fae816c97ee325c00c2eda24383216a2f82d41a1706f52aa",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/zero-riscy-part-aa"
+        },
+        "zero-riscy-part-ab": {
+          "bytes": 12445607917,
+          "sha256": "8afe51f743f134bf1f52439bdf9080d1ab6ef550cffd013c6c2ae9b2cd3c30ef",
+          "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/zero-riscy-part-ab"
+        }
+      },
+      "archive_only": 0,
+      "assembly_wall_seconds": 0.0002624660264700651,
+      "audit_reused_from_phase3a": true,
+      "audit_wall_seconds": 277.5545287709683,
+      "by_filler": {
+        "fi_ap": {
+          "all_stages_complete": 1728,
+          "archive_present": 1728,
+          "complete_with_congestion_input": 1473,
+          "complete_with_local_input": 0,
+          "congestion_and_drc_inputs": 1375,
+          "congestion_input": 1473,
+          "congestion_label": 1583,
+          "cts_complete": 1728,
+          "cts_net_edges": 1728,
+          "cts_nodes": 1728,
+          "drc_input": 1599,
+          "drc_label": 1615,
+          "eligible": 1473,
+          "eligible_groups": 1473,
+          "local_congestion_input": 0,
+          "pin_positions": 1728,
+          "place_complete": 1728,
+          "place_net_edges": 1728,
+          "place_nodes": 1728,
+          "place_route_with_local_input": 0,
+          "route_complete": 1728,
+          "route_net_edges": 1728,
+          "route_nodes": 1728,
+          "split_row": 1728,
+          "total_ids": 1728
+        },
+        "fi_ar": {
+          "all_stages_complete": 1728,
+          "archive_present": 1728,
+          "complete_with_congestion_input": 1497,
+          "complete_with_local_input": 0,
+          "congestion_and_drc_inputs": 1414,
+          "congestion_input": 1497,
+          "congestion_label": 1604,
+          "cts_complete": 1728,
+          "cts_net_edges": 1728,
+          "cts_nodes": 1728,
+          "drc_input": 1622,
+          "drc_label": 1604,
+          "eligible": 1497,
+          "eligible_groups": 1497,
+          "local_congestion_input": 0,
+          "pin_positions": 1728,
+          "place_complete": 1728,
+          "place_net_edges": 1728,
+          "place_nodes": 1728,
+          "place_route_with_local_input": 0,
+          "route_complete": 1728,
+          "route_net_edges": 1728,
+          "route_nodes": 1728,
+          "split_row": 1728,
+          "total_ids": 1728
+        }
+      },
+      "eligible_group_marginals": {
+        "fpa": {
+          "1.0": 567,
+          "1.5": 563,
+          "2.0": 563
+        },
+        "fpu": {
+          "50": 282,
+          "55": 284,
+          "60": 281,
+          "65": 282,
+          "70": 282,
+          "75": 282
+        },
+        "freq": {
+          "200": 560,
+          "50": 566,
+          "500": 567
+        },
+        "mp": {
+          "1": 422,
+          "2": 425,
+          "3": 425,
+          "4": 421
+        },
+        "p": {
+          "0": 215,
+          "1": 213,
+          "2": 211,
+          "3": 211,
+          "4": 210,
+          "5": 213,
+          "6": 209,
+          "7": 211
+        }
+      },
+      "extracted_layouts": 0,
+      "extracted_timing_bytes": 0,
+      "extraction_wall_seconds": 0,
+      "family": "zero-riscy",
+      "gzip_and_tar_eof_verified": true,
+      "layout_count": 86,
+      "members": 24203,
+      "newly_transferred_raster_bytes": 0,
+      "npz_members": 24192,
+      "ordered_parts": [
+        "zero-riscy-part-aa",
+        "zero-riscy-part-ab"
+      ],
+      "overall": {
+        "all_stages_complete": 3456,
+        "archive_present": 3456,
+        "complete_with_congestion_input": 2970,
+        "complete_with_local_input": 0,
+        "congestion_and_drc_inputs": 2789,
+        "congestion_input": 2970,
+        "congestion_label": 3187,
+        "cts_complete": 3456,
+        "cts_net_edges": 3456,
+        "cts_nodes": 3456,
+        "drc_input": 3221,
+        "drc_label": 3219,
+        "eligible": 2970,
+        "eligible_groups": 1693,
+        "local_congestion_input": 0,
+        "pin_positions": 3456,
+        "place_complete": 3456,
+        "place_net_edges": 3456,
+        "place_nodes": 3456,
+        "place_route_with_local_input": 0,
+        "route_complete": 3456,
+        "route_net_edges": 3456,
+        "route_nodes": 3456,
+        "split_row": 3456,
+        "total_ids": 3456
+      },
+      "raster_transfer_wall_seconds": 0,
+      "reused_layouts": 86,
+      "selected": 86,
+      "selected_fillers": {
+        "fi_ap": 10,
+        "fi_ar": 76
+      },
+      "selected_marginals": {
+        "fpa": {
+          "1.0": 29,
+          "1.5": 29,
+          "2.0": 28
+        },
+        "fpu": {
+          "50": 14,
+          "55": 15,
+          "60": 14,
+          "65": 15,
+          "70": 14,
+          "75": 14
+        },
+        "freq": {
+          "200": 28,
+          "50": 29,
+          "500": 29
+        },
+        "mp": {
+          "1": 21,
+          "2": 22,
+          "3": 22,
+          "4": 21
+        },
+        "p": {
+          "0": 11,
+          "1": 11,
+          "2": 11,
+          "3": 11,
+          "4": 10,
+          "5": 11,
+          "6": 10,
+          "7": 11
+        }
+      },
+      "selected_raster_bytes": 247999232,
+      "split": "train",
+      "split_joined": {
+        "all_stages_complete": 3456,
+        "archive_present": 3456,
+        "complete_with_congestion_input": 2970,
+        "complete_with_local_input": 0,
+        "congestion_and_drc_inputs": 2789,
+        "congestion_input": 2970,
+        "congestion_label": 3187,
+        "cts_complete": 3456,
+        "cts_net_edges": 3456,
+        "cts_nodes": 3456,
+        "drc_input": 3221,
+        "drc_label": 3219,
+        "eligible": 2970,
+        "eligible_groups": 1693,
+        "local_congestion_input": 0,
+        "pin_positions": 3456,
+        "place_complete": 3456,
+        "place_net_edges": 3456,
+        "place_nodes": 3456,
+        "place_route_with_local_input": 0,
+        "route_complete": 3456,
+        "route_net_edges": 3456,
+        "route_nodes": 3456,
+        "split_row": 3456,
+        "total_ids": 3456
+      },
+      "split_only": 0
+    }
+  },
+  "sampling": "proportional marginal stratification across freq, mp, fpu, fpa and p",
+  "sampling_seed": 42,
+  "training_groups": 256
+}

@@ -1,4 +1,4 @@
-"""Frozen CLDRoute congestion context and coordinate-aware arc sampling."""
+"""CLDRoute congestion maps and coordinate-aware arc sampling."""
 
 from dataclasses import dataclass
 import hashlib
@@ -11,10 +11,11 @@ import torch
 from torch.nn import functional as F
 
 from ..ldm_control.models import MultiScaleConditioner
-from .runtime import Profile, sha256
+from .runtime import Profile, phase3b_read_only, sha256
 from .layout_cache import file_identity
 
-SCALES = ("raw", "c64", "c32", "c16")
+SCALES = ("raw", "c64", "c32", "c16", "gen")
+CONDITIONER_SCALES = SCALES[1:4]
 CONGESTION_DROP = {"n14": (), "n28": (6,)}
 CONTEXT_MODELS = ("raw_raster", "conditioner")
 POOL_FEATURES = 6  # driver, sink, two statistics for each of the two L paths
@@ -42,9 +43,9 @@ def conditioner_state(checkpoint):
 
 
 class ConditionerExtractor:
-    """Instantiate only the official ControlNet conditioner, with frozen fp32 weights."""
+    """Load official fp32 weights and optionally retain only the live c64 branch."""
 
-    def __init__(self, path, node, device):
+    def __init__(self, path, node, device, *, live=False, state_dict=None):
         self.drop_channels = CONGESTION_DROP[node]
         ckpt = torch.load(path, map_location="cpu", weights_only=True)
         if (ckpt["task"] != "Congestion" or ckpt["proj_type"] != "multiscale_controlnet"
@@ -58,16 +59,27 @@ class ConditionerExtractor:
         if averaged:
             model.load_state_dict(averaged, strict=True)
         self.weight_source = "ema.cond" if averaged else "conditioner"
-        self.model = model.to(device).eval().requires_grad_(False)
+        self.live = live
+        if live:
+            if not averaged:
+                raise ValueError("Fine-tuning requires the official EMA conditioner weights")
+            del model.encoder.stage2, model.encoder.stage3, model.zero32, model.zero16
+        if state_dict is not None:
+            model.load_state_dict(state_dict, strict=True)
+        self.model = model.to(device).eval().requires_grad_(live)
         self.base = int(ckpt["base_channels"])
         self.device = device
 
-    @torch.inference_mode()
     def extract(self, raw):
-        """Accept already preprocessed NCHW, returning raw and all residuals."""
+        """Accept already preprocessed NCHW and compute the active residuals."""
         raw = raw.to(self.device, dtype=torch.float32)
-        with torch.autocast(device_type=torch.device(self.device).type, enabled=False):
-            return {"raw": raw, **dict(zip(SCALES[1:], self.model(raw)))}
+        with (torch.set_grad_enabled(self.live and torch.is_grad_enabled()),
+              torch.autocast(device_type=torch.device(self.device).type, enabled=False)):
+            if self.live:
+                encoder = self.model.encoder
+                x = encoder.chan_attn(F.silu(encoder.in_norm(encoder.in_conv(raw))))
+                return {"raw": raw, "c64": self.model.zero64(encoder.stage1(x))}
+            return {"raw": raw, **dict(zip(CONDITIONER_SCALES, self.model(raw)))}
 
 
 @dataclass(frozen=True)
@@ -117,9 +129,12 @@ class ArcSpatialSampler:
     frame: GridFrame
     points: int = 7
 
-    @torch.no_grad()
-    def sample(self, driver, sink):
+    def sample(self, driver, sink, requires_grad=False):
         """Pool one edge chunk. Order per scale: driver, sink, L1 mean/max, L2 mean/max."""
+        with torch.set_grad_enabled(requires_grad and torch.is_grad_enabled()):
+            return self._pool(driver, sink)
+
+    def _pool(self, driver, sink):
         if self.points < 2:
             raise ValueError("Need at least two points per L-path segment")
         t = torch.linspace(0, 1, self.points, device=driver.device, dtype=driver.dtype)[None, :, None]
@@ -151,6 +166,9 @@ def add_context_arguments(parser):
     parser.add_argument("--context_scales", help="Comma-separated scales, default raw or c64")
     parser.add_argument("--context_checkpoint", type=Path, help="Congestion ControlNet .pt or its directory")
     parser.add_argument("--context_cache_dir", type=Path, default=DEFAULT_CACHE)
+    parser.add_argument("--gen_cache_dir", type=Path, help="Directory containing the generated congestion maps")
+    parser.add_argument("--finetune_conditioner", action="store_true",
+                        help="Use the live N14 EMA c64 conditioner and train its parameters")
     parser.add_argument("--cache_context_in_memory", action="store_true",
                         help="Reuse already loaded maps and verified input identities within a run")
     parser.add_argument("--context_points", type=int, help="Points per L-path segment, default 7")
@@ -158,9 +176,12 @@ def add_context_arguments(parser):
                         help="Apply a deterministic spatial roll to every scale of a layout")
 
 
-def make_context(args, model_name, rows, device, profile, saved=None):
+def make_context(args, model_name, rows, device, profile, saved=None, conditioner_state_dict=None):
+    finetune = getattr(args, "finetune_conditioner", False) or bool(
+        conditioner_state_dict is not None or (saved and saved.get("finetune_conditioner")))
     if model_name not in CONTEXT_MODELS:
-        if any((args.context_scales, args.context_checkpoint, args.context_points, args.shuffle_context)):
+        if any((args.context_scales, args.context_checkpoint, args.context_points, args.shuffle_context,
+                getattr(args, "gen_cache_dir", None), finetune)):
             raise ValueError("Context flags require raw_raster or conditioner")
         return None
     nodes = {row["node"].lower() for row in rows}
@@ -171,8 +192,20 @@ def make_context(args, model_name, rows, device, profile, saved=None):
               else tuple(saved["scales"]) if saved else ("raw",) if model_name == "raw_raster" else ("c64",))
     if model_name == "raw_raster" and scales != ("raw",):
         raise ValueError("raw_raster uses the raw scale")
-    if model_name == "conditioner" and not set(scales).intersection(SCALES[1:]):
+    selected_conditioner_scales = set(scales).intersection(CONDITIONER_SCALES)
+    if model_name == "conditioner" and not selected_conditioner_scales:
         raise ValueError("conditioner requires at least one conditioner scale")
+    if finetune and (node != "n14" or selected_conditioner_scales != {"c64"}):
+        raise ValueError("Fine-tuning requires N14 and c64 without c32 or c16")
+    gen_directory = getattr(args, "gen_cache_dir", None)
+    if "gen" in scales:
+        from .export_maps import DEFAULT_GEN_CACHE
+        if gen_directory is None:
+            gen_directory = Path(saved["gen_cache_dir"]) if saved else DEFAULT_GEN_CACHE
+        if node != "n14":
+            raise ValueError("Generated congestion maps are available for N14")
+    elif gen_directory is not None:
+        raise ValueError("--gen_cache_dir requires the gen scale")
     points = args.context_points if args.context_points is not None else saved["points"] if saved else 7
     shuffle = args.shuffle_context if args.shuffle_context is not None else saved["shuffle"] if saved else False
     if points < 2:
@@ -187,9 +220,12 @@ def make_context(args, model_name, rows, device, profile, saved=None):
     elif path is not None:
         raise ValueError("raw_raster uses preprocessing without a checkpoint")
     context = LayoutContext(node, scales, path, args.context_cache_dir, points, shuffle,
-                            device, profile, getattr(args, 'cache_context_in_memory', False))
+                            device, profile, getattr(args, "cache_context_in_memory", False),
+                            gen_directory=gen_directory, finetune=finetune,
+                            conditioner_state_dict=conditioner_state_dict)
     if saved and any(context.config[key] != saved[key] for key in
-                     ("node", "scales", "checkpoint_sha256", "preprocess_tag", "points", "base")):
+                     ("node", "scales", "checkpoint_sha256", "preprocess_tag", "points", "base",
+                      "scale_dims", "gen_provenance") if key in saved):
         raise ValueError("Evaluation context configuration differs from the training checkpoint")
     return context
 
@@ -198,14 +234,16 @@ class LayoutContext:
     """Manage validated per-layout disk caches and construct chunk samplers."""
 
     def __init__(self, node, scales, checkpoint, cache_dir, points, shuffle, device, profile: Profile,
-                 keep_in_memory=False):
+                 keep_in_memory=False, *, gen_directory=None, finetune=False, conditioner_state_dict=None):
         self.device = device
         self.profile = profile
         self.cache_dir = cache_dir
         self.drop_channels = CONGESTION_DROP[node]
         self.extractor = None
         self.inputs = {}
-        self.keep_in_memory = keep_in_memory
+        self.keep_in_memory = keep_in_memory and not finetune
+        self.finetune = finetune
+        self.gen_directory = gen_directory
         self.ready = {}
         self.cache_files = {}
         base = 128
@@ -230,8 +268,38 @@ class LayoutContext:
             "preprocess_tag": f"{node}-cong-latentdataset-fp32-keep-order-v1",
             "base": base,
         }
-        self.channels = dict(zip(SCALES, (11 - len(self.drop_channels), base, 2 * base, 4 * base)))
-        self.dim = POOL_FEATURES * sum(self.channels[scale] for scale in scales)
+        self.channels = dict(zip(SCALES, (11 - len(self.drop_channels), base, 2 * base, 4 * base, 2)))
+        self.scale_dims = [(scale, POOL_FEATURES * self.channels[scale]) for scale in scales]
+        self.dim = sum(dim for _, dim in self.scale_dims)
+        self.config.update(scale_dims=[list(item) for item in self.scale_dims], finetune_conditioner=finetune)
+        if gen_directory is not None:
+            from .export_maps import SAMPLER_TAG
+            summary = json.loads((gen_directory / "gen_cong_summary.json").read_text(encoding="utf-8"))
+            if summary["sampler_tag"] != SAMPLER_TAG or summary["equivalence"]["max_abs_diff"] > 1e-6:
+                raise ValueError(f"{gen_directory}: unexpected or unverified sampler")
+            self.config.update(gen_cache_dir=str(gen_directory.resolve()),
+                               gen_provenance={key: summary[key] for key in
+                                               ("sampler_tag", "ldm_ckpt_sha256", "vae_sha256")})
+        if finetune:
+            with profile.measure("conditioner_model_load"):
+                self.extractor = ConditionerExtractor(checkpoint, node, device, live=True,
+                                                      state_dict=conditioner_state_dict)
+            if conditioner_state_dict is not None:
+                self.config["weight_source"] = "conditioner_state_dict"
+
+    def train(self, mode):
+        if self.finetune:
+            self.extractor.model.train(mode)
+
+    def _generated_map(self, sample, input_sha):
+        from .export_maps import cache_metadata, cache_path, read_entry
+        provenance = self.config["gen_provenance"]
+        meta = cache_metadata(sample, input_sha, provenance["ldm_ckpt_sha256"], provenance["vae_sha256"])
+        path = cache_path(self.gen_directory, meta)
+        with self.profile.measure("gen_cache_load"):
+            maps = read_entry(path, meta)["maps"]
+            self.cache_files[str(path)] = path.stat().st_size
+            return maps.to(self.device)
 
     def _conditioned_maps(self, row, path, input_sha):
         fingerprint = self.config["checkpoint_sha256"]
@@ -245,13 +313,16 @@ class LayoutContext:
                 entry = torch.load(cache, map_location="cpu", weights_only=True)
                 if entry["metadata"] == meta:
                     maps = entry["maps"]
-                    for scale in SCALES[1:]:
+                    for scale in CONDITIONER_SCALES:
                         size = int(scale[1:])
                         if (maps[scale].shape != (1, self.channels[scale], size, size)
                                 or maps[scale].dtype != torch.float32):
                             raise ValueError(f"{cache}: invalid {scale} cache tensor")
                     self.cache_files[str(cache)] = cache.stat().st_size
-                    return {scale: maps[scale].to(self.device) for scale in self.config["scales"] if scale != "raw"}
+                    return {scale: maps[scale].to(self.device) for scale in self.config["scales"]
+                            if scale in CONDITIONER_SCALES}
+        if phase3b_read_only(self.cache_dir):
+            raise ValueError(f"{cache}: missing or invalid read-only Phase 3B conditioner cache entry")
         if self.extractor is None:
             with self.profile.measure("conditioner_model_load"):
                 self.extractor = ConditionerExtractor(self.config["checkpoint"], self.config["node"], self.device)
@@ -261,7 +332,7 @@ class LayoutContext:
             conditioned = self.extractor.extract(raw)
         with self.profile.measure("conditioner_cache_write"):
             self.cache_dir.mkdir(parents=True, exist_ok=True)
-            maps = {scale: conditioned[scale].cpu() for scale in SCALES[1:]}
+            maps = {scale: conditioned[scale].cpu() for scale in CONDITIONER_SCALES}
             with NamedTemporaryFile(dir=self.cache_dir, suffix=".pt", delete=False) as handle:
                 temporary = Path(handle.name)
                 try:
@@ -291,10 +362,18 @@ class LayoutContext:
         previous = self.inputs.setdefault(layout.sample_id, input_sha)
         if previous != input_sha:
             raise ValueError(f"{layout.sample_id}: routing raster changed during the run")
-        maps = self._conditioned_maps(row, path, input_sha) if self.config["checkpoint"] else {}
-        if "raw" in self.config["scales"] and "raw" not in maps:
+        if self.finetune:
             with self.profile.measure("raster_preprocess"):
-                maps["raw"] = congestion_input(path, self.drop_channels).to(self.device)
+                raw = congestion_input(path, self.drop_channels)
+            with self.profile.measure("conditioner_live"):
+                maps = self.extractor.extract(raw)
+        else:
+            maps = self._conditioned_maps(row, path, input_sha) if self.config["checkpoint"] else {}
+            if "raw" in self.config["scales"] and "raw" not in maps:
+                with self.profile.measure("raster_preprocess"):
+                    maps["raw"] = congestion_input(path, self.drop_channels).to(self.device)
+        if "gen" in self.config["scales"]:
+            maps["gen"] = self._generated_map(layout.sample_id, input_sha)
         chosen = {scale: maps[scale] for scale in self.config["scales"]}
         if self.config["shuffle"]:
             # A shared, nonzero periodic shift preserves spatial texture and cross-scale layout.

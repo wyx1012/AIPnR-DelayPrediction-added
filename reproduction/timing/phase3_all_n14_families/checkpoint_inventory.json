@@ -1,0 +1,110 @@
+{
+  "17/B": {
+    "epoch": 10,
+    "path": "reproduction/timing/phase3_multifamily/runs/17/route/B/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "2a1bff7f6ab613019acdc165699b4597ab37cb817abcbaab5e4875699d20f869"
+  },
+  "17/C": {
+    "epoch": 14,
+    "path": "reproduction/timing/phase3_multifamily/runs/17/route/C/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "60d5c390cdd5fe9264c18b03ad2649db34ca5164eac0a31c9297ea5daeb6d205"
+  },
+  "17/CD_c64_proj": {
+    "epoch": 15,
+    "path": "reproduction/timing/phase3_fusion_ext/runs/17/route/CD_c64_proj/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "9b4de67112b673c155c5e0807e57a1b8466db0fb19887fd5b7fac99ec67f7f1b"
+  },
+  "17/D_all": {
+    "epoch": 13,
+    "path": "reproduction/timing/phase3_multifamily/runs/17/route/D_all/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "7d463a0cf24d8332208eaffdc95c53808a63dae50f802812c267564a5c96aaa6"
+  },
+  "17/D_c64": {
+    "epoch": 11,
+    "path": "reproduction/timing/phase3_multifamily/runs/17/route/D_c64/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "5172b2e296a785c4af77a83f784066a22f301fb4b41d3fa7402b765810941fcc"
+  },
+  "17/E_cd_gen": {
+    "epoch": 13,
+    "path": "reproduction/timing/phase3_fusion_ext/runs/17/route/E_cd_gen/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "f51a13fdd2df69d09a9ae6721bab11cda91f1b5fee58e4a65f0bfc476239847d"
+  },
+  "2026/B": {
+    "epoch": 11,
+    "path": "reproduction/timing/phase3_multifamily/runs/2026/route/B/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "035261c8baad597c05751aa7fade218dd29321c66822e336e3b3f00194e144b3"
+  },
+  "2026/C": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_multifamily/runs/2026/route/C/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "f259872a8c9cf4a06d58130f4fd58be3de1178dd62dc606f6723640fa7405784"
+  },
+  "2026/CD_c64_proj": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_fusion_ext/runs/2026/route/CD_c64_proj/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "26109995a1018948f47da8e0f0cdb6af5492638a726f1a01ef63e97570067c51"
+  },
+  "2026/D_all": {
+    "epoch": 11,
+    "path": "reproduction/timing/phase3_multifamily/runs/2026/route/D_all/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "dbd7b931a9161803df9473ef4ec6d02ff847522aa078a0e18aa3fb25ea26cbf4"
+  },
+  "2026/D_c64": {
+    "epoch": 12,
+    "path": "reproduction/timing/phase3_multifamily/runs/2026/route/D_c64/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "3f7a2c04d01b251e6723a8e3e6ad3e1526fd4a42ec53f7e4e4245f34d681c124"
+  },
+  "2026/E_cd_gen": {
+    "epoch": 10,
+    "path": "reproduction/timing/phase3_fusion_ext/runs/2026/route/E_cd_gen/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "137fdf83098203ea9d472eea84f672fa8caf12081fda773cb8c8a1cd06c8f469"
+  },
+  "42/B": {
+    "epoch": 13,
+    "path": "reproduction/timing/phase3_multifamily/runs/42/route/B/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "b1c4401115511d430b6dfc4140aafea276cb1d413b0058ff0a08a3483ca9b404"
+  },
+  "42/C": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_multifamily/runs/42/route/C/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "0ef46149d62ee6877b99de6bb7676a30f52931e06e759ef8270ded7a7d66b89e"
+  },
+  "42/CD_c64_proj": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_fusion_ext/runs/42/route/CD_c64_proj/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "2f614e15d52916e35948b8d8e12fd86d69708b1bf852b87c048c775befa93fda"
+  },
+  "42/D_all": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_multifamily/runs/42/route/D_all/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "767e1ceaf7c7df2b7bcd696589612fa9d37e7871f7b013ee49cad651a5dc0162"
+  },
+  "42/D_c64": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_multifamily/runs/42/route/D_c64/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "3c375a4e081b48a2622fe2dd1fa1f3e40143fb20f3094cf28b00324e2af91cf5"
+  },
+  "42/E_cd_gen": {
+    "epoch": 9,
+    "path": "reproduction/timing/phase3_fusion_ext/runs/42/route/E_cd_gen/train/checkpoint.pt",
+    "protocol_manifest_sha256": "2e42f7905745ac235f4019252d0c7e8641a3b4fa31b5b8f8d0ace05f5b438569",
+    "sha256": "bbdc8b0cd4a1e201a30774a40b33f398a0c33e98107b8b40cd10f04f078e586e"
+  }
+}

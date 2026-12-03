@@ -1,0 +1,12 @@
+{
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 42026,
+  "primary_layouts": 35,
+  "comparison_count": 23,
+  "alignment_seed": 42
+}

@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from .dataset import GraphBatch, load_layout
-from .runtime import sha256
+from .runtime import phase3b_read_only, sha256
 from .stages import stage_paths
 
 SCHEMA = 1
@@ -85,9 +85,11 @@ def load_cached_layout(row, zero_policy, missing_positions, graph_stage, label_s
                  "row": row, "graph_stage": graph_stage, "label_stage": label_stage,
                  "missing_positions": missing_positions, "zero_policy": zero_policy}
     key = hashlib.sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
-    cache_dir.mkdir(parents=True, exist_ok=True)
     cache = cache_dir / f"{key}.pt"
     if not cache.is_file():
+        if phase3b_read_only(cache_dir):
+            raise FileNotFoundError(f"{cache}: missing read-only Phase 3B layout cache entry")
+        cache_dir.mkdir(parents=True, exist_ok=True)
         layout = load_layout(row, zero_policy, missing_positions, graph_stage, label_stage, lean=True)
         graph = layout.batch(np.arange(len(layout.labels_ns)), "cpu", layout.context_frame is not None)
         source_hashes = {path: sha256(path) for path in set(paths.values())}

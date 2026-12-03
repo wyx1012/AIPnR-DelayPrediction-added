@@ -20,6 +20,10 @@ FIELDS = ("arc_idx", "src_pin_id", "dst_pin_id", "manhattan_um", "driver_fanout"
           "y_true", "y_pred", "label_mask")
 
 
+MICRO_TOTALS = ("valid_labels", "abs_error", "squared_error", "truth_sum", "truth_squared_sum",
+                "top1_hits", "top1_k")
+
+
 def stats(truth, pred, mask, indices):
     actual, estimated = truth[mask], pred[mask]
     residual = estimated - actual
@@ -77,7 +81,7 @@ def compare(expected, observed):
     return abs(expected - observed)
 
 
-def verify_run(directory, reference, test):
+def verify_run(directory, reference, test, *, check_source=True, include_micro_totals=False):
     started = time.monotonic()
     summary = json.loads((directory / "timing_summary.json").read_text())
     thresholds = summary["hard_subsets"]["train_quantiles_inclusive"]
@@ -102,7 +106,7 @@ def verify_run(directory, reference, test):
                 or not np.isfinite(pred).all() or not np.isfinite(actual[mask]).all()):
             raise ValueError(f"{directory}: malformed NPZ for {sample}")
         arcs += len(arc)
-        if sample not in reference:
+        if check_source and sample not in reference:
             graph = summary["graph_stage"]
             with np.load(test[sample][f"timing_{graph}_net_edges_path"], allow_pickle=False) as source:
                 raw = source["net_edges"]
@@ -132,8 +136,12 @@ def verify_run(directory, reference, test):
             defined = [row[key] for row in per_scope[name] if row[key] is not None]
             maximum = max(maximum, compare(len(defined), reported_scope["macro_defined_layouts_per_metric"][key]),
                           compare(float(np.mean(defined)) if defined else None, reported_scope["macro_per_layout"][key]))
-    return {"arcs": arcs, "valid_labels": int(aggregate["overall"][0]), "max_abs_metric_diff": maximum,
-            "verification_seconds": time.monotonic() - started}
+    result = {"arcs": arcs, "valid_labels": int(aggregate["overall"][0]), "max_abs_metric_diff": maximum,
+              "verification_seconds": time.monotonic() - started}
+    if include_micro_totals:
+        result["micro_totals"] = {scope: dict(zip(MICRO_TOTALS, totals.tolist()))
+                                  for scope, totals in aggregate.items()}
+    return result
 
 
 def pilot(root):

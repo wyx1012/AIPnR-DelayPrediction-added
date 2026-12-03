@@ -1,0 +1,59 @@
+{
+  "all_stages_complete": 96,
+  "archive_member_count": 683,
+  "archive_objects": [
+    {
+      "bytes": 21815524473,
+      "filename": "openc910-1.tar.gz",
+      "lfs_sha256": "8051c1892d908c236d40df8db4f527de2b3f7ce8c3102d249731392eca9c76e4",
+      "path": "CircuitNet-N14/timing_features/openc910-1.tar.gz"
+    }
+  ],
+  "archive_present": 96,
+  "assembly_wall_seconds": 1693.016947899945,
+  "complete_with_congestion_input": 82,
+  "complete_with_local_input": 75,
+  "congestion_and_drc_inputs": 78,
+  "congestion_input": 82,
+  "congestion_label": 89,
+  "cts_complete": 96,
+  "cts_net_edges": 96,
+  "cts_nodes": 96,
+  "drc_input": 90,
+  "drc_label": 92,
+  "eligible": 82,
+  "eligible_groups": 46,
+  "exclusion_reasons": {
+    "absent_from_pinned_congestion_release": 14
+  },
+  "extract_wall_seconds": 239.2413257129956,
+  "extracted_bytes": 11451975528,
+  "extracted_components": 322,
+  "family": "openc910-1",
+  "gzip_crc_tar_eof_verified_this_stage": true,
+  "joined_split_archive": 96,
+  "local_congestion_input": 75,
+  "pin_positions": 96,
+  "place_complete": 96,
+  "place_net_edges": 96,
+  "place_nodes": 96,
+  "place_route_with_local_input": 75,
+  "raster_origins": {
+    "pinned_mirror": 7,
+    "verified_local": 75
+  },
+  "route_complete": 96,
+  "route_net_edges": 96,
+  "route_nodes": 96,
+  "routing_sha256_verified": 82,
+  "scan_wall_seconds": 161.9759232609067,
+  "selected": 46,
+  "selected_fillers": {
+    "fi_ap": 5,
+    "fi_ar": 41
+  },
+  "split": "test",
+  "split_count": 96,
+  "split_row": 96,
+  "total_ids": 96
+}

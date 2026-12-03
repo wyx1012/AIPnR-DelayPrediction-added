@@ -162,7 +162,9 @@ def main():
     started = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, action="append", required=True,
-                        help="Repeat for multiple disjoint layout manifests")
+                        help="Repeat for the disjoint manifests bound to the checkpoint")
+    parser.add_argument("--evaluation-manifest", type=Path, action="append",
+                        help="Explicit held-out cohort for a full checkpoint; repeat for disjoint cohorts")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--split", choices=("train", "val", "test"), default="val")
@@ -173,6 +175,8 @@ def main():
     parser.add_argument("--seed", type=int, help="Optional checkpoint consistency check")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--batch_edges", type=int, default=4096)
+    parser.add_argument("--context_proj_dim", type=int, help="Optional checkpoint consistency check")
+    parser.add_argument("--conditioner_lr", type=float, help="Optional checkpoint consistency check")
     add_context_arguments(parser)
     add_stage_arguments(parser)
     add_layout_cache_argument(parser)
@@ -181,31 +185,48 @@ def main():
     if args.batch_edges <= 0:
         parser.error("--batch_edges must be positive")
     ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+    conditioner_state = ckpt.get("conditioner_state_dict")
+    finetune = conditioner_state is not None
+    if ckpt.get("finetune_conditioner", finetune) != finetune:
+        raise ValueError("Checkpoint fine-tuning flag does not match its saved conditioner state")
+    if args.finetune_conditioner and not finetune:
+        parser.error("--finetune_conditioner requires a checkpoint with saved conditioner weights")
     for name, expected in (("model", ckpt["model_args"]["name"]),
                            ("target_transform", ckpt["target_transform"]["kind"]),
                            ("zero_policy", ckpt["zero_policy"]), ("seed", ckpt["seed"]),
                            ("graph_stage", ckpt.get("graph_stage")),
-                           ("label_stage", ckpt.get("label_stage"))):
+                           ("label_stage", ckpt.get("label_stage")),
+                           ("context_proj_dim", ckpt["model_args"].get("context_proj_dim", 0)),
+                           ("conditioner_lr", ckpt.get("conditioner_lr", 1e-4))):
         given = getattr(args, name)
         if given is not None and given != expected:
             parser.error(f"--{name} differs from checkpoint ({expected})")
     if manifest_fingerprint(args.manifest, sha256) != ckpt["manifest_sha256"]:
         raise ValueError("Evaluation manifest differs from the training manifest")
-    device = setup(ckpt["seed"], args.device)
+    device = setup(ckpt["seed"], args.device, warn_only=False)
     model = make_model(**ckpt["model_args"])
     model.load_state_dict(ckpt["state_dict"])
     model.to(device).eval()
     transform = TargetTransform(**ckpt["target_transform"])
     thresholds = ckpt["thresholds"]
     smoke = ckpt["smoke"]
-    selected = select_rows(read_manifest(args.manifest), args.split, smoke["sample"] if smoke else None)
+    evaluation_provenance = {}
+    if args.evaluation_manifest:
+        if smoke or args.split == "train":
+            parser.error("--evaluation-manifest requires a full checkpoint and a held-out split")
+        evaluation_provenance["evaluation_manifest_sha256"] = {
+            str(path): sha256(path) for path in args.evaluation_manifest}
+    selected = select_rows(read_manifest(args.evaluation_manifest or args.manifest), args.split,
+                           smoke["sample"] if smoke else None)
     if args.sample_id:
         selected = [row for row in selected if row["sample_id"] == args.sample_id]
         if len(selected) != 1:
             parser.error("--sample_id must belong to the requested evaluation split")
     profile = Profile(device)
     name = ckpt["model_args"]["name"]
-    context = make_context(args, name, selected, device, profile, ckpt.get("context"))
+    context = make_context(args, name, selected, device, profile, ckpt.get("context"), conditioner_state)
+    if context is not None:
+        context.train(False)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     layouts, coverage, stages, evaluators = [], [], set(), {}
     arc_path = args.output_dir / "per_arc_predictions.csv.gz"
@@ -236,7 +257,8 @@ def main():
                 raise ValueError("Arc partition differs from checkpoint")
             if not len(indices):
                 raise ValueError(f"{layout.sample_id}: no edges to evaluate")
-            sampler = context.prepare(row, layout) if context is not None else None
+            with torch.no_grad():
+                sampler = context.prepare(row, layout) if context is not None else None
             if context is not None and smoke and context.inputs[layout.sample_id] != ckpt["smoke_raster_sha256"]:
                 raise ValueError("Smoke routing raster differs from training")
             with profile.measure("layout_to_device"):
@@ -295,9 +317,12 @@ def main():
     summary = {
         "graph_stage": ckpt.get("graph_stage"), "label_stage": ckpt.get("label_stage"),
         "checkpoint_sha256": sha256(args.checkpoint), "checkpoint_epoch": ckpt["epoch"],
-        "manifest_sha256": ckpt["manifest_sha256"], "seed": ckpt["seed"],
+        "manifest_sha256": ckpt["manifest_sha256"], "seed": ckpt["seed"], **evaluation_provenance,
         "command": shlex.join([sys.executable, "-m", "src.timing.evaluate", *sys.argv[1:]]),
         "model": ckpt["model_args"]["name"], "target_transform": ckpt["target_transform"],
+        "context_proj_dim": ckpt["model_args"].get("context_proj_dim", 0),
+        "context_scale_dims": ckpt["model_args"].get("context_scale_dims"),
+        "finetune_conditioner": finetune,
         "zero_policy": ckpt["zero_policy"], "partition": ckpt["partition"], "split": args.split,
         "scope": "single_layout_pipeline_smoke" if smoke else "fixed_layout_split",
         "layout_count": len(selected), "feature_stages": sorted(stages),

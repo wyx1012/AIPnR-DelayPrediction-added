@@ -1,0 +1,60 @@
+{
+  "all_stages_complete": 62,
+  "archive_member_count": 505,
+  "archive_objects": [
+    {
+      "bytes": 16967993761,
+      "filename": "Vortex-large.tar.gz",
+      "lfs_sha256": "706e46cac7ca42f65c9ae1cc41f5b6ece66e4ecb09748d6bc1227422e4be113a",
+      "path": "CircuitNet-N14/timing_features/Vortex-large.tar.gz"
+    }
+  ],
+  "archive_present": 74,
+  "assembly_wall_seconds": 701.1592672989937,
+  "complete_with_congestion_input": 54,
+  "complete_with_local_input": 0,
+  "congestion_and_drc_inputs": 59,
+  "congestion_input": 63,
+  "congestion_label": 69,
+  "cts_complete": 74,
+  "cts_net_edges": 74,
+  "cts_nodes": 74,
+  "drc_input": 69,
+  "drc_label": 68,
+  "eligible": 54,
+  "eligible_groups": 31,
+  "exclusion_reasons": {
+    "absent_from_pinned_congestion_release": 11,
+    "missing_timing_components:place_nodes+place_net_edges": 11,
+    "missing_timing_components:route_nodes+route_net_edges": 1
+  },
+  "extract_wall_seconds": 200.80488209798932,
+  "extracted_bytes": 7634614218,
+  "extracted_components": 217,
+  "family": "Vortex-large",
+  "gzip_crc_tar_eof_verified_this_stage": true,
+  "joined_split_archive": 74,
+  "local_congestion_input": 0,
+  "pin_positions": 74,
+  "place_complete": 63,
+  "place_net_edges": 63,
+  "place_nodes": 63,
+  "place_route_with_local_input": 0,
+  "raster_origins": {
+    "pinned_mirror": 54
+  },
+  "route_complete": 73,
+  "route_net_edges": 73,
+  "route_nodes": 73,
+  "routing_sha256_verified": 54,
+  "scan_wall_seconds": 136.17727110302076,
+  "selected": 31,
+  "selected_fillers": {
+    "fi_ap": 4,
+    "fi_ar": 27
+  },
+  "split": "val",
+  "split_count": 74,
+  "split_row": 74,
+  "total_ids": 74
+}

@@ -1,0 +1,67 @@
+{
+  "all_stages_complete": 51,
+  "archive_member_count": 413,
+  "archive_objects": [
+    {
+      "bytes": 21474836480,
+      "filename": "nvdla-large-part-aa",
+      "lfs_sha256": "3f2cebd4d1a58316bf67c22eaf5b6c932f568425f1a9cc1941267a35f91b4950",
+      "path": "CircuitNet-N14/timing_features/nvdla-large-part-aa"
+    },
+    {
+      "bytes": 8568146682,
+      "filename": "nvdla-large-part-ab",
+      "lfs_sha256": "f951364c68cee992b676b563ea0a9a1e86ba43f58ee03bdb17298259408ef4b2",
+      "path": "CircuitNet-N14/timing_features/nvdla-large-part-ab"
+    }
+  ],
+  "archive_present": 68,
+  "assembly_wall_seconds": 1456.9407443689415,
+  "complete_with_congestion_input": 37,
+  "complete_with_local_input": 34,
+  "congestion_and_drc_inputs": 44,
+  "congestion_input": 52,
+  "congestion_label": 61,
+  "cts_complete": 58,
+  "cts_net_edges": 58,
+  "cts_nodes": 58,
+  "drc_input": 58,
+  "drc_label": 54,
+  "eligible": 37,
+  "eligible_groups": 24,
+  "exclusion_reasons": {
+    "absent_from_pinned_congestion_release": 16,
+    "missing_timing_components:place_nodes+place_net_edges+cts_nodes+cts_net_edges+route_nodes+route_net_edges": 10,
+    "missing_timing_components:route_nodes+route_net_edges": 7
+  },
+  "extract_wall_seconds": 297.1573382210918,
+  "extracted_bytes": 13142787297,
+  "extracted_components": 168,
+  "family": "nvdla-large",
+  "gzip_crc_tar_eof_verified_this_stage": true,
+  "joined_split_archive": 68,
+  "local_congestion_input": 47,
+  "pin_positions": 68,
+  "place_complete": 58,
+  "place_net_edges": 58,
+  "place_nodes": 58,
+  "place_route_with_local_input": 34,
+  "raster_origins": {
+    "pinned_mirror": 3,
+    "verified_local": 34
+  },
+  "route_complete": 51,
+  "route_net_edges": 51,
+  "route_nodes": 51,
+  "routing_sha256_verified": 37,
+  "scan_wall_seconds": 244.87593372003175,
+  "selected": 24,
+  "selected_fillers": {
+    "fi_ap": 9,
+    "fi_ar": 15
+  },
+  "split": "test",
+  "split_count": 68,
+  "split_row": 68,
+  "total_ids": 68
+}

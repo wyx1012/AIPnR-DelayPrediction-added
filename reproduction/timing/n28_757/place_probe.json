@@ -1,0 +1,137 @@
+{
+  "header_sample": [
+    "VERSION 5.8 ;",
+    "DESIGN pulpino_top ;",
+    "UNITS DISTANCE MICRONS 2000 ;",
+    "DIEAREA ( 0 0 ) ( 1167600 1165800 ) ;",
+    "GCELLGRID count=6",
+    "SOURCE lines count=2855"
+  ],
+  "probes": [
+    {
+      "sample_id": "2-RISCY-a-1-c2-u0.7-m1-p2-f0",
+      "die_um": [
+        0.0,
+        0.0,
+        583.8,
+        582.9
+      ],
+      "has_gcellgrid": true,
+      "src_counts": {
+        "NONE": 49634,
+        "TIMING": 2631
+      },
+      "total_nodes": 223795,
+      "total_arcs": 163912,
+      "nodes_in_post_route": 223791,
+      "nodes_in_place_def": 195728,
+      "node_match_rate_place": 0.8746,
+      "arcs_both_in_place_def": 98272,
+      "arc_match_rate_place": 0.5995,
+      "shift_um_p50": 3.225,
+      "shift_um_p90": 9.756,
+      "shift_um_p99": 17.264,
+      "shift_um_max": 57.779
+    },
+    {
+      "sample_id": "3-RISCY-a-1-c2-u0.7-m1-p3-f0",
+      "die_um": [
+        0.0,
+        0.0,
+        583.8,
+        582.9
+      ],
+      "has_gcellgrid": true,
+      "src_counts": {
+        "NONE": 49625,
+        "TIMING": 2581
+      },
+      "total_nodes": 225281,
+      "total_arcs": 164488,
+      "nodes_in_post_route": 225277,
+      "nodes_in_place_def": 193394,
+      "node_match_rate_place": 0.8585,
+      "arcs_both_in_place_def": 96264,
+      "arc_match_rate_place": 0.5852,
+      "shift_um_p50": 3.613,
+      "shift_um_p90": 8.974,
+      "shift_um_p99": 16.626,
+      "shift_um_max": 166.01
+    },
+    {
+      "sample_id": "5-RISCY-a-1-c2-u0.7-m1-p5-f0",
+      "die_um": [
+        0.0,
+        0.0,
+        583.8,
+        582.9
+      ],
+      "has_gcellgrid": true,
+      "src_counts": {
+        "NONE": 49738,
+        "TIMING": 2368
+      },
+      "total_nodes": 223996,
+      "total_arcs": 163767,
+      "nodes_in_post_route": 223992,
+      "nodes_in_place_def": 194153,
+      "node_match_rate_place": 0.8668,
+      "arcs_both_in_place_def": 96347,
+      "arc_match_rate_place": 0.5883,
+      "shift_um_p50": 3.203,
+      "shift_um_p90": 8.746,
+      "shift_um_p99": 15.052,
+      "shift_um_max": 83.502
+    },
+    {
+      "sample_id": "9-RISCY-a-1-c2-u0.7-m2-p1-f0",
+      "die_um": [
+        0.0,
+        0.0,
+        583.8,
+        582.9
+      ],
+      "has_gcellgrid": true,
+      "src_counts": {
+        "NONE": 49729,
+        "TIMING": 2388
+      },
+      "total_nodes": 222960,
+      "total_arcs": 163356,
+      "nodes_in_post_route": 222956,
+      "nodes_in_place_def": 195605,
+      "node_match_rate_place": 0.8773,
+      "arcs_both_in_place_def": 103785,
+      "arc_match_rate_place": 0.6353,
+      "shift_um_p50": 3.611,
+      "shift_um_p90": 11.598,
+      "shift_um_p99": 18.901,
+      "shift_um_max": 131.251
+    },
+    {
+      "sample_id": "11-RISCY-a-1-c2-u0.7-m2-p3-f0",
+      "die_um": [
+        0.0,
+        0.0,
+        583.8,
+        582.9
+      ],
+      "has_gcellgrid": true,
+      "src_counts": {
+        "NONE": 49665,
+        "TIMING": 2470
+      },
+      "total_nodes": 223244,
+      "total_arcs": 163655,
+      "nodes_in_post_route": 223240,
+      "nodes_in_place_def": 196223,
+      "node_match_rate_place": 0.879,
+      "arcs_both_in_place_def": 106310,
+      "arc_match_rate_place": 0.6496,
+      "shift_um_p50": 4.34,
+      "shift_um_p90": 14.789,
+      "shift_um_p99": 21.225,
+      "shift_um_max": 129.692
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "layouts": 256,
+  "legacy_and_compact_identical": true,
+  "manifest_sha256": "4f02a5eb865af8489a7c7634effb113dfa324dbb8d752853841c95192965e4a3",
+  "max_abs_diff": 0.0,
+  "stages": {
+    "place": {
+      "compact_seconds": 14.416107300086878,
+      "legacy_seconds": 11.155907146050595,
+      "max_abs_diff": 0.0,
+      "peak_float32_array_bytes": 509818900,
+      "positive_scalars": 127454725,
+      "spool_bytes": 775112548,
+      "supervised_arcs": 33161706,
+      "target_transform": {
+        "kind": "log1p",
+        "scale_ns": 0.0013904999941587448
+      },
+      "thresholds": {
+        "high_fanout": 43.0,
+        "long_wire_um": 44.0,
+        "quantile": 0.9
+      }
+    },
+    "route": {
+      "compact_seconds": 13.58060987200588,
+      "legacy_seconds": 9.071831780020148,
+      "max_abs_diff": 0.0,
+      "peak_float32_array_bytes": 526278776,
+      "positive_scalars": 131569694,
+      "spool_bytes": 800015256,
+      "supervised_arcs": 34217060,
+      "target_transform": {
+        "kind": "log1p",
+        "scale_ns": 0.0015450000064447522
+      },
+      "thresholds": {
+        "high_fanout": 45.0,
+        "long_wire_um": 44.44499969482422,
+        "quantile": 0.9
+      }
+    }
+  }
+}

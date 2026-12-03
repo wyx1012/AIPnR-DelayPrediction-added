@@ -1,0 +1,59 @@
+{
+  "coverage_sha256": {
+    "RISCY": "d0091be1c7553e653173e723c602fd9710cf2baadc7603d3d41beab0ae0fd503",
+    "RISCY-FPU": "b66080bdb4a626a26c8a1eabd22375d4352ef5510aa6733d22c0b304ae43d13a",
+    "zero-riscy": "0b02c064215656cba3a0dfe5a7ccb6e278a110789b0a07c197b98b93867fe1fe"
+  },
+  "families": {
+    "RISCY": 1687,
+    "RISCY-FPU": 1700,
+    "zero-riscy": 1693
+  },
+  "fillers": {
+    "fi_ap": 612,
+    "fi_ar": 4468
+  },
+  "held_out": {
+    "official_test": {
+      "filler_independent_overlap": 0,
+      "rows": 260
+    },
+    "official_val": {
+      "filler_independent_overlap": 0,
+      "rows": 170
+    },
+    "test_all58_manifest.csv": {
+      "base_layout_overlap": 0,
+      "filler_independent_overlap": 0,
+      "rows": 58,
+      "sample_overlap": 0
+    },
+    "test_all_families_manifest.csv": {
+      "base_layout_overlap": 0,
+      "filler_independent_overlap": 0,
+      "rows": 105,
+      "sample_overlap": 0
+    },
+    "test_manifest.csv": {
+      "base_layout_overlap": 0,
+      "filler_independent_overlap": 0,
+      "rows": 35,
+      "sample_overlap": 0
+    },
+    "val_all_families_manifest.csv": {
+      "base_layout_overlap": 0,
+      "filler_independent_overlap": 0,
+      "rows": 79,
+      "sample_overlap": 0
+    },
+    "val_manifest.csv": {
+      "base_layout_overlap": 0,
+      "filler_independent_overlap": 0,
+      "rows": 48,
+      "sample_overlap": 0
+    }
+  },
+  "new": 4824,
+  "reused": 256,
+  "training": 5080
+}

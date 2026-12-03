@@ -1,0 +1,42 @@
+{
+  "cuda_allocated_bytes": 26827554816,
+  "cuda_allocated_delta_bytes": 26827554816,
+  "cuda_allocator_overhead_bytes": 1341128704,
+  "cuda_logical_device": 0,
+  "cuda_reserved_bytes": 26843545600,
+  "cuda_visible_devices": "1",
+  "cumulative_map_tensor_bytes": 25486426112,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "layouts": 5117,
+  "peak_cuda_allocated_bytes": 26827554816,
+  "peak_cuda_reserved_bytes": 26843545600,
+  "retained_cuda_tensor_bytes": 25486426112,
+  "retained_layouts": 5117,
+  "seconds": 259.4487129619811,
+  "stages": {
+    "conditioner_cache_load": {
+      "calls": 5117,
+      "peak_cuda_allocated_bytes": 26824671232,
+      "peak_cuda_reserved_bytes": 26843545600,
+      "wall_seconds": 39.50947720208205
+    },
+    "conditioner_checkpoint_metadata": {
+      "calls": 1,
+      "peak_cuda_allocated_bytes": 0,
+      "peak_cuda_reserved_bytes": 0,
+      "wall_seconds": 1.246074619004503
+    },
+    "raster_preprocess": {
+      "calls": 5117,
+      "peak_cuda_allocated_bytes": 26827554816,
+      "peak_cuda_reserved_bytes": 26843545600,
+      "wall_seconds": 21.018105588736944
+    },
+    "raster_sha256": {
+      "calls": 5117,
+      "peak_cuda_allocated_bytes": 26822574080,
+      "peak_cuda_reserved_bytes": 26822574080,
+      "wall_seconds": 86.13222704490181
+    }
+  }
+}

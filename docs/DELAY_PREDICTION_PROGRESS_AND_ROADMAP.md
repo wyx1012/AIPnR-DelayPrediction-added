@@ -20,6 +20,8 @@
 | **Phase 3B（3 族基线定稿）** | 增量拉取 `RISCY`（41.02 GiB）+ `RISCY-FPU`（57.17 GiB），在 `256 / 48 / 35`（外加 58 布局敏感性）上完成 3 随机种子（`17, 42, 2026`）对照 | `D_all` MAE `6.4344 ps` 未胜过 `C`（`6.1403 ps`），但 `D_c64` 取得当时最高 Top-1% 召回 `47.34%`；揭示高维冻结特征未归一化拼接存在瓶颈 | [`phase3b_multifamily_report.md`](timing_reports/phase3b_multifamily_report.md) |
 | **扩展第一项（融合增强 + Group E）** | 新增 `ContextProjector`（分尺度 `LayerNorm` + 瓶颈投影）、可微调 `ConditionerExtractor(live=True)` 与 DDIM 生成拥塞地图导出（`src/timing/export_maps.py`），在同批 `256 / 48 / 35` 上训练评估 `D_c64_proj` / `CD_c64` / `CD_c64_proj` / `CD_c64_ft` / `E_cd_gen`（3 种子）及 Seed 42 空间错位检验 | **`CD_c64_proj` 在 `nvdla-small` 降 MAE 至 `6.0230 ps`、升 R² 至 `0.7609`（35/35 胜 B/D，34/35 胜 C）**；`CD_c64_ft`（耗时 `2.28×`）未超越冻结投影；`E_cd_gen` 取得 `nvdla-small` 最高 Top-1% `47.86%`；全部 17 次评测 `.npz` 重算偏差 `≤ 2.84e-13` | [`phase3_fusion_report.md`](timing_reports/phase3_fusion_report.md) |
 | **扩展第二项（N14 全测试/验证族扩展）** | 拉取校验 `Vortex-large`、`nvdla-large`、`openc910-1`（`68.83 GB`），将评测扩展至 N14 **全部 2 个验证族（`79` 组布局）与全部 3 个未见测试族（`105` 组布局，共 `236,184,443` 条弧 / `944,737,772` 个延时标量）**，对 `B, C, D_c64, D_all, CD_c64_proj, E_cd_gen` 做 90 组 `.npz` 全量核验 | 在大型未见设计 `nvdla-large` 与 `openc910-1` 上，纯图 `B` Top-1% 召回跌至 `21.83%` 与 `15.09%`，而 **`CD_c64_proj` 稳定升至 `39.47%` 与 `40.79%`，汇总 105 测试布局上 MAE `8.7566 ps`（对 B/D `105/105` 全胜，对 C `104/105` 胜）**；全部 90 次评测 `.npz` 偏差 `≤ 1.48e-12` | [`phase3_all_n14_stage1_report.md`](timing_reports/phase3_all_n14_stage1_report.md) · [`phase3_all_n14_sweep_report.md`](timing_reports/phase3_all_n14_sweep_report.md) |
+| **扩展第三项（N14 全量 `5,069` 布局扩训 · `seed=42`）** | 对 `5,080` 去重训练布局全量审计并剔除 `11` 组上游损坏档案，落地紧凑流式预处理（256 等价 `max_abs_diff = 0.0`、`peak_rss <= 11.12 GiB`），完成 `B / C / CD_c64_proj`（`seed=42`, 15 epochs）训练及全 5 族 `184` 布局评测 | `B` 在 `20×` 步数下发生零值区 OOD 崩塌（`Vortex-large` / `nvdla` R² `-68.60 / -21.58 / -17.39`），`C` 与 `CD_c64_proj` 全面消除崩塌并在 5/5 族大幅超越 `256` 布局；**`CD_c64_proj` 在 `openc910-1` 达 `R² 0.8076 / MAE 9.642 ps`、在 `nvdla-large` 达 `R² 0.7156 / MAE 6.446 ps` 均全场最优**（18 任务 `gpu0_obs=0`） | [`phase3_full5080_report.md`](timing_reports/phase3_full5080_report.md) · [`stage1_report.md`](../reproduction/timing/phase3_full5080/stage1_report.md) |
+| **扩展第四项（N28 `753` 样本 3 折 LOFO & `DEF-place` vs Post-Route）** | 修复 CircuitNet LEF `OBS` 溢位与 NDA `1.5×` 缩放，基于 `DEF-place` 重建全齐 `753` 组 N28 `-a` 样本纯布局阶段引脚，跑通 `3 折 × 2 阶段 × 3 模型 = 18` 组实验并做 `98.3M` 共享边交集配对检验 | 在无 post-route 坐标泄漏的 **`DEF-place`** 下，3 折均值 **`CD_c64_proj`（`MAE 4.529 ps / R² 0.7038 / Top-1 72.82%`）在 3/3 折一致胜过 `B`/`C`，且反超带未来 `post_route` 引脚的 `B`（`5.082 / 0.6655`）与 `C`（`4.773 / 0.6740`）** | [`n28_757_lofo_report.md`](timing_reports/n28_757_lofo_report.md) |
 
 ---
 
@@ -101,14 +103,15 @@
 
 ### 4.1 首版“边级延时预测”内已完成补强与仍留边界的环节
 
-- **已补完环节（Item 1 & Item 2 关闭）**：
+- **已补完环节（Item 1 – Item 4 关闭）**：
   - ✅ **N14 全未见测试/验证族扩展**：已完成 `Vortex-large`（31）、`nvdla-large`（24）、`openc910-1`（46）下载与评测，全部 8 个 N14 设计族均已纳入正式基准；
-  - ✅ **融合结构优化与瓶颈突破**：`C + D_c64`（`CD_c64`）、分尺度 `LayerNorm` + 瓶颈投影（`D_c64_proj` / `CD_c64_proj`）与可微调 `CD_c64_ft` 已完成 3 种子评测，明确证明 **`CD_c64_proj` 在未见大设计上显著超越 `B` / `C` / 未投影 `D` 与微调 `CD_c64_ft`**；
-  - ✅ **Group E 验证**：已完成官方 DDIM 拥塞均值/方差图导出器（`src/timing/export_maps.py`）与全家族 `E_cd_gen` 对照，明确其在同分布上有一定 Top-1% 召回增益、但在大型跨架构未见设计上弱于 `CD_c64_proj`。
-- **仍未完成或留有边界限制的环节（3 项）**：
-  1. **训练规模扩展至全量 5,080 去重训练布局**：当前模型权重仍基于三族分层抽取的 `256` 组布局训练（约占可用训练集的 `5%`），尚未用全量 `5,080` 组数据重训 `CD_c64_proj` 与 `B`/`C` 基线验证性能上限；
-  2. **N28 跨布局正式训练未展开（受限于公开 `-b` 族 pin 资产缺失）**：因公开 CircuitNet-N28 目录缺乏原划分中 `val`（`RISCY-FPU-b`）与 `test`（`zero-riscy-b`）的 `pin_positions` 文件，当前仅在 N28 单布局 `7100` 上完成了原型与 conditioner 等价校验；
-  3. **严格 Placement-Only 口径与 STA/早期 RC 残差基线尚未实施**：当前 `place → route` 代理仍复用共享 `pin_positions` 与包含 `GR_util` / `eGR_overflow` 的 11 通道栅格；尚未剥离 GR/eGR 通道从 placement DEF 坐标重训，也尚未引入基于早期 RC / STA 的确定性基线做残差延时建模（`d_post - d_base`）与 Group A 极端扇出外推限幅消融。
+  - ✅ **融合结构优化与瓶颈突破**：`C + D_c64`（`CD_c64`）、分尺度 `LayerNorm` + 瓶颈投影（`D_c64_proj` / `CD_c64_proj`）与可微调 `CD_c64_ft` 已完成 3 种子评测；
+  - ✅ **Group E 验证**：已完成官方 DDIM 拥塞均值/方差图导出器（`src/timing/export_maps.py`）与全家族 `E_cd_gen` 对照；
+  - ✅ **N14 全量 `5,069` 去重训练扩训（`seed=42`）**：验证流式预处理（`0.0` 等价误差）并完成 `B` / `C` / `CD_c64_proj` 全 5 族评测（见 [`phase3_full5080_report.md`](timing_reports/phase3_full5080_report.md)）；`seed=43 / 44` 将紧接补跑以提供 3 种子统计显著性；
+  - ✅ **N28 `753` 样本 3 折 LOFO 与真 `DEF-place` 引脚消融**：查明公开 N28 `-b` 缺时序真值，完成 `753` 组 `-a` 样本 LEF+DEF 重建与双阶段共享边配对实验，实证在真实 placement 引脚下 `CD_c64_proj` 仍大幅领先且超越 post-route 基线（见 [`n28_757_lofo_report.md`](timing_reports/n28_757_lofo_report.md)）。
+- **仍未完成或留有边界限制的环节（2 项）**：
+  1. **`5,069` 全量训练 3 种子统计待补齐**：目前已完成 `seed=42`，`seed=43` 与 `seed=44` 即将启动；
+  2. **去 GR/eGR 通道消融与 STA/早期 RC 残差基线尚未实施**：当前尚未在剥离 `GR_util` / `eGR_overflow` 通道后对比重训，也尚未引入基于早期 RC / STA 的确定性基线做残差延时建模（`d_post - d_base`）与 Group A 极端扇出外推限幅消融。
 
 ### 4.2 方案明确属于“后续扩展阶段（Phase 4 & §8）”的环节（3 项，尚未开始）
 

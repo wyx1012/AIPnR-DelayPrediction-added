@@ -1,0 +1,439 @@
+{
+  "graph_stage": "route",
+  "label_stage": "route",
+  "checkpoint_sha256": "9e3d3f59ffc9bfe26815b09d37fbb7767a3dc86d6cc4e757fd48a03927a501ab",
+  "checkpoint_epoch": 1,
+  "manifest_sha256": "01c184465b13e369ded3d4fdbe778e38916debeb45087fede095201c257e766a",
+  "seed": 42,
+  "command": "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python -m src.timing.evaluate --manifest reproduction/timing/phase3_full5080/train_verified_manifest.csv --manifest reproduction/timing/phase3_full5080/val_manifest.csv --checkpoint reproduction/timing/phase3_full5080/smoke/train_verified/checkpoint.pt --output-dir reproduction/timing/phase3_full5080/smoke/evaluation --split val --sample_id Vortex-small_freq_500_mp_2_fpu_50_fpa_1.0_p_4_fi_ar --batch_edges 32768 --export_format npz --layout_cache_dir reproduction/timing/phase3_full5080/cache/layouts --context_cache_dir reproduction/timing/phase3_full5080/cache/conditioner --device cuda",
+  "model": "conditioner",
+  "target_transform": {
+    "kind": "log1p",
+    "scale_ns": 0.0015450000064447522
+  },
+  "context_proj_dim": 64,
+  "context_scale_dims": [
+    [
+      "raw",
+      66
+    ],
+    [
+      "c64",
+      768
+    ]
+  ],
+  "finetune_conditioner": false,
+  "zero_policy": "keep",
+  "partition": null,
+  "split": "val",
+  "scope": "fixed_layout_split",
+  "layout_count": 1,
+  "feature_stages": [
+    "post_route_graph_shared_pin_positions"
+  ],
+  "delay_unit": "ns",
+  "mae_ps_definition": "1000 * mae_ns",
+  "columns": [
+    "early_rise",
+    "late_rise",
+    "early_fall",
+    "late_fall"
+  ],
+  "average_definition": "micro pools valid scalar labels, macro equally weights layouts with defined metric",
+  "r2_definition": "1 - SSE/SST with truth as reference; null if fewer than two labels or constant truth",
+  "top1_definition": "Per layout and scope, ceil(eligible arcs / 100) ranked by mean across valid columns, ties by ascending original arc index; micro sums hits and k",
+  "hard_subsets": {
+    "train_quantiles_inclusive": {
+      "quantile": 0.9,
+      "long_wire_um": 44.494998931884766,
+      "high_fanout": 45.0
+    }
+  },
+  "context": {
+    "configuration": {
+      "node": "n14",
+      "scales": [
+        "raw",
+        "c64"
+      ],
+      "points": 7,
+      "shuffle": false,
+      "checkpoint": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/checkpoints/n14_cong_control/ldm_Cong_control_best_gen.pt",
+      "checkpoint_sha256": "fd7e1d47d709a7f43fd1f66862e477b72b5aabd320e6109b5c243b7e404cbdad",
+      "weight_source": "ema.cond",
+      "preprocess_tag": "n14-cong-latentdataset-fp32-keep-order-v1",
+      "base": 128,
+      "scale_dims": [
+        [
+          "raw",
+          66
+        ],
+        [
+          "c64",
+          768
+        ]
+      ],
+      "finetune_conditioner": false
+    },
+    "input_sha256": {
+      "Vortex-small_freq_500_mp_2_fpu_50_fpa_1.0_p_4_fi_ar": "6c3a5a2522a4feec9fa3e51a4ad456d055f2bc02d6b4ff969f32cd8912570bea"
+    },
+    "cache_files_bytes": {
+      "reproduction/timing/phase3_full5080/cache/conditioner/8f6976f9230e51e1ea2b5f00904549c2bbb80cb429c1c2f7b03764cf90101fe7.pt": 3672417
+    },
+    "cache_bytes": 3672417
+  },
+  "export_format": "npz",
+  "export_wall_seconds": 0.23234635998960584,
+  "per_arc_predictions": "prediction_index.csv",
+  "label_mask_encoding": "bool array in target column order",
+  "delay_strata": "positive_delay has any valid positive column; all_zero has valid labels and an all-zero target vector; mask_all_zero excludes that vector from the same predictions",
+  "metrics": {
+    "overall": {
+      "micro": {
+        "valid_labels": 1184320,
+        "top1_hits": 1493,
+        "top1_k": 2961,
+        "mae_ns": 0.004620373801684732,
+        "mae_ps": 4.620373801684732,
+        "rmse_ns": 0.011167973216463168,
+        "rmse_ps": 11.167973216463167,
+        "r2": 0.7229758121020089,
+        "top1_recall": 0.5042215467747383
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004620373801684732,
+        "mae_ps": 4.620373801684732,
+        "rmse_ns": 0.011167973216463168,
+        "rmse_ps": 11.167973216463167,
+        "r2": 0.7229758121020089,
+        "top1_recall": 0.5042215467747383
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "early_rise": {
+      "micro": {
+        "valid_labels": 296080,
+        "top1_hits": 1479,
+        "top1_k": 2961,
+        "mae_ns": 0.004518205013140583,
+        "mae_ps": 4.518205013140583,
+        "rmse_ns": 0.010913277217227393,
+        "rmse_ps": 10.913277217227392,
+        "r2": 0.7129991058907776,
+        "top1_recall": 0.49949341438703143
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004518205013140583,
+        "mae_ps": 4.518205013140583,
+        "rmse_ns": 0.010913277217227393,
+        "rmse_ps": 10.913277217227392,
+        "r2": 0.7129991058907776,
+        "top1_recall": 0.49949341438703143
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "late_rise": {
+      "micro": {
+        "valid_labels": 296080,
+        "top1_hits": 1477,
+        "top1_k": 2961,
+        "mae_ns": 0.004807958516827682,
+        "mae_ps": 4.807958516827682,
+        "rmse_ns": 0.011624342853835314,
+        "rmse_ps": 11.624342853835314,
+        "r2": 0.7117056570843611,
+        "top1_recall": 0.4988179669030733
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004807958516827682,
+        "mae_ps": 4.807958516827682,
+        "rmse_ns": 0.011624342853835314,
+        "rmse_ps": 11.624342853835314,
+        "r2": 0.7117056570843611,
+        "top1_recall": 0.4988179669030733
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "early_fall": {
+      "micro": {
+        "valid_labels": 296080,
+        "top1_hits": 1522,
+        "top1_k": 2961,
+        "mae_ns": 0.004325535608799819,
+        "mae_ps": 4.325535608799819,
+        "rmse_ns": 0.0103707215284127,
+        "rmse_ps": 10.3707215284127,
+        "r2": 0.7501779432429538,
+        "top1_recall": 0.5140155352921311
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004325535608799819,
+        "mae_ps": 4.325535608799819,
+        "rmse_ns": 0.0103707215284127,
+        "rmse_ps": 10.3707215284127,
+        "r2": 0.7501779432429538,
+        "top1_recall": 0.5140155352921311
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "late_fall": {
+      "micro": {
+        "valid_labels": 296080,
+        "top1_hits": 1437,
+        "top1_k": 2961,
+        "mae_ns": 0.004829796067970845,
+        "mae_ps": 4.829796067970845,
+        "rmse_ns": 0.011709725514763307,
+        "rmse_ps": 11.709725514763308,
+        "r2": 0.717995069459227,
+        "top1_recall": 0.48530901722391084
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004829796067970845,
+        "mae_ps": 4.829796067970845,
+        "rmse_ns": 0.011709725514763307,
+        "rmse_ps": 11.709725514763308,
+        "r2": 0.717995069459227,
+        "top1_recall": 0.48530901722391084
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "long_wire": {
+      "micro": {
+        "valid_labels": 192016,
+        "top1_hits": 125,
+        "top1_k": 481,
+        "mae_ns": 0.014000136170028557,
+        "mae_ps": 14.000136170028558,
+        "rmse_ns": 0.021539697318548216,
+        "rmse_ps": 21.539697318548214,
+        "r2": 0.6403625653109791,
+        "top1_recall": 0.2598752598752599
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.014000136170028557,
+        "mae_ps": 14.000136170028558,
+        "rmse_ns": 0.021539697318548216,
+        "rmse_ps": 21.539697318548214,
+        "r2": 0.6403625653109791,
+        "top1_recall": 0.2598752598752599
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "high_fanout": {
+      "micro": {
+        "valid_labels": 180400,
+        "top1_hits": 112,
+        "top1_k": 451,
+        "mae_ns": 0.015991426217484474,
+        "mae_ps": 15.991426217484474,
+        "rmse_ns": 0.02215038705329825,
+        "rmse_ps": 22.15038705329825,
+        "r2": 0.5449214560093871,
+        "top1_recall": 0.24833702882483372
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.015991426217484474,
+        "mae_ps": 15.991426217484474,
+        "rmse_ns": 0.02215038705329825,
+        "rmse_ps": 22.15038705329825,
+        "r2": 0.5449214560093871,
+        "top1_recall": 0.24833702882483372
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "positive_delay": {
+      "micro": {
+        "valid_labels": 1133488,
+        "top1_hits": 1413,
+        "top1_k": 2834,
+        "mae_ns": 0.004816702328038049,
+        "mae_ps": 4.8167023280380485,
+        "rmse_ns": 0.011415431208955122,
+        "rmse_ps": 11.415431208955123,
+        "r2": 0.7194910777312504,
+        "top1_recall": 0.49858856739590685
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004816702328038049,
+        "mae_ps": 4.8167023280380485,
+        "rmse_ns": 0.011415431208955122,
+        "rmse_ps": 11.415431208955123,
+        "r2": 0.7194910777312504,
+        "top1_recall": 0.49858856739590685
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    },
+    "all_zero": {
+      "micro": {
+        "valid_labels": 50832,
+        "top1_hits": 0,
+        "top1_k": 128,
+        "mae_ns": 0.0002425010310054823,
+        "mae_ps": 0.24250103100548231,
+        "rmse_ns": 0.00032945153908245427,
+        "rmse_ps": 0.3294515390824543,
+        "r2": null,
+        "top1_recall": 0.0
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.0002425010310054823,
+        "mae_ps": 0.24250103100548231,
+        "rmse_ns": 0.00032945153908245427,
+        "rmse_ps": 0.3294515390824543,
+        "r2": null,
+        "top1_recall": 0.0
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 0,
+        "top1_recall": 1
+      }
+    },
+    "mask_all_zero": {
+      "micro": {
+        "valid_labels": 1133488,
+        "top1_hits": 1413,
+        "top1_k": 2834,
+        "mae_ns": 0.004816702328038049,
+        "mae_ps": 4.8167023280380485,
+        "rmse_ns": 0.011415431208955122,
+        "rmse_ps": 11.415431208955123,
+        "r2": 0.7194910777312504,
+        "top1_recall": 0.49858856739590685
+      },
+      "macro_per_layout": {
+        "mae_ns": 0.004816702328038049,
+        "mae_ps": 4.8167023280380485,
+        "rmse_ns": 0.011415431208955122,
+        "rmse_ps": 11.415431208955123,
+        "r2": 0.7194910777312504,
+        "top1_recall": 0.49858856739590685
+      },
+      "macro_defined_layouts_per_metric": {
+        "mae_ns": 1,
+        "mae_ps": 1,
+        "rmse_ns": 1,
+        "rmse_ps": 1,
+        "r2": 1,
+        "top1_recall": 1
+      }
+    }
+  },
+  "eval_wall_seconds": 2.958585412008688,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cuda_logical_device": 0,
+  "cuda_visible_devices": "1",
+  "peak_cuda_allocated_bytes": 1292015616,
+  "peak_cuda_reserved_bytes": 31025266688,
+  "stages": {
+    "conditioner_checkpoint_metadata": {
+      "calls": 1,
+      "wall_seconds": 1.0205827889731154,
+      "peak_cuda_allocated_bytes": 67662336,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "layout_load": {
+      "calls": 1,
+      "wall_seconds": 0.01096104399766773,
+      "peak_cuda_allocated_bytes": 67662336,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "raster_sha256": {
+      "calls": 1,
+      "wall_seconds": 0.004373756004497409,
+      "peak_cuda_allocated_bytes": 67662336,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "conditioner_cache_load": {
+      "calls": 1,
+      "wall_seconds": 0.012668167008087039,
+      "peak_cuda_allocated_bytes": 69759488,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "raster_preprocess": {
+      "calls": 1,
+      "wall_seconds": 0.08039071399252862,
+      "peak_cuda_allocated_bytes": 72643072,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "layout_to_device": {
+      "calls": 1,
+      "wall_seconds": 0.010088399052619934,
+      "peak_cuda_allocated_bytes": 116270592,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "graph_forward": {
+      "calls": 11,
+      "wall_seconds": 0.029332155943848193,
+      "peak_cuda_allocated_bytes": 1292015616,
+      "peak_cuda_reserved_bytes": 31025266688
+    },
+    "arc_context_sample": {
+      "calls": 10,
+      "wall_seconds": 0.02292656898498535,
+      "peak_cuda_allocated_bytes": 931613696,
+      "peak_cuda_reserved_bytes": 31025266688
+    }
+  }
+}

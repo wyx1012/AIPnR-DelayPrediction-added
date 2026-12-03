@@ -1,0 +1,40 @@
+{
+  "cuda_allocated_bytes": 0,
+  "cuda_allocated_delta_bytes": 0,
+  "cuda_logical_device": 0,
+  "cuda_reserved_bytes": 20971520,
+  "cuda_visible_devices": "1",
+  "cumulative_map_tensor_bytes": 25486426112,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "layouts": 5117,
+  "peak_cuda_allocated_bytes": 4980736,
+  "peak_cuda_reserved_bytes": 20971520,
+  "retained_layouts": 0,
+  "seconds": 422.80516809108667,
+  "stages": {
+    "conditioner_cache_load": {
+      "calls": 5117,
+      "peak_cuda_allocated_bytes": 2097152,
+      "peak_cuda_reserved_bytes": 20971520,
+      "wall_seconds": 60.42284841334913
+    },
+    "conditioner_checkpoint_metadata": {
+      "calls": 1,
+      "peak_cuda_allocated_bytes": 0,
+      "peak_cuda_reserved_bytes": 0,
+      "wall_seconds": 2.7438835859065875
+    },
+    "raster_preprocess": {
+      "calls": 5117,
+      "peak_cuda_allocated_bytes": 4980736,
+      "peak_cuda_reserved_bytes": 20971520,
+      "wall_seconds": 23.07170486357063
+    },
+    "raster_sha256": {
+      "calls": 5117,
+      "peak_cuda_allocated_bytes": 0,
+      "peak_cuda_reserved_bytes": 20971520,
+      "wall_seconds": 134.9358446887927
+    }
+  }
+}

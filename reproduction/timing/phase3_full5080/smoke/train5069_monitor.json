@@ -1,0 +1,27 @@
+{
+  "command": [
+    ".venv-gpu03/bin/python",
+    "-m",
+    "src.timing.phase3_full5080_run_smoke"
+  ],
+  "cuda_device_order": "PCI_BUS_ID",
+  "cuda_visible_devices": "1",
+  "exit_code": 0,
+  "gpu0_compute_observations": 0,
+  "gpu1_job_observations": 2339,
+  "gpu_uuids": {
+    "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+    "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+  },
+  "max_gap_seconds": 0.5548831509659067,
+  "min_mem_available_bytes": 52732243968,
+  "peak_gpu1_job_memory_mib": 30330,
+  "peak_gpu1_memory_mib": 30340,
+  "peak_main_fds": 50,
+  "peak_main_hwm_bytes": 11120910336,
+  "peak_main_rss_bytes": 11120910336,
+  "peak_tree_rss_bytes": 11120910336,
+  "pid": 2618622,
+  "samples": 3075,
+  "seconds": 1538.9136634049937
+}

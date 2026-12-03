@@ -1,0 +1,255 @@
+{
+  "node_members_count": 780,
+  "edge_members_count": 4490,
+  "split_coverage": {
+    "test": {
+      "total": 1122,
+      "nodes": 0,
+      "net_edges": 0,
+      "nodes_and_edges": 0,
+      "def_in_shards_14_19_20": 742
+    },
+    "train": {
+      "total": 7872,
+      "nodes": 778,
+      "net_edges": 4488,
+      "nodes_and_edges": 778,
+      "def_in_shards_14_19_20": 422
+    },
+    "val": {
+      "total": 1248,
+      "nodes": 0,
+      "net_edges": 0,
+      "nodes_and_edges": 0,
+      "def_in_shards_14_19_20": 78
+    }
+  },
+  "family_coverage": {
+    "test/zero-riscy-b-1": {
+      "total": 467,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 87
+    },
+    "test/zero-riscy-b-2": {
+      "total": 225,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 225
+    },
+    "test/zero-riscy-b-3": {
+      "total": 430,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 430
+    },
+    "train/RISCY-FPU-a-1": {
+      "total": 737,
+      "nodes": 132,
+      "net_edges": 600,
+      "both": 132,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-FPU-a-2": {
+      "total": 597,
+      "nodes": 28,
+      "net_edges": 390,
+      "both": 28,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-FPU-a-3": {
+      "total": 635,
+      "nodes": 36,
+      "net_edges": 392,
+      "both": 36,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-a-1": {
+      "total": 737,
+      "nodes": 191,
+      "net_edges": 680,
+      "both": 191,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-a-2": {
+      "total": 623,
+      "nodes": 62,
+      "net_edges": 465,
+      "both": 62,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-a-3": {
+      "total": 643,
+      "nodes": 31,
+      "net_edges": 405,
+      "both": 31,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-b-1": {
+      "total": 679,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-b-2": {
+      "total": 661,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 0
+    },
+    "train/RISCY-b-3": {
+      "total": 518,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 0
+    },
+    "train/zero-riscy-a-1": {
+      "total": 799,
+      "nodes": 219,
+      "net_edges": 730,
+      "both": 219,
+      "def_14_19_20": 422
+    },
+    "train/zero-riscy-a-2": {
+      "total": 595,
+      "nodes": 38,
+      "net_edges": 413,
+      "both": 38,
+      "def_14_19_20": 0
+    },
+    "train/zero-riscy-a-3": {
+      "total": 648,
+      "nodes": 41,
+      "net_edges": 413,
+      "both": 41,
+      "def_14_19_20": 0
+    },
+    "val/RISCY-FPU-b-1": {
+      "total": 442,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 0
+    },
+    "val/RISCY-FPU-b-2": {
+      "total": 389,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 0
+    },
+    "val/RISCY-FPU-b-3": {
+      "total": 417,
+      "nodes": 0,
+      "net_edges": 0,
+      "both": 0,
+      "def_14_19_20": 78
+    }
+  },
+  "def_shard_14_count": 500,
+  "def_shard_19_count": 500,
+  "def_shard_20_count": 242,
+  "benchmarks": [
+    {
+      "sample": "1-RISCY-a-1-c2-u0.7-m1-p1-f0",
+      "meta": {
+        "unit": 2000.0,
+        "nx": 259,
+        "ny": 259,
+        "src_counts": {
+          "NONE": 49297,
+          "TIMING": 4219,
+          "DIST": 4845
+        },
+        "instances": 58361,
+        "io_pins": 563
+      },
+      "label": "1-RISCY-a_with_1.5x_fix",
+      "official_pins": 328015,
+      "rebuilt_pins": 328049,
+      "common_pins": 328015,
+      "missing_from_rebuilt": 0,
+      "extra_in_rebuilt": 34,
+      "center_um_p50": 0.0,
+      "center_um_p90": 0.8499999999999943,
+      "center_um_p95": 1.5,
+      "center_um_p99": 3.0200000000000955,
+      "center_um_max": 6.0750000000000455,
+      "center_um_gt5": 126,
+      "gcell_p50": 0.0,
+      "gcell_p90": 1.0,
+      "gcell_p95": 2.0,
+      "gcell_max": 6
+    },
+    {
+      "sample": "7100-zero-riscy-a-1-c2-u0.7-m1-p4-f0",
+      "mode": "no_fix",
+      "meta": {
+        "unit": 2000.0,
+        "nx": 249,
+        "ny": 249,
+        "src_counts": {
+          "NONE": 37202,
+          "TIMING": 6394,
+          "DIST": 4044
+        },
+        "instances": 47640,
+        "io_pins": 563
+      },
+      "label": "7100-zero-riscy-a_no_fix",
+      "official_pins": 263169,
+      "rebuilt_pins": 263203,
+      "common_pins": 263169,
+      "missing_from_rebuilt": 0,
+      "extra_in_rebuilt": 34,
+      "center_um_p50": 0.0,
+      "center_um_p90": 120.1470000000004,
+      "center_um_p95": 145.74,
+      "center_um_p99": 168.54999999999995,
+      "center_um_max": 180.375,
+      "center_um_gt5": 37089,
+      "gcell_p50": 0.0,
+      "gcell_p90": 54.0,
+      "gcell_p95": 65.0,
+      "gcell_max": 83
+    },
+    {
+      "sample": "7100-zero-riscy-a-1-c2-u0.7-m1-p4-f0",
+      "mode": "with_1.5x_fix",
+      "meta": {
+        "unit": 2000.0,
+        "nx": 249,
+        "ny": 249,
+        "src_counts": {
+          "NONE": 37202,
+          "TIMING": 6394,
+          "DIST": 4044
+        },
+        "instances": 47640,
+        "io_pins": 563
+      },
+      "label": "7100-zero-riscy-a_with_1.5x_fix",
+      "official_pins": 263169,
+      "rebuilt_pins": 263203,
+      "common_pins": 263169,
+      "missing_from_rebuilt": 0,
+      "extra_in_rebuilt": 34,
+      "center_um_p50": 0.0,
+      "center_um_p90": 0.7300000000000182,
+      "center_um_p95": 1.4599999999999795,
+      "center_um_p99": 3.0299999999999727,
+      "center_um_max": 6.0750000000000455,
+      "center_um_gt5": 498,
+      "gcell_p50": 0.0,
+      "gcell_p90": 1.0,
+      "gcell_p95": 2.0,
+      "gcell_max": 6
+    }
+  ]
+}

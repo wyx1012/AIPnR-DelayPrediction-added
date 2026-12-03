@@ -1,0 +1,1026 @@
+{
+  "assembly": {
+    "archive_objects": {
+      "RISCY-FPU-part-aa": {
+        "bytes": 21474836480,
+        "identity": [
+          52,
+          2417431963,
+          21474836480,
+          1796193266068664272,
+          1796193268528605883
+        ],
+        "sha256": "9ab40ddfda31bf07743a4506336aacd4096f4f2033dd06a31500b3ef55020285",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "RISCY-FPU-part-ab": {
+        "bytes": 21474836480,
+        "identity": [
+          52,
+          2417430381,
+          21474836480,
+          1796193351622712941,
+          1796193354194656676
+        ],
+        "sha256": "3b0799abc30ac36e4675114cb2e27b6a2b48145c7abb00cffa8f28cf9b4994d3",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "RISCY-FPU-part-ac": {
+        "bytes": 18438555829,
+        "identity": [
+          52,
+          2417430534,
+          18438555829,
+          1796193421933220278,
+          1796193422445209742
+        ],
+        "sha256": "3c71179601302255e0474e350eeedbbf55061e31fbcfee222f8c45d51f829423",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "RISCY-part-aa": {
+        "bytes": 21474836480,
+        "identity": [
+          52,
+          2417430953,
+          21474836480,
+          1796191813580255519,
+          1796191816004243404
+        ],
+        "sha256": "11d722ae6fd9c94048f9a6c13a722b198950c96815d4dbe019e35c91120305fa",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "RISCY-part-ab": {
+        "bytes": 21474836480,
+        "identity": [
+          52,
+          2417431005,
+          21474836480,
+          1796192454001117606,
+          1796192454825113623
+        ],
+        "sha256": "0d969ff24c08cbaba68845c0f1e101e2d401cf2907e6d4d90162c37bf604f155",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "RISCY-part-ac": {
+        "bytes": 1091600212,
+        "identity": [
+          52,
+          2417430378,
+          1091600212,
+          1796192464357067550,
+          1796192466049059372
+        ],
+        "sha256": "b49863ecb1c0b09cd792b181f85fd0ea235a077c6dc1b12f638837033bef578b",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "zero-riscy-part-aa": {
+        "bytes": 21474836480,
+        "identity": [
+          52,
+          2417428355,
+          21474836480,
+          1796188410417517499,
+          1796188415953614280
+        ],
+        "sha256": "2f7d7324d455f301fae816c97ee325c00c2eda24383216a2f82d41a1706f52aa",
+        "sha256_verified_by_initial_stage1_attempt": true
+      },
+      "zero-riscy-part-ab": {
+        "bytes": 12445607917,
+        "identity": [
+          52,
+          2417427534,
+          12445607917,
+          1796188565072173844,
+          1796188567012206602
+        ],
+        "sha256": "8afe51f743f134bf1f52439bdf9080d1ab6ef550cffd013c6c2ae9b2cd3c30ef",
+        "sha256_verified_by_initial_stage1_attempt": true
+      }
+    },
+    "coverage_sha256": {
+      "RISCY": "d0091be1c7553e653173e723c602fd9710cf2baadc7603d3d41beab0ae0fd503",
+      "RISCY-FPU": "b66080bdb4a626a26c8a1eabd22375d4352ef5510aa6733d22c0b304ae43d13a",
+      "zero-riscy": "0b02c064215656cba3a0dfe5a7ccb6e278a110789b0a07c197b98b93867fe1fe"
+    },
+    "extraction_seconds": {
+      "RISCY": 803.1,
+      "RISCY-FPU": 1000.0,
+      "zero-riscy": 679.6
+    },
+    "families": {
+      "RISCY": 1687,
+      "RISCY-FPU": 1700,
+      "zero-riscy": 1693
+    },
+    "fillers": {
+      "fi_ap": 612,
+      "fi_ar": 4468
+    },
+    "gzip_and_tar_eof_verified": true,
+    "held_out": {
+      "official_test": {
+        "filler_independent_overlap": 0,
+        "rows": 260
+      },
+      "official_val": {
+        "filler_independent_overlap": 0,
+        "rows": 170
+      },
+      "test_all58_manifest.csv": {
+        "base_layout_overlap": 0,
+        "filler_independent_overlap": 0,
+        "rows": 58,
+        "sample_overlap": 0
+      },
+      "test_all_families_manifest.csv": {
+        "base_layout_overlap": 0,
+        "filler_independent_overlap": 0,
+        "rows": 105,
+        "sample_overlap": 0
+      },
+      "test_manifest.csv": {
+        "base_layout_overlap": 0,
+        "filler_independent_overlap": 0,
+        "rows": 35,
+        "sample_overlap": 0
+      },
+      "val_all_families_manifest.csv": {
+        "base_layout_overlap": 0,
+        "filler_independent_overlap": 0,
+        "rows": 79,
+        "sample_overlap": 0
+      },
+      "val_manifest.csv": {
+        "base_layout_overlap": 0,
+        "filler_independent_overlap": 0,
+        "rows": 48,
+        "sample_overlap": 0
+      }
+    },
+    "manifest_sha256": "1e84f118970e8265244162bdc341202687fa454f15c27334d1ddbe711a4c505d",
+    "new": 4824,
+    "new_timing_bytes": 70975538543,
+    "raster_endpoint": "https://hf-mirror.com",
+    "raster_index_sha256": "5967eb9e32643c22c7ecca1a60d6a164d63e5ece9a97de524cfc5a4d735267c7",
+    "raster_retry_recovery": true,
+    "raster_revision": "baf74afb63b8a0e82d378bf859be6ddab0bac596",
+    "raster_transport_bytes_this_run": 0,
+    "recovery_seconds": 194.52551642002072,
+    "reused": 256,
+    "training": 5080
+  },
+  "conditioner_cache": {
+    "all_families_held_out_entries": 184,
+    "bytes": 19375672092,
+    "layouts": 5276,
+    "newly_written_bytes": 17675343021,
+    "reused": 463,
+    "seconds": 1044.4574561599875
+  },
+  "context_resident": {
+    "cuda_allocated_bytes": 26827554816,
+    "cuda_allocated_delta_bytes": 26827554816,
+    "cuda_allocator_overhead_bytes": 1341128704,
+    "cuda_logical_device": 0,
+    "cuda_reserved_bytes": 26843545600,
+    "cuda_visible_devices": "1",
+    "cumulative_map_tensor_bytes": 25486426112,
+    "evidence_origin": "Complete pass diagnostic emitted before an overly strict allocator-overhead assertion.",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "layouts": 5117,
+    "original_job_exit_code": 1,
+    "peak_cuda_allocated_bytes": 26827554816,
+    "peak_cuda_reserved_bytes": 26843545600,
+    "retained_cuda_tensor_bytes": 25486426112,
+    "retained_layouts": 5117,
+    "seconds": 211.3133547019679,
+    "stages": {
+      "conditioner_cache_load": {
+        "calls": 5117,
+        "peak_cuda_allocated_bytes": 26824671232,
+        "peak_cuda_reserved_bytes": 26843545600,
+        "wall_seconds": 34.664858255768195
+      },
+      "conditioner_checkpoint_metadata": {
+        "calls": 1,
+        "peak_cuda_allocated_bytes": 0,
+        "peak_cuda_reserved_bytes": 0,
+        "wall_seconds": 0.8763114468893036
+      },
+      "raster_preprocess": {
+        "calls": 5117,
+        "peak_cuda_allocated_bytes": 26827554816,
+        "peak_cuda_reserved_bytes": 26843545600,
+        "wall_seconds": 21.417229709913954
+      },
+      "raster_sha256": {
+        "calls": 5117,
+        "peak_cuda_allocated_bytes": 26822574080,
+        "peak_cuda_reserved_bytes": 26822574080,
+        "wall_seconds": 44.27218502666801
+      }
+    }
+  },
+  "context_stream": {
+    "cuda_allocated_bytes": 0,
+    "cuda_allocated_delta_bytes": 0,
+    "cuda_logical_device": 0,
+    "cuda_reserved_bytes": 20971520,
+    "cuda_visible_devices": "1",
+    "cumulative_map_tensor_bytes": 25486426112,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "layouts": 5117,
+    "peak_cuda_allocated_bytes": 4980736,
+    "peak_cuda_reserved_bytes": 20971520,
+    "retained_layouts": 0,
+    "seconds": 422.80516809108667,
+    "stages": {
+      "conditioner_cache_load": {
+        "calls": 5117,
+        "peak_cuda_allocated_bytes": 2097152,
+        "peak_cuda_reserved_bytes": 20971520,
+        "wall_seconds": 60.42284841334913
+      },
+      "conditioner_checkpoint_metadata": {
+        "calls": 1,
+        "peak_cuda_allocated_bytes": 0,
+        "peak_cuda_reserved_bytes": 0,
+        "wall_seconds": 2.7438835859065875
+      },
+      "raster_preprocess": {
+        "calls": 5117,
+        "peak_cuda_allocated_bytes": 4980736,
+        "peak_cuda_reserved_bytes": 20971520,
+        "wall_seconds": 23.07170486357063
+      },
+      "raster_sha256": {
+        "calls": 5117,
+        "peak_cuda_allocated_bytes": 0,
+        "peak_cuda_reserved_bytes": 20971520,
+        "wall_seconds": 134.9358446887927
+      }
+    }
+  },
+  "coordinates": {
+    "families": {
+      "RISCY": {
+        "clipped": 0,
+        "clipped_rate": 0.0,
+        "excluded_endpoints": 0,
+        "layouts": 1591,
+        "median_cell_density_spearman": 0.6402061742209793,
+        "median_rudy_pin_spearman": 0.8132950245973503,
+        "outside": 0,
+        "outside_rate": 0.0,
+        "positioned_pins": 274479266,
+        "strict_wins": 1591,
+        "win_rate": 1.0,
+        "wins": 1591
+      },
+      "RISCY-FPU": {
+        "clipped": 0,
+        "clipped_rate": 0.0,
+        "excluded_endpoints": 0,
+        "layouts": 1615,
+        "median_cell_density_spearman": 0.5831788642852249,
+        "median_rudy_pin_spearman": 0.7128307114214592,
+        "outside": 0,
+        "outside_rate": 0.0,
+        "positioned_pins": 387821427,
+        "strict_wins": 1603,
+        "win_rate": 0.9925696594427245,
+        "wins": 1603
+      },
+      "zero-riscy": {
+        "clipped": 0,
+        "clipped_rate": 0.0,
+        "excluded_endpoints": 0,
+        "layouts": 1607,
+        "median_cell_density_spearman": 0.5515494796293889,
+        "median_rudy_pin_spearman": 0.7103569652658355,
+        "outside": 0,
+        "outside_rate": 0.0,
+        "positioned_pins": 209718689,
+        "strict_wins": 1541,
+        "win_rate": 0.9589296826384568,
+        "wins": 1541
+      }
+    },
+    "overall": {
+      "clipped": 0,
+      "clipped_rate": 0.0,
+      "excluded_endpoints": 0,
+      "layouts": 4813,
+      "median_cell_density_spearman": 0.6061788452649026,
+      "median_rudy_pin_spearman": 0.7408539912509391,
+      "outside": 0,
+      "outside_rate": 0.0,
+      "positioned_pins": 872019382,
+      "strict_wins": 4735,
+      "win_rate": 0.9837938915437358,
+      "wins": 4735
+    },
+    "protocol": "Eight orientation transforms of unique positioned route pin density against released raster channels 2 and 5, ranked by mean Spearman correlation."
+  },
+  "full_5080_benchmark": "pending",
+  "full_preprocessing": {
+    "finished_monotonic": 899241.658223731,
+    "hwm_at_finish_bytes": 10696839168,
+    "hwm_before_bytes": 558997504,
+    "layouts": 5069,
+    "peak_float32_array_bytes": 10439860120,
+    "peak_open_fds": 7,
+    "positive_scalars": 2609965030,
+    "seconds": 691.5707730579888,
+    "spool_bytes": 15868994992,
+    "started_monotonic": 898550.087450673,
+    "supervised_arcs": 678641859,
+    "target_transform": {
+      "kind": "log1p",
+      "scale_ns": 0.0015450000064447522
+    },
+    "thresholds": {
+      "high_fanout": 45.0,
+      "long_wire_um": 44.494998931884766,
+      "quantile": 0.9
+    }
+  },
+  "git_diff_after_exit_code": 0,
+  "git_diff_before_exit_code": 0,
+  "gpu0_compute_observations": 0,
+  "gpu_snapshots": 4762,
+  "layout_cache": {
+    "bytes": 171926087884,
+    "layouts": 5276,
+    "newly_written_bytes": 109078717057,
+    "reused": 463,
+    "seconds": 1151.0076924579917
+  },
+  "monitors": {
+    "conditioner": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_cache",
+        "conditioner"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "1",
+      "exit_code": 0,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 2092,
+      "gpu_uuids": {
+        "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+        "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      },
+      "max_gap_seconds": 0.500648629036732,
+      "min_mem_available_bytes": 55111405568,
+      "peak_gpu1_job_memory_mib": 824,
+      "peak_gpu1_memory_mib": 834,
+      "peak_main_fds": 50,
+      "peak_main_hwm_bytes": 1049759744,
+      "peak_main_rss_bytes": 1046331392,
+      "peak_tree_rss_bytes": 1046331392,
+      "pid": 2596756,
+      "samples": 2249,
+      "seconds": 1125.607290526037
+    },
+    "initial_conditioner": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_cache",
+        "conditioner"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "1",
+      "exit_code": 1,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 668,
+      "gpu_uuids": {
+        "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+        "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      },
+      "max_gap_seconds": 0.5004783930489793,
+      "min_mem_available_bytes": 54487752704,
+      "peak_gpu1_job_memory_mib": 824,
+      "peak_gpu1_memory_mib": 834,
+      "peak_main_fds": 50,
+      "peak_main_hwm_bytes": 1182507008,
+      "peak_main_rss_bytes": 1182478336,
+      "peak_tree_rss_bytes": 1182478336,
+      "pid": 2587060,
+      "samples": 683,
+      "seconds": 341.8962078309851
+    },
+    "initial_resident": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_smoke",
+        "resident"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "1",
+      "exit_code": 1,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 510,
+      "gpu_uuids": {
+        "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+        "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      },
+      "max_gap_seconds": 0.5004754010587931,
+      "min_mem_available_bytes": 52689383424,
+      "peak_gpu1_job_memory_mib": 26274,
+      "peak_gpu1_memory_mib": 26284,
+      "peak_main_fds": 50,
+      "peak_main_hwm_bytes": 3862732800,
+      "peak_main_rss_bytes": 3862732800,
+      "peak_tree_rss_bytes": 3862732800,
+      "pid": 2612238,
+      "samples": 529,
+      "seconds": 264.80490153399296
+    },
+    "layout": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_cache",
+        "layouts",
+        "--workers",
+        "12"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "",
+      "exit_code": 0,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 0,
+      "gpu_uuids": {},
+      "max_gap_seconds": 0.5089759380789474,
+      "min_mem_available_bytes": 55171112960,
+      "peak_gpu1_job_memory_mib": 0,
+      "peak_gpu1_memory_mib": 0,
+      "peak_main_fds": 34,
+      "peak_main_hwm_bytes": 523165696,
+      "peak_main_rss_bytes": 523165696,
+      "peak_tree_rss_bytes": 9813889024,
+      "pid": 2595410,
+      "samples": 2525,
+      "seconds": 1263.8999172010226
+    },
+    "preprocessing_probe": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_smoke",
+        "preprocess"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "",
+      "exit_code": 0,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 0,
+      "gpu_uuids": {},
+      "max_gap_seconds": 0.5089798509143293,
+      "min_mem_available_bytes": 52689952768,
+      "peak_gpu1_job_memory_mib": 0,
+      "peak_gpu1_memory_mib": 0,
+      "peak_main_fds": 7,
+      "peak_main_hwm_bytes": 10696839168,
+      "peak_main_rss_bytes": 10696003584,
+      "peak_tree_rss_bytes": 10696003584,
+      "pid": 2606321,
+      "samples": 1408,
+      "seconds": 704.8282296230318
+    },
+    "resident": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_smoke",
+        "resident"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "1",
+      "exit_code": 1,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 426,
+      "gpu_uuids": {
+        "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+        "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      },
+      "max_gap_seconds": 0.5004997820360586,
+      "min_mem_available_bytes": 59857424384,
+      "peak_gpu1_job_memory_mib": 26274,
+      "peak_gpu1_memory_mib": 26284,
+      "peak_main_fds": 50,
+      "peak_main_hwm_bytes": 4050628608,
+      "peak_main_rss_bytes": 4047679488,
+      "peak_tree_rss_bytes": 4047679488,
+      "pid": 2615192,
+      "samples": 435,
+      "seconds": 218.12481859500986
+    },
+    "stream": {
+      "command": [
+        ".venv-gpu03/bin/python",
+        "-m",
+        "src.timing.phase3_full5080_smoke",
+        "stream"
+      ],
+      "cuda_device_order": "PCI_BUS_ID",
+      "cuda_visible_devices": "1",
+      "exit_code": 0,
+      "gpu0_compute_observations": 0,
+      "gpu1_job_observations": 856,
+      "gpu_uuids": {
+        "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+        "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+      },
+      "max_gap_seconds": 0.5005116079701111,
+      "min_mem_available_bytes": 58684612608,
+      "peak_gpu1_job_memory_mib": 694,
+      "peak_gpu1_memory_mib": 704,
+      "peak_main_fds": 50,
+      "peak_main_hwm_bytes": 717324288,
+      "peak_main_rss_bytes": 716484608,
+      "peak_tree_rss_bytes": 716484608,
+      "pid": 2608514,
+      "samples": 866,
+      "seconds": 433.5813567150617
+    }
+  },
+  "preprocessing_equivalence": {
+    "layouts": 256,
+    "legacy_and_compact_identical": true,
+    "manifest_sha256": "4f02a5eb865af8489a7c7634effb113dfa324dbb8d752853841c95192965e4a3",
+    "max_abs_diff": 0.0,
+    "stages": {
+      "place": {
+        "compact_seconds": 14.416107300086878,
+        "legacy_seconds": 11.155907146050595,
+        "max_abs_diff": 0.0,
+        "peak_float32_array_bytes": 509818900,
+        "positive_scalars": 127454725,
+        "spool_bytes": 775112548,
+        "supervised_arcs": 33161706,
+        "target_transform": {
+          "kind": "log1p",
+          "scale_ns": 0.0013904999941587448
+        },
+        "thresholds": {
+          "high_fanout": 43.0,
+          "long_wire_um": 44.0,
+          "quantile": 0.9
+        }
+      },
+      "route": {
+        "compact_seconds": 13.58060987200588,
+        "legacy_seconds": 9.071831780020148,
+        "max_abs_diff": 0.0,
+        "peak_float32_array_bytes": 526278776,
+        "positive_scalars": 131569694,
+        "spool_bytes": 800015256,
+        "supervised_arcs": 34217060,
+        "target_transform": {
+          "kind": "log1p",
+          "scale_ns": 0.0015450000064447522
+        },
+        "thresholds": {
+          "high_fanout": 45.0,
+          "long_wire_um": 44.44499969482422,
+          "quantile": 0.9
+        }
+      }
+    }
+  },
+  "source_validation": {
+    "coverage_manifest_sha256": "1e84f118970e8265244162bdc341202687fa454f15c27334d1ddbe711a4c505d",
+    "families": {
+      "RISCY": {
+        "coverage_selected": 1687,
+        "fallbacks": {
+          "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ar": "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ap",
+          "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ar": "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ap",
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ar": "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ap",
+          "RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ar": "RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ap",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ap",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ap",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ap",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ar": "RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ar": "RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ar": "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ar": "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ar": "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ap"
+        },
+        "family": "RISCY",
+        "invalid_alternates": {
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar": {
+            "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ap": {
+              "route_nodes": {
+                "archive_bytes": 142680,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ap/route/nodes.npz",
+                "sha256": "1d1649fbc08157b1771e969bf854ce03d27641dd91b13c4ec749ae5ad60d9ab2"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar": {
+            "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ap": {
+              "route_nodes": {
+                "archive_bytes": 0,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ap/route/nodes.npz",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar": {
+            "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ap": {
+              "route_nodes": {
+                "archive_bytes": 588962,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ap/route/nodes.npz",
+                "sha256": "c31ea19b9763098fe9452b6e710a220be33cfa9a948cc2851295a6a7bdf03e4b"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar": {
+            "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ap": {
+              "place_nodes": {
+                "archive_bytes": 280721,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ap/place/nodes.npz",
+                "sha256": "36510eabcbec3fa85a5fada85dd0fd493db5717e1ea1ed435600c695f041fddb"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar": {
+            "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ap": {
+              "place_nodes": {
+                "archive_bytes": 280883,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ap/place/nodes.npz",
+                "sha256": "479287b8647ed43cd1c50d05108fd3912c8e2cb1ec050e056af914ee3074f133"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar": {
+            "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ap": {
+              "cts_net_edges": {
+                "archive_bytes": 0,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ap/cts/net_edges.npz",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar": {
+            "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ap": {
+              "cts_net_edges": {
+                "archive_bytes": 0,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ap/cts/net_edges.npz",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            }
+          },
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar": {
+            "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ap": {
+              "cts_nodes": {
+                "archive_bytes": 421592,
+                "error": "File is not a zip file",
+                "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ap/cts/nodes.npz",
+                "sha256": "e798b39eb28d0a3fcc1dca387439ce9ecb05f525e0299695936055c9d284be86"
+              }
+            }
+          }
+        },
+        "published_npz_failures": {
+          "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ar": {
+            "route_nodes": {
+              "archive_bytes": 280615,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ar/route/nodes.npz",
+              "sha256": "2d36039737e3f37df67498d24f8d3d1c88b41ceb59531518a4de2a945a35cb88"
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ar": {
+            "route_nodes": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ar/route/nodes.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar": {
+            "route_nodes": {
+              "archive_bytes": 142680,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar/route/nodes.npz",
+              "sha256": "1d1649fbc08157b1771e969bf854ce03d27641dd91b13c4ec749ae5ad60d9ab2"
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar": {
+            "route_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar/route/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ar": {
+            "route_nodes": {
+              "archive_bytes": 589275,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ar/route/nodes.npz",
+              "sha256": "15d51651398cae915f76d67b3a0f5265d8ad1528122b622251944f770e76f1b8"
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar": {
+            "route_nodes": {
+              "archive_bytes": 421465,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar/route/nodes.npz",
+              "sha256": "f6e71c277f2d4b2b0cc507a38ce615b87080fd01fe469cd2110600fcdd78f95a"
+            }
+          },
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5_fi_ap": {
+            "place_nodes": {
+              "archive_bytes": 421807,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5_fi_ap/place/nodes.npz",
+              "sha256": "3464a718d912984a3c178c3350927b74f938109f32b70e085d36c8d17b072a30"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 142382,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ar/place/nodes.npz",
+              "sha256": "7ca2912bbb7afd6fb5140191de9e924ddae8d345f933c5b5ef8c49c7a60591a3"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 894226,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar/place/nodes.npz",
+              "sha256": "1336fa1b6c3354adf2b7e7bfac0e46774fbdb12ca61e62826a32bf5b67ed7b91"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 421578,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ar/place/nodes.npz",
+              "sha256": "0affb6e780964ed847b4e0142132e8a9cfbc4e858a4edcbaf7549a514bc50b17"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 894582,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ar/place/nodes.npz",
+              "sha256": "bcc423bdf7a5c8a08649eee6fdea9e7b7fd252f357bf1d48b498a47bd16645e3"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 142364,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ar/place/nodes.npz",
+              "sha256": "aec924a634387deb76965e9dadaf5283f067bba790026d2e9e76a01d37f46539"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 894547,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar/place/nodes.npz",
+              "sha256": "6a8af81abbcab77e6f4ce761fe30a80e4ce5ccf3d06baddb0d08dd55d47958b5"
+            }
+          },
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ar": {
+            "place_nodes": {
+              "archive_bytes": 894553,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ar/place/nodes.npz",
+              "sha256": "b5497b6d6598bb1765c4b04ac6f7787f4b92082ef67aa3e0c06ef724df9af7cf"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ar": {
+            "cts_nodes": {
+              "archive_bytes": 588861,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ar/cts/nodes.npz",
+              "sha256": "e92cd36cd924e4e128c4f28b6abc36c64ce41a64c7c682344c616d5794b7cf9f"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ar": {
+            "cts_nodes": {
+              "archive_bytes": 893303,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ar/cts/nodes.npz",
+              "sha256": "e303ce3fa8973eb9af3e93cfeda5284dfbccba3850f5036711f5ee1a782a2846"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ar": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ar/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5_fi_ap": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5_fi_ap/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ar": {
+            "cts_nodes": {
+              "archive_bytes": 142416,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ar/cts/nodes.npz",
+              "sha256": "7a190749941015673ca03c7bd7fbd21384c8bb1814d823cac064a4bfaca4f72e"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7_fi_ap": {
+            "cts_nodes": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7_fi_ap/cts/nodes.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ar": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ar/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar": {
+            "cts_nodes": {
+              "archive_bytes": 421647,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar/cts/nodes.npz",
+              "sha256": "c4e0fe4cd7e2de5dc1d96142b5a89c7292176b04baa4c99147fb2223b68dc544"
+            }
+          },
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "unusable_base_layouts": [
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0",
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1",
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0",
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0",
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7",
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1"
+        ],
+        "unusable_selected_variants": [
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar",
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar",
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar",
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5_fi_ap",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar",
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7_fi_ap",
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar",
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar",
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar"
+        ],
+        "verified_layouts": 1676
+      },
+      "RISCY-FPU": {
+        "coverage_selected": 1700,
+        "fallbacks": {},
+        "family": "RISCY-FPU",
+        "invalid_alternates": {},
+        "published_npz_failures": {},
+        "unusable_base_layouts": [],
+        "unusable_selected_variants": [],
+        "verified_layouts": 1700
+      },
+      "zero-riscy": {
+        "coverage_selected": 1693,
+        "fallbacks": {},
+        "family": "zero-riscy",
+        "invalid_alternates": {},
+        "published_npz_failures": {},
+        "unusable_base_layouts": [],
+        "unusable_selected_variants": [],
+        "verified_layouts": 1693
+      }
+    },
+    "invalid_train_groups": [
+      "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0",
+      "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1",
+      "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0",
+      "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5",
+      "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1",
+      "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4",
+      "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5",
+      "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7",
+      "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0",
+      "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7",
+      "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1"
+    ],
+    "planned_train_layouts": 5080,
+    "substituted_fillers": 13,
+    "train_manifest_sha256": "ab4cfebaa29eeae927359b514a314b948d0bcabb156363c1259d95c38d05ff85",
+    "usable_by_family": {
+      "RISCY": 1676,
+      "RISCY-FPU": 1700,
+      "zero-riscy": 1693
+    },
+    "usable_train_layouts": 5069,
+    "verified_train_manifest_sha256": "5c984fab26deeedc3d154c925c3316d4034c74a491bf75b47a99f79d3fe2f310"
+  },
+  "stage2_projection": {
+    "arms": {
+      "B": {
+        "epoch_training_seconds": 157.59612906726494,
+        "epoch_validation_seconds": 1.7393317510141058,
+        "estimated_context_startup_seconds": 0.0,
+        "estimated_preprocessing_seconds": 691.5707730579888,
+        "fifteen_epoch_one_seed_seconds": 3081.6026853321746
+      },
+      "C": {
+        "epoch_training_seconds": 178.97354690040953,
+        "epoch_validation_seconds": 2.2519187980215065,
+        "estimated_context_startup_seconds": 122.3393106169288,
+        "estimated_preprocessing_seconds": 691.5707730579888,
+        "fifteen_epoch_one_seed_seconds": 3532.292069151383
+      },
+      "CD_c64_proj": {
+        "epoch_training_seconds": 269.7936358511736,
+        "epoch_validation_seconds": 3.447558333980851,
+        "estimated_context_startup_seconds": 211.3133547019679,
+        "estimated_preprocessing_seconds": 691.5707730579888,
+        "fifteen_epoch_one_seed_seconds": 5001.502040537273
+      }
+    },
+    "benchmark_based": false,
+    "epochs": 15,
+    "historical_256_steady_epoch_medians": {
+      "B": {
+        "train_seconds": 7.9459823064971715,
+        "val_seconds": 1.739331751014106
+      },
+      "C": {
+        "train_seconds": 9.02382974390639,
+        "val_seconds": 2.2519187980215065
+      },
+      "CD_c64_proj": {
+        "train_seconds": 13.60297026054468,
+        "val_seconds": 3.447558333980851
+      }
+    },
+    "historical_arc_ratio": 19.833435689682283,
+    "method": "Historical 256-layout cached steady epochs scaled by route arc count. Validation stays at 48. No measured full-cohort epoch or mmap I/O overhead.",
+    "seeds": [
+      17,
+      42,
+      2026
+    ],
+    "serial_3models_3seeds_seconds": 34846.190385062495,
+    "single_gpu": true,
+    "supervised_layouts": 5069,
+    "warmup_assumption": "C raw-only warmup scales with resident tensor byte fraction. Includes one preprocessing and startup per seed."
+  },
+  "status": "full_5080_source_blocked",
+  "unusable_route_groups": [
+    "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0",
+    "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1",
+    "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0"
+  ]
+}

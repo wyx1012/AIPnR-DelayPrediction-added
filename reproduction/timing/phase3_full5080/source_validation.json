@@ -1,0 +1,370 @@
+{
+  "coverage_manifest_sha256": "1e84f118970e8265244162bdc341202687fa454f15c27334d1ddbe711a4c505d",
+  "families": {
+    "RISCY": {
+      "coverage_selected": 1687,
+      "fallbacks": {
+        "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ar": "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ap",
+        "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ar": "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ap",
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ar": "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ap",
+        "RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ar": "RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ap",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ap",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ap",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ap",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ar": "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ar": "RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ar": "RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ar": "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ar": "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ar": "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ap"
+      },
+      "family": "RISCY",
+      "invalid_alternates": {
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar": {
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ap": {
+            "route_nodes": {
+              "archive_bytes": 142680,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ap/route/nodes.npz",
+              "sha256": "1d1649fbc08157b1771e969bf854ce03d27641dd91b13c4ec749ae5ad60d9ab2"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar": {
+          "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ap": {
+            "route_nodes": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ap/route/nodes.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar": {
+          "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ap": {
+            "route_nodes": {
+              "archive_bytes": 588962,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ap/route/nodes.npz",
+              "sha256": "c31ea19b9763098fe9452b6e710a220be33cfa9a948cc2851295a6a7bdf03e4b"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar": {
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ap": {
+            "place_nodes": {
+              "archive_bytes": 280721,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ap/place/nodes.npz",
+              "sha256": "36510eabcbec3fa85a5fada85dd0fd493db5717e1ea1ed435600c695f041fddb"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar": {
+          "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ap": {
+            "place_nodes": {
+              "archive_bytes": 280883,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ap/place/nodes.npz",
+              "sha256": "479287b8647ed43cd1c50d05108fd3912c8e2cb1ec050e056af914ee3074f133"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar": {
+          "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ap": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ap/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar": {
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ap": {
+            "cts_net_edges": {
+              "archive_bytes": 0,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ap/cts/net_edges.npz",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar": {
+          "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ap": {
+            "cts_nodes": {
+              "archive_bytes": 421592,
+              "error": "File is not a zip file",
+              "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ap/cts/nodes.npz",
+              "sha256": "e798b39eb28d0a3fcc1dca387439ce9ecb05f525e0299695936055c9d284be86"
+            }
+          }
+        }
+      },
+      "published_npz_failures": {
+        "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ar": {
+          "route_nodes": {
+            "archive_bytes": 280615,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_4_fi_ar/route/nodes.npz",
+            "sha256": "2d36039737e3f37df67498d24f8d3d1c88b41ceb59531518a4de2a945a35cb88"
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ar": {
+          "route_nodes": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_1.5_p_6_fi_ar/route/nodes.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar": {
+          "route_nodes": {
+            "archive_bytes": 142680,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar/route/nodes.npz",
+            "sha256": "1d1649fbc08157b1771e969bf854ce03d27641dd91b13c4ec749ae5ad60d9ab2"
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar": {
+          "route_net_edges": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar/route/net_edges.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ar": {
+          "route_nodes": {
+            "archive_bytes": 589275,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_6_fi_ar/route/nodes.npz",
+            "sha256": "15d51651398cae915f76d67b3a0f5265d8ad1528122b622251944f770e76f1b8"
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar": {
+          "route_nodes": {
+            "archive_bytes": 421465,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar/route/nodes.npz",
+            "sha256": "f6e71c277f2d4b2b0cc507a38ce615b87080fd01fe469cd2110600fcdd78f95a"
+          }
+        },
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5_fi_ap": {
+          "place_nodes": {
+            "archive_bytes": 421807,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5_fi_ap/place/nodes.npz",
+            "sha256": "3464a718d912984a3c178c3350927b74f938109f32b70e085d36c8d17b072a30"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 142382,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_60_fpa_2.0_p_7_fi_ar/place/nodes.npz",
+            "sha256": "7ca2912bbb7afd6fb5140191de9e924ddae8d345f933c5b5ef8c49c7a60591a3"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 894226,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar/place/nodes.npz",
+            "sha256": "1336fa1b6c3354adf2b7e7bfac0e46774fbdb12ca61e62826a32bf5b67ed7b91"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 421578,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_4_fi_ar/place/nodes.npz",
+            "sha256": "0affb6e780964ed847b4e0142132e8a9cfbc4e858a4edcbaf7549a514bc50b17"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 894582,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_5_fi_ar/place/nodes.npz",
+            "sha256": "bcc423bdf7a5c8a08649eee6fdea9e7b7fd252f357bf1d48b498a47bd16645e3"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 142364,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_1_fi_ar/place/nodes.npz",
+            "sha256": "aec924a634387deb76965e9dadaf5283f067bba790026d2e9e76a01d37f46539"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 894547,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar/place/nodes.npz",
+            "sha256": "6a8af81abbcab77e6f4ce761fe30a80e4ce5ccf3d06baddb0d08dd55d47958b5"
+          }
+        },
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ar": {
+          "place_nodes": {
+            "archive_bytes": 894553,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_7_fi_ar/place/nodes.npz",
+            "sha256": "b5497b6d6598bb1765c4b04ac6f7787f4b92082ef67aa3e0c06ef724df9af7cf"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ar": {
+          "cts_nodes": {
+            "archive_bytes": 588861,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_55_fpa_1.5_p_6_fi_ar/cts/nodes.npz",
+            "sha256": "e92cd36cd924e4e128c4f28b6abc36c64ce41a64c7c682344c616d5794b7cf9f"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ar": {
+          "cts_nodes": {
+            "archive_bytes": 893303,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_55_fpa_2.0_p_3_fi_ar/cts/nodes.npz",
+            "sha256": "e303ce3fa8973eb9af3e93cfeda5284dfbccba3850f5036711f5ee1a782a2846"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ar": {
+          "cts_net_edges": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_3_fi_ar/cts/net_edges.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5_fi_ap": {
+          "cts_net_edges": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5_fi_ap/cts/net_edges.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ar": {
+          "cts_nodes": {
+            "archive_bytes": 142416,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_6_fi_ar/cts/nodes.npz",
+            "sha256": "7a190749941015673ca03c7bd7fbd21384c8bb1814d823cac064a4bfaca4f72e"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7_fi_ap": {
+          "cts_nodes": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7_fi_ap/cts/nodes.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar": {
+          "cts_net_edges": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar/cts/net_edges.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ar": {
+          "cts_net_edges": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_3_fi_ar/cts/net_edges.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar": {
+          "cts_nodes": {
+            "archive_bytes": 421647,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar/cts/nodes.npz",
+            "sha256": "c4e0fe4cd7e2de5dc1d96142b5a89c7292176b04baa4c99147fb2223b68dc544"
+          }
+        },
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar": {
+          "cts_net_edges": {
+            "archive_bytes": 0,
+            "error": "File is not a zip file",
+            "path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar/cts/net_edges.npz",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "unusable_base_layouts": [
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0",
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1",
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0",
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0",
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7",
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1"
+      ],
+      "unusable_selected_variants": [
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0_fi_ar",
+        "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1_fi_ar",
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0_fi_ar",
+        "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5_fi_ap",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1_fi_ar",
+        "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4_fi_ar",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7_fi_ap",
+        "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0_fi_ar",
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7_fi_ar",
+        "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1_fi_ar"
+      ],
+      "verified_layouts": 1676
+    },
+    "RISCY-FPU": {
+      "coverage_selected": 1700,
+      "fallbacks": {},
+      "family": "RISCY-FPU",
+      "invalid_alternates": {},
+      "published_npz_failures": {},
+      "unusable_base_layouts": [],
+      "unusable_selected_variants": [],
+      "verified_layouts": 1700
+    },
+    "zero-riscy": {
+      "coverage_selected": 1693,
+      "fallbacks": {},
+      "family": "zero-riscy",
+      "invalid_alternates": {},
+      "published_npz_failures": {},
+      "unusable_base_layouts": [],
+      "unusable_selected_variants": [],
+      "verified_layouts": 1693
+    }
+  },
+  "invalid_train_groups": [
+    "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_0",
+    "RISCY_freq_50_mp_1_fpu_65_fpa_2.0_p_1",
+    "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_0",
+    "RISCY_freq_50_mp_1_fpu_70_fpa_1.0_p_5",
+    "RISCY_freq_50_mp_2_fpu_65_fpa_1.0_p_1",
+    "RISCY_freq_50_mp_2_fpu_65_fpa_1.5_p_4",
+    "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_5",
+    "RISCY_freq_50_mp_3_fpu_75_fpa_1.5_p_7",
+    "RISCY_freq_50_mp_3_fpu_75_fpa_2.0_p_0",
+    "RISCY_freq_50_mp_4_fpu_50_fpa_1.0_p_7",
+    "RISCY_freq_50_mp_4_fpu_50_fpa_1.5_p_1"
+  ],
+  "planned_train_layouts": 5080,
+  "substituted_fillers": 13,
+  "train_manifest_sha256": "ab4cfebaa29eeae927359b514a314b948d0bcabb156363c1259d95c38d05ff85",
+  "usable_by_family": {
+    "RISCY": 1676,
+    "RISCY-FPU": 1700,
+    "zero-riscy": 1693
+  },
+  "usable_train_layouts": 5069,
+  "verified_train_manifest_sha256": "5c984fab26deeedc3d154c925c3316d4034c74a491bf75b47a99f79d3fe2f310"
+}

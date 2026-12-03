@@ -1,0 +1,22 @@
+{
+  "bad": [
+    [
+      "1034-RISCY-a-2-c5-u0.8-m2-p4-f0",
+      "bad_nodes_shape_(0,)"
+    ],
+    [
+      "293-RISCY-a-1-c5-u0.75-m2-p6-f0",
+      "bad_nodes_shape_(0,)"
+    ],
+    [
+      "770-RISCY-a-2-c2-u0.75-m1-p3-f0",
+      "bad_nodes_shape_(0,)"
+    ],
+    [
+      "3959-RISCY-FPU-a-1-c2-u0.8-m4-p4-f0",
+      "exc:File is not a zip file"
+    ]
+  ],
+  "checked": 757,
+  "usable": 753
+}

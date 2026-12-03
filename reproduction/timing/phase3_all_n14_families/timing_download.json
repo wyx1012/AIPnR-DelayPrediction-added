@@ -1,0 +1,26 @@
+{
+  "revision": "df74f33e302f927bf0548dc0d7936ca43b634f2a",
+  "objects": {
+    "Vortex-large.tar.gz": {
+      "bytes": 16967993761,
+      "sha256": "706e46cac7ca42f65c9ae1cc41f5b6ece66e4ecb09748d6bc1227422e4be113a",
+      "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/Vortex-large.tar.gz"
+    },
+    "nvdla-large-part-aa": {
+      "bytes": 21474836480,
+      "sha256": "3f2cebd4d1a58316bf67c22eaf5b6c932f568425f1a9cc1941267a35f91b4950",
+      "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/nvdla-large-part-aa"
+    },
+    "nvdla-large-part-ab": {
+      "bytes": 8568146682,
+      "sha256": "f951364c68cee992b676b563ea0a9a1e86ba43f58ee03bdb17298259408ef4b2",
+      "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/nvdla-large-part-ab"
+    },
+    "openc910-1.tar.gz": {
+      "bytes": 21815524473,
+      "sha256": "8051c1892d908c236d40df8db4f527de2b3f7ce8c3102d249731392eca9c76e4",
+      "source": "https://hf-mirror.com/datasets/CircuitNet/CircuitNet/resolve/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features/openc910-1.tar.gz"
+    }
+  },
+  "wall_seconds": 1407.4545389380073
+}

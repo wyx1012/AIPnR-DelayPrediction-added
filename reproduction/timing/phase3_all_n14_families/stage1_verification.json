@@ -1,0 +1,2502 @@
+{
+  "conditioner": {
+    "cache_bytes": 675724728,
+    "configuration": {
+      "base": 128,
+      "checkpoint": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/checkpoints/n14_cong_control/ldm_Cong_control_best_gen.pt",
+      "checkpoint_sha256": "fd7e1d47d709a7f43fd1f66862e477b72b5aabd320e6109b5c243b7e404cbdad",
+      "finetune_conditioner": false,
+      "node": "n14",
+      "points": 7,
+      "preprocess_tag": "n14-cong-latentdataset-fp32-keep-order-v1",
+      "scale_dims": [
+        [
+          "c64",
+          768
+        ],
+        [
+          "c32",
+          1536
+        ],
+        [
+          "c16",
+          3072
+        ]
+      ],
+      "scales": [
+        "c64",
+        "c32",
+        "c16"
+      ],
+      "shuffle": false,
+      "weight_source": "ema.cond"
+    },
+    "layouts": 184,
+    "new": 101,
+    "reused": 83,
+    "wall_seconds": 55.36653678305447
+  },
+  "coordinates": {
+    "Vortex-large": {
+      "alternative_winners": [],
+      "clipped": 0,
+      "excluded_endpoints": 0,
+      "layouts": 31,
+      "median_cell_density_spearman": 0.3740190774941424,
+      "median_mean_spearman": 0.48208184816990884,
+      "median_pin_rudy_spearman": 0.6079052894088638,
+      "minimum_xy_margin": 0.17657408616025966,
+      "outside": 0,
+      "unique_positioned_endpoints": 92089990,
+      "xy_no_flip_wins": 31
+    },
+    "nvdla-large": {
+      "alternative_winners": [],
+      "clipped": 0,
+      "excluded_endpoints": 0,
+      "layouts": 24,
+      "median_cell_density_spearman": 0.5156956987080077,
+      "median_mean_spearman": 0.6586590786027602,
+      "median_pin_rudy_spearman": 0.7920109409466402,
+      "minimum_xy_margin": 0.31948354211470903,
+      "outside": 0,
+      "unique_positioned_endpoints": 151974320,
+      "xy_no_flip_wins": 24
+    },
+    "openc910-1": {
+      "alternative_winners": [],
+      "clipped": 0,
+      "excluded_endpoints": 0,
+      "layouts": 46,
+      "median_cell_density_spearman": 0.6447150489538904,
+      "median_mean_spearman": 0.7022630657068295,
+      "median_pin_rudy_spearman": 0.7522962453966997,
+      "minimum_xy_margin": 0.2931130573559598,
+      "outside": 0,
+      "unique_positioned_endpoints": 137061360,
+      "xy_no_flip_wins": 46
+    }
+  },
+  "coverage": {
+    "Vortex-large": {
+      "all_stages_complete": 62,
+      "archive_member_count": 505,
+      "archive_objects": [
+        {
+          "bytes": 16967993761,
+          "filename": "Vortex-large.tar.gz",
+          "lfs_sha256": "706e46cac7ca42f65c9ae1cc41f5b6ece66e4ecb09748d6bc1227422e4be113a",
+          "path": "CircuitNet-N14/timing_features/Vortex-large.tar.gz"
+        }
+      ],
+      "archive_present": 74,
+      "assembly_wall_seconds": 701.1592672989937,
+      "complete_with_congestion_input": 54,
+      "complete_with_local_input": 0,
+      "congestion_and_drc_inputs": 59,
+      "congestion_input": 63,
+      "congestion_label": 69,
+      "cts_complete": 74,
+      "cts_net_edges": 74,
+      "cts_nodes": 74,
+      "drc_input": 69,
+      "drc_label": 68,
+      "eligible": 54,
+      "eligible_groups": 31,
+      "exclusion_reasons": {
+        "absent_from_pinned_congestion_release": 11,
+        "missing_timing_components:place_nodes+place_net_edges": 11,
+        "missing_timing_components:route_nodes+route_net_edges": 1
+      },
+      "extract_wall_seconds": 200.80488209798932,
+      "extracted_bytes": 7634614218,
+      "extracted_components": 217,
+      "family": "Vortex-large",
+      "gzip_crc_tar_eof_verified_this_stage": true,
+      "joined_split_archive": 74,
+      "local_congestion_input": 0,
+      "pin_positions": 74,
+      "place_complete": 63,
+      "place_net_edges": 63,
+      "place_nodes": 63,
+      "place_route_with_local_input": 0,
+      "raster_origins": {
+        "pinned_mirror": 54
+      },
+      "route_complete": 73,
+      "route_net_edges": 73,
+      "route_nodes": 73,
+      "routing_sha256_verified": 54,
+      "scan_wall_seconds": 136.17727110302076,
+      "selected": 31,
+      "selected_fillers": {
+        "fi_ap": 4,
+        "fi_ar": 27
+      },
+      "split": "val",
+      "split_count": 74,
+      "split_row": 74,
+      "total_ids": 74
+    },
+    "Vortex-small": {
+      "all_stages_complete": 96,
+      "archive_member_count": 683,
+      "archive_objects": [
+        {
+          "bytes": 3084153830,
+          "filename": "Vortex-small.tar.gz",
+          "lfs_sha256": "265e400442d99d180e195eb72f784b1597de0b6d1bb306a248ec716cf0aedd13",
+          "path": "CircuitNet-N14/timing_features/Vortex-small.tar.gz"
+        }
+      ],
+      "archive_present": 96,
+      "assembly_wall_seconds": 35.34044568997342,
+      "complete_with_congestion_input": 84,
+      "complete_with_local_input": 3,
+      "congestion_and_drc_inputs": 82,
+      "congestion_input": 84,
+      "congestion_label": 89,
+      "cts_complete": 96,
+      "cts_net_edges": 96,
+      "cts_nodes": 96,
+      "drc_input": 94,
+      "drc_label": 86,
+      "eligible": 84,
+      "eligible_groups": 48,
+      "exclusion_reasons": {
+        "absent_from_pinned_congestion_release": 12
+      },
+      "extract_wall_seconds": 0.0,
+      "extracted_bytes": 0,
+      "extracted_components": 0,
+      "family": "Vortex-small",
+      "gzip_crc_tar_eof_verified_this_stage": false,
+      "joined_split_archive": 96,
+      "local_congestion_input": 3,
+      "pin_positions": 96,
+      "place_complete": 96,
+      "place_net_edges": 96,
+      "place_nodes": 96,
+      "place_route_with_local_input": 3,
+      "raster_origins": {
+        "pinned_mirror": 35,
+        "verified_local": 49
+      },
+      "route_complete": 96,
+      "route_net_edges": 96,
+      "route_nodes": 96,
+      "routing_sha256_verified": 84,
+      "scan_wall_seconds": 0.0,
+      "selected": 48,
+      "selected_fillers": {
+        "fi_ap": 5,
+        "fi_ar": 43
+      },
+      "split": "val",
+      "split_count": 96,
+      "split_row": 96,
+      "total_ids": 96
+    },
+    "nvdla-large": {
+      "all_stages_complete": 51,
+      "archive_member_count": 413,
+      "archive_objects": [
+        {
+          "bytes": 21474836480,
+          "filename": "nvdla-large-part-aa",
+          "lfs_sha256": "3f2cebd4d1a58316bf67c22eaf5b6c932f568425f1a9cc1941267a35f91b4950",
+          "path": "CircuitNet-N14/timing_features/nvdla-large-part-aa"
+        },
+        {
+          "bytes": 8568146682,
+          "filename": "nvdla-large-part-ab",
+          "lfs_sha256": "f951364c68cee992b676b563ea0a9a1e86ba43f58ee03bdb17298259408ef4b2",
+          "path": "CircuitNet-N14/timing_features/nvdla-large-part-ab"
+        }
+      ],
+      "archive_present": 68,
+      "assembly_wall_seconds": 1456.9407443689415,
+      "complete_with_congestion_input": 37,
+      "complete_with_local_input": 34,
+      "congestion_and_drc_inputs": 44,
+      "congestion_input": 52,
+      "congestion_label": 61,
+      "cts_complete": 58,
+      "cts_net_edges": 58,
+      "cts_nodes": 58,
+      "drc_input": 58,
+      "drc_label": 54,
+      "eligible": 37,
+      "eligible_groups": 24,
+      "exclusion_reasons": {
+        "absent_from_pinned_congestion_release": 16,
+        "missing_timing_components:place_nodes+place_net_edges+cts_nodes+cts_net_edges+route_nodes+route_net_edges": 10,
+        "missing_timing_components:route_nodes+route_net_edges": 7
+      },
+      "extract_wall_seconds": 297.1573382210918,
+      "extracted_bytes": 13142787297,
+      "extracted_components": 168,
+      "family": "nvdla-large",
+      "gzip_crc_tar_eof_verified_this_stage": true,
+      "joined_split_archive": 68,
+      "local_congestion_input": 47,
+      "pin_positions": 68,
+      "place_complete": 58,
+      "place_net_edges": 58,
+      "place_nodes": 58,
+      "place_route_with_local_input": 34,
+      "raster_origins": {
+        "pinned_mirror": 3,
+        "verified_local": 34
+      },
+      "route_complete": 51,
+      "route_net_edges": 51,
+      "route_nodes": 51,
+      "routing_sha256_verified": 37,
+      "scan_wall_seconds": 244.87593372003175,
+      "selected": 24,
+      "selected_fillers": {
+        "fi_ap": 9,
+        "fi_ar": 15
+      },
+      "split": "test",
+      "split_count": 68,
+      "split_row": 68,
+      "total_ids": 68
+    },
+    "nvdla-small": {
+      "all_stages_complete": 76,
+      "archive_member_count": 659,
+      "archive_objects": [
+        {
+          "bytes": 6620066306,
+          "filename": "nvdla-small.tar.gz",
+          "lfs_sha256": "e12367f2a4da87f1b561130e8e358343dab297f9762af646096d79a0dca6b0da",
+          "path": "CircuitNet-N14/timing_features/nvdla-small.tar.gz"
+        }
+      ],
+      "archive_present": 96,
+      "assembly_wall_seconds": 3.92039991193451,
+      "complete_with_congestion_input": 64,
+      "complete_with_local_input": 58,
+      "congestion_and_drc_inputs": 78,
+      "congestion_input": 82,
+      "congestion_label": 89,
+      "cts_complete": 77,
+      "cts_net_edges": 95,
+      "cts_nodes": 95,
+      "drc_input": 91,
+      "drc_label": 86,
+      "eligible": 58,
+      "eligible_groups": 35,
+      "exclusion_reasons": {
+        "absent_from_pinned_congestion_release": 14,
+        "missing_local_raster_required_by_frozen_phase3b_test": 6,
+        "missing_timing_components:cts_nodes+cts_net_edges": 1,
+        "missing_timing_components:pin_positions": 17,
+        "missing_timing_components:pin_positions+route_nodes+route_net_edges": 1,
+        "missing_timing_components:route_nodes+route_net_edges": 1
+      },
+      "extract_wall_seconds": 0.0,
+      "extracted_bytes": 0,
+      "extracted_components": 0,
+      "family": "nvdla-small",
+      "gzip_crc_tar_eof_verified_this_stage": false,
+      "joined_split_archive": 96,
+      "local_congestion_input": 75,
+      "pin_positions": 78,
+      "place_complete": 78,
+      "place_net_edges": 96,
+      "place_nodes": 96,
+      "place_route_with_local_input": 59,
+      "raster_origins": {
+        "verified_local": 58
+      },
+      "route_complete": 77,
+      "route_net_edges": 94,
+      "route_nodes": 94,
+      "routing_sha256_verified": 58,
+      "scan_wall_seconds": 0.0,
+      "selected": 35,
+      "selected_fillers": {
+        "fi_ap": 7,
+        "fi_ar": 28
+      },
+      "split": "test",
+      "split_count": 96,
+      "split_row": 96,
+      "total_ids": 96
+    },
+    "openc910-1": {
+      "all_stages_complete": 96,
+      "archive_member_count": 683,
+      "archive_objects": [
+        {
+          "bytes": 21815524473,
+          "filename": "openc910-1.tar.gz",
+          "lfs_sha256": "8051c1892d908c236d40df8db4f527de2b3f7ce8c3102d249731392eca9c76e4",
+          "path": "CircuitNet-N14/timing_features/openc910-1.tar.gz"
+        }
+      ],
+      "archive_present": 96,
+      "assembly_wall_seconds": 1693.016947899945,
+      "complete_with_congestion_input": 82,
+      "complete_with_local_input": 75,
+      "congestion_and_drc_inputs": 78,
+      "congestion_input": 82,
+      "congestion_label": 89,
+      "cts_complete": 96,
+      "cts_net_edges": 96,
+      "cts_nodes": 96,
+      "drc_input": 90,
+      "drc_label": 92,
+      "eligible": 82,
+      "eligible_groups": 46,
+      "exclusion_reasons": {
+        "absent_from_pinned_congestion_release": 14
+      },
+      "extract_wall_seconds": 239.2413257129956,
+      "extracted_bytes": 11451975528,
+      "extracted_components": 322,
+      "family": "openc910-1",
+      "gzip_crc_tar_eof_verified_this_stage": true,
+      "joined_split_archive": 96,
+      "local_congestion_input": 75,
+      "pin_positions": 96,
+      "place_complete": 96,
+      "place_net_edges": 96,
+      "place_nodes": 96,
+      "place_route_with_local_input": 75,
+      "raster_origins": {
+        "pinned_mirror": 7,
+        "verified_local": 75
+      },
+      "route_complete": 96,
+      "route_net_edges": 96,
+      "route_nodes": 96,
+      "routing_sha256_verified": 82,
+      "scan_wall_seconds": 161.9759232609067,
+      "selected": 46,
+      "selected_fillers": {
+        "fi_ap": 5,
+        "fi_ar": 41
+      },
+      "split": "test",
+      "split_count": 96,
+      "split_row": 96,
+      "total_ids": 96
+    }
+  },
+  "gpu": {
+    "gpu0_compute_observations": 0,
+    "jobs": [
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.export_maps",
+          "--manifest",
+          "reproduction/timing/phase3_all_n14_families/group_e_reference_manifest.csv",
+          "--gen-cache-dir",
+          "reproduction/timing/phase3_all_n14_families/cache/gen_cong",
+          "--batch-size",
+          "2"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796224161.75885,
+        "log": "reproduction/timing/phase3_all_n14_families/cache/gen_reference.log",
+        "pid": 2022596,
+        "seen_on_gpu1": 33,
+        "snapshot_gap_seconds": 0.6277775764465332,
+        "snapshots": 41,
+        "timestamp": 1796224138.7492561,
+        "wall_seconds": 23.01371717453003
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.export_maps",
+          "--manifest",
+          "reproduction/timing/phase3_all_n14_families/val_all_families_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_all_n14_families/test_all_families_manifest.csv",
+          "--gen-cache-dir",
+          "reproduction/timing/phase3_all_n14_families/cache/gen_cong",
+          "--batch-size",
+          "16"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796224218.1942363,
+        "log": "reproduction/timing/phase3_all_n14_families/cache/gen_export.log",
+        "pid": 2022707,
+        "seen_on_gpu1": 80,
+        "snapshot_gap_seconds": 0.6589305400848389,
+        "snapshots": 100,
+        "timestamp": 1796224161.9910915,
+        "wall_seconds": 56.206135749816895
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.phase3_all_n14_cache",
+          "conditioner"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225240.6334403,
+        "log": "reproduction/timing/phase3_all_n14_families/cache/conditioner.log",
+        "pid": 2024581,
+        "seen_on_gpu1": 97,
+        "snapshot_gap_seconds": 0.7247943878173828,
+        "snapshots": 102,
+        "timestamp": 1796225182.4270597,
+        "wall_seconds": 58.209954500198364
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/B/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/B",
+          "--device",
+          "cuda",
+          "--split",
+          "val",
+          "--seed",
+          "42",
+          "--model",
+          "graph_only",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225250.2638705,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/B.log",
+        "pid": 2024911,
+        "seen_on_gpu1": 12,
+        "snapshot_gap_seconds": 0.5775284767150879,
+        "snapshots": 17,
+        "timestamp": 1796225241.3025372,
+        "wall_seconds": 8.97700834274292
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/C/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/C",
+          "--device",
+          "cuda",
+          "--split",
+          "val",
+          "--seed",
+          "42",
+          "--model",
+          "raw_raster",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225257.3114223,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/C.log",
+        "pid": 2025010,
+        "seen_on_gpu1": 8,
+        "snapshot_gap_seconds": 0.5766079425811768,
+        "snapshots": 13,
+        "timestamp": 1796225250.5109575,
+        "wall_seconds": 6.803473711013794
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/D_c64/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_c64",
+          "--device",
+          "cuda",
+          "--split",
+          "val",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225264.3064537,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_c64.log",
+        "pid": 2025054,
+        "seen_on_gpu1": 9,
+        "snapshot_gap_seconds": 0.6222984790802002,
+        "snapshots": 13,
+        "timestamp": 1796225257.5266714,
+        "wall_seconds": 6.782467842102051
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/D_all/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_all",
+          "--device",
+          "cuda",
+          "--split",
+          "val",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225272.4363565,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_all.log",
+        "pid": 2025099,
+        "seen_on_gpu1": 10,
+        "snapshot_gap_seconds": 0.5893459320068359,
+        "snapshots": 15,
+        "timestamp": 1796225264.5399568,
+        "wall_seconds": 7.899414777755737
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_fusion_ext/runs/42/route/CD_c64_proj/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/CD_c64_proj",
+          "--device",
+          "cuda",
+          "--split",
+          "val",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "64",
+          "--sample_id",
+          "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225280.0323753,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/CD_c64_proj.log",
+        "pid": 2025220,
+        "seen_on_gpu1": 9,
+        "snapshot_gap_seconds": 0.6261188983917236,
+        "snapshots": 14,
+        "timestamp": 1796225272.6435184,
+        "wall_seconds": 7.391777276992798
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_fusion_ext/runs/42/route/E_cd_gen/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/E_cd_gen",
+          "--device",
+          "cuda",
+          "--split",
+          "val",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "64",
+          "--gen_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/gen_cong",
+          "--sample_id",
+          "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225287.0220356,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/E_cd_gen.log",
+        "pid": 2025266,
+        "seen_on_gpu1": 9,
+        "snapshot_gap_seconds": 0.5849518775939941,
+        "snapshots": 13,
+        "timestamp": 1796225280.2804067,
+        "wall_seconds": 6.744737148284912
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/B/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/B",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "graph_only",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225300.4197464,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/B.log",
+        "pid": 2025311,
+        "seen_on_gpu1": 19,
+        "snapshot_gap_seconds": 0.6415491104125977,
+        "snapshots": 24,
+        "timestamp": 1796225287.2308826,
+        "wall_seconds": 13.191797018051147
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/C/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/C",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "raw_raster",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225313.0159523,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/C.log",
+        "pid": 2025380,
+        "seen_on_gpu1": 18,
+        "snapshot_gap_seconds": 0.589930534362793,
+        "snapshots": 23,
+        "timestamp": 1796225300.6296089,
+        "wall_seconds": 12.389165878295898
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/D_c64/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_c64",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225326.8337705,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_c64.log",
+        "pid": 2025446,
+        "seen_on_gpu1": 20,
+        "snapshot_gap_seconds": 0.6062865257263184,
+        "snapshots": 25,
+        "timestamp": 1796225313.23622,
+        "wall_seconds": 13.600662469863892
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/D_all/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_all",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225342.493339,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_all.log",
+        "pid": 2025515,
+        "seen_on_gpu1": 23,
+        "snapshot_gap_seconds": 0.6285834312438965,
+        "snapshots": 28,
+        "timestamp": 1796225327.0611274,
+        "wall_seconds": 15.450458526611328
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_fusion_ext/runs/42/route/CD_c64_proj/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/CD_c64_proj",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "64",
+          "--sample_id",
+          "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225355.7616053,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/CD_c64_proj.log",
+        "pid": 2025663,
+        "seen_on_gpu1": 19,
+        "snapshot_gap_seconds": 0.6025922298431396,
+        "snapshots": 24,
+        "timestamp": 1796225342.7228405,
+        "wall_seconds": 13.041563510894775
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_fusion_ext/runs/42/route/E_cd_gen/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/E_cd_gen",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "64",
+          "--gen_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/gen_cong",
+          "--sample_id",
+          "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225369.6346335,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/E_cd_gen.log",
+        "pid": 2025732,
+        "seen_on_gpu1": 20,
+        "snapshot_gap_seconds": 0.593475341796875,
+        "snapshots": 25,
+        "timestamp": 1796225355.970268,
+        "wall_seconds": 13.682767391204834
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/B/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/B",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "graph_only",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225377.1843166,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/B.log",
+        "pid": 2025802,
+        "seen_on_gpu1": 9,
+        "snapshot_gap_seconds": 0.6065144538879395,
+        "snapshots": 14,
+        "timestamp": 1796225369.9269052,
+        "wall_seconds": 7.260547399520874
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/C/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/C",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "raw_raster",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225384.8230217,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/C.log",
+        "pid": 2025849,
+        "seen_on_gpu1": 10,
+        "snapshot_gap_seconds": 0.6021344661712646,
+        "snapshots": 14,
+        "timestamp": 1796225377.4243894,
+        "wall_seconds": 7.402050971984863
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/D_c64/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_c64",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225393.0883625,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_c64.log",
+        "pid": 2025896,
+        "seen_on_gpu1": 10,
+        "snapshot_gap_seconds": 0.595653772354126,
+        "snapshots": 15,
+        "timestamp": 1796225385.0685816,
+        "wall_seconds": 8.03596019744873
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_multifamily/runs/42/route/D_all/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_all",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "0",
+          "--sample_id",
+          "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225402.4664001,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_all.log",
+        "pid": 2026011,
+        "seen_on_gpu1": 12,
+        "snapshot_gap_seconds": 0.5726335048675537,
+        "snapshots": 17,
+        "timestamp": 1796225393.3548775,
+        "wall_seconds": 9.1420738697052
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_fusion_ext/runs/42/route/CD_c64_proj/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/CD_c64_proj",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "64",
+          "--sample_id",
+          "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225410.5722613,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/CD_c64_proj.log",
+        "pid": 2026063,
+        "seen_on_gpu1": 10,
+        "snapshot_gap_seconds": 0.5807414054870605,
+        "snapshots": 15,
+        "timestamp": 1796225402.682163,
+        "wall_seconds": 7.893073558807373
+      },
+      {
+        "command": [
+          "/home/yxwang1/AIPnR/CLDRoute/.venv-gpu03/bin/python",
+          "-u",
+          "-m",
+          "src.timing.evaluate",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/train_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/val_manifest.csv",
+          "--manifest",
+          "reproduction/timing/phase3_multifamily/test_manifest.csv",
+          "--evaluation-manifest",
+          "reproduction/timing/phase3_all_n14_families/smoke/manifest.csv",
+          "--checkpoint",
+          "reproduction/timing/phase3_fusion_ext/runs/42/route/E_cd_gen/train/checkpoint.pt",
+          "--output-dir",
+          "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/E_cd_gen",
+          "--device",
+          "cuda",
+          "--split",
+          "test",
+          "--seed",
+          "42",
+          "--model",
+          "conditioner",
+          "--graph_stage",
+          "route",
+          "--label_stage",
+          "route",
+          "--zero_policy",
+          "keep",
+          "--batch_edges",
+          "32768",
+          "--export_format",
+          "npz",
+          "--layout_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/layouts",
+          "--context_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/conditioner",
+          "--context_proj_dim",
+          "64",
+          "--gen_cache_dir",
+          "reproduction/timing/phase3_all_n14_families/cache/gen_cong",
+          "--sample_id",
+          "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        ],
+        "device_order": "PCI_BUS_ID",
+        "devices": "1",
+        "event": "start",
+        "exit_code": 0,
+        "gpu_uuids": {
+          "0": "GPU-7fbba69c-2788-04e6-b285-d6db5c7aeddc",
+          "1": "GPU-d5809b5e-c0ab-023f-9a76-4c93af4980ea"
+        },
+        "last_sample": 1796225418.7975402,
+        "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/E_cd_gen.log",
+        "pid": 2026113,
+        "seen_on_gpu1": 10,
+        "snapshot_gap_seconds": 0.6033062934875488,
+        "snapshots": 15,
+        "timestamp": 1796225410.7791321,
+        "wall_seconds": 8.021290302276611
+      }
+    ],
+    "maximum_snapshot_gap_seconds": 0.7247943878173828,
+    "peak_job_memory_mib": 21328,
+    "peak_process_mib_by_log": {
+      "reproduction/timing/phase3_all_n14_families/cache/conditioner.log": 826,
+      "reproduction/timing/phase3_all_n14_families/cache/gen_export.log": 3128,
+      "reproduction/timing/phase3_all_n14_families/cache/gen_reference.log": 1428,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/B.log": 10334,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/C.log": 10360,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/CD_c64_proj.log": 10360,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_all.log": 10360,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_c64.log": 10360,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/E_cd_gen.log": 10360,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/B.log": 21256,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/C.log": 21326,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/CD_c64_proj.log": 21326,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_all.log": 21328,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_c64.log": 21308,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/E_cd_gen.log": 21326,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/B.log": 10442,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/C.log": 10466,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/CD_c64_proj.log": 10468,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_all.log": 10468,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_c64.log": 10466,
+      "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/E_cd_gen.log": 10468
+    },
+    "snapshots": 567
+  },
+  "group_e": {
+    "batch_size": 16,
+    "cache_bytes": 97046520,
+    "equivalence": {
+      "batch_size": 2,
+      "max_abs_diff": 0.0,
+      "mean_max_abs_diff": 0.0,
+      "reference": "src/n14/ldm_control/latent_sampler.py",
+      "reference_sha256": "4594d9e673616481e2e2367366245f662a7f3f11d242067f60478cf21fec1942",
+      "sample_ids": [
+        "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+        "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+      ],
+      "variance_max_abs_diff": 0.0
+    },
+    "export_wall_seconds": 53.44303789595142,
+    "families": {
+      "Vortex-large": {
+        "bytes": 16351415,
+        "entries": 31,
+        "maximum_mean": 0.14329911768436432,
+        "maximum_variance": 0.003618435701355338,
+        "minimum_mean": 0.11501295864582062,
+        "minimum_variance": 1.5858171309446334e-07,
+        "reused": 0,
+        "sample_seconds": 12.49926921325823
+      },
+      "Vortex-small": {
+        "bytes": 25318320,
+        "entries": 48,
+        "maximum_mean": 0.14590264856815338,
+        "maximum_variance": 0.004230252001434565,
+        "minimum_mean": 0.11482200026512146,
+        "minimum_variance": 2.7112260880812755e-08,
+        "reused": 48,
+        "sample_seconds": 19.36416396603454
+      },
+      "nvdla-large": {
+        "bytes": 12657944,
+        "entries": 24,
+        "maximum_mean": 0.1436963528394699,
+        "maximum_variance": 0.003968148957937956,
+        "minimum_mean": 0.11532682925462723,
+        "minimum_variance": 2.460588177655154e-07,
+        "reused": 0,
+        "sample_seconds": 14.588288673570787
+      },
+      "nvdla-small": {
+        "bytes": 18461275,
+        "entries": 35,
+        "maximum_mean": 0.14322583377361298,
+        "maximum_variance": 0.0040267412550747395,
+        "minimum_mean": 0.11398246139287949,
+        "minimum_variance": 5.577708961368444e-08,
+        "reused": 35,
+        "sample_seconds": 14.171251330539235
+      },
+      "openc910-1": {
+        "bytes": 24257566,
+        "entries": 46,
+        "maximum_mean": 0.1436612606048584,
+        "maximum_variance": 0.0036227828823029995,
+        "minimum_mean": 0.11561114341020584,
+        "minimum_variance": 6.66305908225695e-08,
+        "reused": 0,
+        "sample_seconds": 26.584972389988256
+      }
+    },
+    "peak_cuda_allocated_bytes": 1701578752,
+    "peak_cuda_reserved_bytes": 2527068160,
+    "protocol": {
+      "cfg_scale": 0.0,
+      "channels": [
+        "gen_mean",
+        "gen_var"
+      ],
+      "cuda_visible_devices": "1",
+      "draws": 8,
+      "eta": 0.0,
+      "layout_count": 184,
+      "ldm_ckpt_sha256": "fd7e1d47d709a7f43fd1f66862e477b72b5aabd320e6109b5c243b7e404cbdad",
+      "manifests": {
+        "reproduction/timing/phase3_all_n14_families/test_all_families_manifest.csv": "eb1c9f284d9b60aeed5c5e1ed1cc5a43f1e717e6a930afb24e8e18ea0015d4cb",
+        "reproduction/timing/phase3_all_n14_families/val_all_families_manifest.csv": "e8dd114812a9b9da331c7c5b9abbbfa7ea2e0556d23b4b9cfa363944397092df"
+      },
+      "sampler_tag": "n14-official-ddim-fp32-s100-e0-cfg0-z3-n8-seed1234-v1",
+      "seed": 1234,
+      "steps": 100,
+      "vae_sha256": "5b652f47498be121512eb2d6fb36d6b3abcc5e69433750560d565aa8da395d90",
+      "z_clip": 3.0
+    }
+  },
+  "layout_cache": {
+    "Vortex-large": {
+      "cache_bytes": 11242707163,
+      "family": "Vortex-large",
+      "layouts": 31,
+      "peak": {
+        "arcs": {
+          "count": 2139660,
+          "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        },
+        "bytes": {
+          "count": 370297029,
+          "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        },
+        "compact_nodes": {
+          "count": 3033281,
+          "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        },
+        "published_nodes": {
+          "count": 3055813,
+          "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar"
+        }
+      },
+      "reused": 0,
+      "wall_seconds": 470.88172843295615
+    },
+    "Vortex-small": {
+      "cache_bytes": 2488982192,
+      "family": "Vortex-small",
+      "layouts": 48,
+      "peak": {
+        "arcs": {
+          "count": 306675,
+          "sample_id": "Vortex-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2_fi_ar"
+        },
+        "bytes": {
+          "count": 52680901,
+          "sample_id": "Vortex-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2_fi_ar"
+        },
+        "compact_nodes": {
+          "count": 428061,
+          "sample_id": "Vortex-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2_fi_ar"
+        },
+        "published_nodes": {
+          "count": 428277,
+          "sample_id": "Vortex-small_freq_200_mp_2_fpu_60_fpa_1.0_p_2_fi_ar"
+        }
+      },
+      "reused": 48,
+      "wall_seconds": 4.011543185915798
+    },
+    "nvdla-large": {
+      "cache_bytes": 18556772984,
+      "family": "nvdla-large",
+      "layouts": 24,
+      "peak": {
+        "arcs": {
+          "count": 4584769,
+          "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        },
+        "bytes": {
+          "count": 795120517,
+          "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        },
+        "compact_nodes": {
+          "count": 6527512,
+          "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        },
+        "published_nodes": {
+          "count": 6527578,
+          "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        }
+      },
+      "reused": 0,
+      "wall_seconds": 941.6904889380094,
+      "workers": 3
+    },
+    "nvdla-small": {
+      "cache_bytes": 4543858479,
+      "family": "nvdla-small",
+      "layouts": 35,
+      "peak": {
+        "arcs": {
+          "count": 767093,
+          "sample_id": "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        },
+        "bytes": {
+          "count": 131628997,
+          "sample_id": "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        },
+        "compact_nodes": {
+          "count": 1068580,
+          "sample_id": "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        },
+        "published_nodes": {
+          "count": 1068661,
+          "sample_id": "nvdla-small_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar"
+        }
+      },
+      "reused": 35,
+      "wall_seconds": 4.008077525999397
+    },
+    "openc910-1": {
+      "cache_bytes": 17237681958,
+      "family": "openc910-1",
+      "layouts": 46,
+      "peak": {
+        "arcs": {
+          "count": 2241813,
+          "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        },
+        "bytes": {
+          "count": 377777029,
+          "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        },
+        "compact_nodes": {
+          "count": 3008124,
+          "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        },
+        "published_nodes": {
+          "count": 3008131,
+          "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar"
+        }
+      },
+      "reused": 0,
+      "wall_seconds": 306.0183588590007,
+      "workers": 6
+    }
+  },
+  "runs": {
+    "Vortex-large/B": {
+      "arcs": 2139660,
+      "eval_wall_seconds": 6.332276417990215,
+      "family": "Vortex-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/B.log",
+      "max_abs_metric_diff": 2.0605739337042905e-13,
+      "model": "B",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462753,
+          2157,
+          1796225249415131782
+        ],
+        "prediction_index.csv": [
+          2417462752,
+          103,
+          1796225249411131721
+        ],
+        "predictions/0000.npz": [
+          2417462751,
+          119823440,
+          1796225246715091026
+        ],
+        "timing_summary.json": [
+          2417462755,
+          11865,
+          1796225249419131842
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8838149632,
+      "peak_cuda_reserved_bytes": 10093592576,
+      "peak_nvidia_smi_mib": 10334,
+      "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 8558640,
+      "verification_seconds": 10.798369396943599
+    },
+    "Vortex-large/C": {
+      "arcs": 2139660,
+      "eval_wall_seconds": 4.528182771988213,
+      "family": "Vortex-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/C.log",
+      "max_abs_metric_diff": 2.2737367544323206e-13,
+      "model": "C",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462761,
+          2147,
+          1796225256687241466
+        ],
+        "prediction_index.csv": [
+          2417462760,
+          103,
+          1796225256679241346
+        ],
+        "predictions/0000.npz": [
+          2417462759,
+          119823440,
+          1796225253983200695
+        ],
+        "timing_summary.json": [
+          2417462763,
+          13034,
+          1796225256691241527
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8867185664,
+      "peak_cuda_reserved_bytes": 10120855552,
+      "peak_nvidia_smi_mib": 10360,
+      "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 8558640,
+      "verification_seconds": 10.015100977034308
+    },
+    "Vortex-large/CD_c64_proj": {
+      "arcs": 2139660,
+      "eval_wall_seconds": 4.921755060087889,
+      "family": "Vortex-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/CD_c64_proj.log",
+      "max_abs_metric_diff": 2.0605739337042905e-13,
+      "model": "CD_c64_proj",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462785,
+          2144,
+          1796225279491584652
+        ],
+        "prediction_index.csv": [
+          2417462784,
+          103,
+          1796225279487584592
+        ],
+        "predictions/0000.npz": [
+          2417462783,
+          119823440,
+          1796225276855545039
+        ],
+        "timing_summary.json": [
+          2417462787,
+          13902,
+          1796225279495584712
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8867546624,
+      "peak_cuda_reserved_bytes": 10120855552,
+      "peak_nvidia_smi_mib": 10360,
+      "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 8558640,
+      "verification_seconds": 10.672848736983724
+    },
+    "Vortex-large/D_all": {
+      "arcs": 2139660,
+      "eval_wall_seconds": 5.749282265896909,
+      "family": "Vortex-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_all.log",
+      "max_abs_metric_diff": 2.3447910280083306e-13,
+      "model": "D_all",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462777,
+          2145,
+          1796225271863469983
+        ],
+        "prediction_index.csv": [
+          2417462776,
+          103,
+          1796225271855469862
+        ],
+        "predictions/0000.npz": [
+          2417462775,
+          119823440,
+          1796225269247430628
+        ],
+        "timing_summary.json": [
+          2417462779,
+          13716,
+          1796225271867470043
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8868706304,
+      "peak_cuda_reserved_bytes": 10120855552,
+      "peak_nvidia_smi_mib": 10360,
+      "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 8558640,
+      "verification_seconds": 9.98980489501264
+    },
+    "Vortex-large/D_c64": {
+      "arcs": 2139660,
+      "eval_wall_seconds": 4.9359589400701225,
+      "family": "Vortex-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/D_c64.log",
+      "max_abs_metric_diff": 2.2737367544323206e-13,
+      "model": "D_c64",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462769,
+          2143,
+          1796225263811348802
+        ],
+        "prediction_index.csv": [
+          2417462768,
+          103,
+          1796225263807348742
+        ],
+        "predictions/0000.npz": [
+          2417462767,
+          119823440,
+          1796225261091307835
+        ],
+        "timing_summary.json": [
+          2417462771,
+          13570,
+          1796225263815348862
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8865609216,
+      "peak_cuda_reserved_bytes": 10120855552,
+      "peak_nvidia_smi_mib": 10360,
+      "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 8558640,
+      "verification_seconds": 10.715193910058588
+    },
+    "Vortex-large/E_cd_gen": {
+      "arcs": 2139660,
+      "eval_wall_seconds": 4.826498162001371,
+      "family": "Vortex-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/Vortex-large/E_cd_gen.log",
+      "max_abs_metric_diff": 1.9539925233402755e-13,
+      "model": "E_cd_gen",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462793,
+          2148,
+          1796225286487689707
+        ],
+        "prediction_index.csv": [
+          2417462792,
+          103,
+          1796225286483689647
+        ],
+        "predictions/0000.npz": [
+          2417462791,
+          119823440,
+          1796225283843650016
+        ],
+        "timing_summary.json": [
+          2417462795,
+          14815,
+          1796225286491689767
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8868082176,
+      "peak_cuda_reserved_bytes": 10120855552,
+      "peak_nvidia_smi_mib": 10360,
+      "sample_id": "Vortex-large_freq_200_mp_1_fpu_55_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 8558640,
+      "verification_seconds": 10.384283341933042
+    },
+    "nvdla-large/B": {
+      "arcs": 4584769,
+      "eval_wall_seconds": 10.554037473048083,
+      "family": "nvdla-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/B.log",
+      "max_abs_metric_diff": 1.1226575225009583e-12,
+      "model": "B",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462802,
+          2158,
+          1796225299443883986
+        ],
+        "prediction_index.csv": [
+          2417462801,
+          102,
+          1796225299439883926
+        ],
+        "predictions/0000.npz": [
+          2417462800,
+          256749540,
+          1796225291859770304
+        ],
+        "timing_summary.json": [
+          2417462804,
+          11889,
+          1796225299447884046
+        ]
+      },
+      "peak_cuda_allocated_bytes": 18957327360,
+      "peak_cuda_reserved_bytes": 21546139648,
+      "peak_nvidia_smi_mib": 21256,
+      "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 18339076,
+      "verification_seconds": 24.47376342304051
+    },
+    "nvdla-large/C": {
+      "arcs": 4584769,
+      "eval_wall_seconds": 10.014555691974238,
+      "family": "nvdla-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/C.log",
+      "max_abs_metric_diff": 1.2079226507921703e-12,
+      "model": "C",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462810,
+          2150,
+          1796225312312076600
+        ],
+        "prediction_index.csv": [
+          2417462809,
+          102,
+          1796225312308076540
+        ],
+        "predictions/0000.npz": [
+          2417462808,
+          256749540,
+          1796225304755963540
+        ],
+        "timing_summary.json": [
+          2417462812,
+          13055,
+          1796225312316076660
+        ]
+      },
+      "peak_cuda_allocated_bytes": 19012656640,
+      "peak_cuda_reserved_bytes": 21619539968,
+      "peak_nvidia_smi_mib": 21326,
+      "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 18339076,
+      "verification_seconds": 22.95984698610846
+    },
+    "nvdla-large/CD_c64_proj": {
+      "arcs": 4584769,
+      "eval_wall_seconds": 10.848925465950742,
+      "family": "nvdla-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/CD_c64_proj.log",
+      "max_abs_metric_diff": 1.1652900866465643e-12,
+      "model": "CD_c64_proj",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462834,
+          2142,
+          1796225355288717486
+        ],
+        "prediction_index.csv": [
+          2417462833,
+          102,
+          1796225355284717426
+        ],
+        "predictions/0000.npz": [
+          2417462832,
+          256749540,
+          1796225347704604648
+        ],
+        "timing_summary.json": [
+          2417462836,
+          13915,
+          1796225355292717545
+        ]
+      },
+      "peak_cuda_allocated_bytes": 19014886400,
+      "peak_cuda_reserved_bytes": 21619539968,
+      "peak_nvidia_smi_mib": 21326,
+      "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 18339076,
+      "verification_seconds": 22.05068845092319
+    },
+    "nvdla-large/D_all": {
+      "arcs": 4584769,
+      "eval_wall_seconds": 13.016362449969165,
+      "family": "nvdla-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_all.log",
+      "max_abs_metric_diff": 1.1795009413617663e-12,
+      "model": "D_all",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462826,
+          2142,
+          1796225341680514943
+        ],
+        "prediction_index.csv": [
+          2417462825,
+          102,
+          1796225341676514883
+        ],
+        "predictions/0000.npz": [
+          2417462824,
+          256749540,
+          1796225334064401428
+        ],
+        "timing_summary.json": [
+          2417462828,
+          13724,
+          1796225341688515062
+        ]
+      },
+      "peak_cuda_allocated_bytes": 19014802432,
+      "peak_cuda_reserved_bytes": 21621637120,
+      "peak_nvidia_smi_mib": 21328,
+      "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 18339076,
+      "verification_seconds": 22.085996721987613
+    },
+    "nvdla-large/D_c64": {
+      "arcs": 4584769,
+      "eval_wall_seconds": 11.13131498801522,
+      "family": "nvdla-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/D_c64.log",
+      "max_abs_metric_diff": 1.1226575225009583e-12,
+      "model": "D_c64",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462818,
+          2143,
+          1796225326144283266
+        ],
+        "prediction_index.csv": [
+          2417462817,
+          102,
+          1796225326140283206
+        ],
+        "predictions/0000.npz": [
+          2417462816,
+          256749540,
+          1796225318336166652
+        ],
+        "timing_summary.json": [
+          2417462820,
+          13582,
+          1796225326152283385
+        ]
+      },
+      "peak_cuda_allocated_bytes": 19012049920,
+      "peak_cuda_reserved_bytes": 21600665600,
+      "peak_nvidia_smi_mib": 21308,
+      "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 18339076,
+      "verification_seconds": 22.246358347008936
+    },
+    "nvdla-large/E_cd_gen": {
+      "arcs": 4584769,
+      "eval_wall_seconds": 11.057806469965726,
+      "family": "nvdla-large",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/nvdla-large/E_cd_gen.log",
+      "max_abs_metric_diff": 1.2079226507921703e-12,
+      "model": "E_cd_gen",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462842,
+          2161,
+          1796225369056922057
+        ],
+        "prediction_index.csv": [
+          2417462841,
+          102,
+          1796225369020921523
+        ],
+        "predictions/0000.npz": [
+          2417462840,
+          256749540,
+          1796225361304806918
+        ],
+        "timing_summary.json": [
+          2417462844,
+          14856,
+          1796225369116922948
+        ]
+      },
+      "peak_cuda_allocated_bytes": 19015421952,
+      "peak_cuda_reserved_bytes": 21619539968,
+      "peak_nvidia_smi_mib": 21326,
+      "sample_id": "nvdla-large_freq_200_mp_1_fpu_60_fpa_1.0_p_4_fi_ar",
+      "valid_labels": 18339076,
+      "verification_seconds": 22.72244117304217
+    },
+    "openc910-1/B": {
+      "arcs": 2241813,
+      "eval_wall_seconds": 5.024806695990264,
+      "family": "openc910-1",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/B.log",
+      "max_abs_metric_diff": 1.2079226507921703e-12,
+      "model": "B",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462851,
+          2139,
+          1796225376489032340
+        ],
+        "prediction_index.csv": [
+          2417462850,
+          101,
+          1796225376485032281
+        ],
+        "predictions/0000.npz": [
+          2417462849,
+          125544000,
+          1796225373164983028
+        ],
+        "timing_summary.json": [
+          2417462853,
+          11870,
+          1796225376493032400
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8902453248,
+      "peak_cuda_reserved_bytes": 10206838784,
+      "peak_nvidia_smi_mib": 10442,
+      "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar",
+      "valid_labels": 8967252,
+      "verification_seconds": 11.700660233036615
+    },
+    "openc910-1/C": {
+      "arcs": 2241813,
+      "eval_wall_seconds": 5.184321852051653,
+      "family": "openc910-1",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/C.log",
+      "max_abs_metric_diff": 1.2789769243681803e-12,
+      "model": "C",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462859,
+          2141,
+          1796225384105145252
+        ],
+        "prediction_index.csv": [
+          2417462858,
+          101,
+          1796225384097145133
+        ],
+        "predictions/0000.npz": [
+          2417462857,
+          125544000,
+          1796225380705094858
+        ],
+        "timing_summary.json": [
+          2417462861,
+          13063,
+          1796225384109145311
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8929571328,
+      "peak_cuda_reserved_bytes": 10232004608,
+      "peak_nvidia_smi_mib": 10466,
+      "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar",
+      "valid_labels": 8967252,
+      "verification_seconds": 10.727361424011178
+    },
+    "openc910-1/CD_c64_proj": {
+      "arcs": 2241813,
+      "eval_wall_seconds": 5.804673537961207,
+      "family": "openc910-1",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/CD_c64_proj.log",
+      "max_abs_metric_diff": 1.1084466677857563e-12,
+      "model": "CD_c64_proj",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462883,
+          2126,
+          1796225409913527114
+        ],
+        "prediction_index.csv": [
+          2417462882,
+          101,
+          1796225409909527055
+        ],
+        "predictions/0000.npz": [
+          2417462881,
+          125544000,
+          1796225406529477109
+        ],
+        "timing_summary.json": [
+          2417462885,
+          13908,
+          1796225409921527232
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8931648512,
+      "peak_cuda_reserved_bytes": 10234101760,
+      "peak_nvidia_smi_mib": 10468,
+      "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar",
+      "valid_labels": 8967252,
+      "verification_seconds": 9.928012074087746
+    },
+    "openc910-1/D_all": {
+      "arcs": 2241813,
+      "eval_wall_seconds": 6.649779858067632,
+      "family": "openc910-1",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_all.log",
+      "max_abs_metric_diff": 1.1795009413617663e-12,
+      "model": "D_all",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462875,
+          2140,
+          1796225401625404608
+        ],
+        "prediction_index.csv": [
+          2417462874,
+          101,
+          1796225401621404549
+        ],
+        "predictions/0000.npz": [
+          2417462873,
+          125544000,
+          1796225398301355443
+        ],
+        "timing_summary.json": [
+          2417462877,
+          13743,
+          1796225401633404727
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8931564544,
+      "peak_cuda_reserved_bytes": 10234101760,
+      "peak_nvidia_smi_mib": 10468,
+      "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar",
+      "valid_labels": 8967252,
+      "verification_seconds": 10.389982145046815
+    },
+    "openc910-1/D_c64": {
+      "arcs": 2241813,
+      "eval_wall_seconds": 5.621563463937491,
+      "family": "openc910-1",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/D_c64.log",
+      "max_abs_metric_diff": 1.0800249583553523e-12,
+      "model": "D_c64",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462867,
+          2137,
+          1796225392325267003
+        ],
+        "prediction_index.csv": [
+          2417462866,
+          101,
+          1796225392321266945
+        ],
+        "predictions/0000.npz": [
+          2417462865,
+          125544000,
+          1796225389005217843
+        ],
+        "timing_summary.json": [
+          2417462869,
+          13595,
+          1796225392333267122
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8929751040,
+      "peak_cuda_reserved_bytes": 10232004608,
+      "peak_nvidia_smi_mib": 10466,
+      "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar",
+      "valid_labels": 8967252,
+      "verification_seconds": 10.426833334960975
+    },
+    "openc910-1/E_cd_gen": {
+      "arcs": 2241813,
+      "eval_wall_seconds": 5.642108830972575,
+      "family": "openc910-1",
+      "log": "reproduction/timing/phase3_all_n14_families/smoke/42/openc910-1/E_cd_gen.log",
+      "max_abs_metric_diff": 1.0160761121369433e-12,
+      "model": "E_cd_gen",
+      "output_identity": {
+        "per_layout_metrics.csv": [
+          2417462891,
+          2138,
+          1796225418029646967
+        ],
+        "prediction_index.csv": [
+          2417462890,
+          101,
+          1796225418025646908
+        ],
+        "predictions/0000.npz": [
+          2417462889,
+          125544000,
+          1796225414661597244
+        ],
+        "timing_summary.json": [
+          2417462893,
+          14836,
+          1796225418037647086
+        ]
+      },
+      "peak_cuda_allocated_bytes": 8932184064,
+      "peak_cuda_reserved_bytes": 10234101760,
+      "peak_nvidia_smi_mib": 10468,
+      "sample_id": "openc910-1_freq_500_mp_1_fpu_50_fpa_1.0_p_2_fi_ar",
+      "valid_labels": 8967252,
+      "verification_seconds": 9.80885254999157
+    }
+  },
+  "tracked_diff_exit": 0
+}

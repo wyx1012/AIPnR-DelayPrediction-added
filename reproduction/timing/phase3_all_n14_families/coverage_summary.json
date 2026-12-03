@@ -1,0 +1,310 @@
+{
+  "Vortex-large": {
+    "all_stages_complete": 62,
+    "archive_member_count": 505,
+    "archive_objects": [
+      {
+        "bytes": 16967993761,
+        "filename": "Vortex-large.tar.gz",
+        "lfs_sha256": "706e46cac7ca42f65c9ae1cc41f5b6ece66e4ecb09748d6bc1227422e4be113a",
+        "path": "CircuitNet-N14/timing_features/Vortex-large.tar.gz"
+      }
+    ],
+    "archive_present": 74,
+    "assembly_wall_seconds": 701.1592672989937,
+    "complete_with_congestion_input": 54,
+    "complete_with_local_input": 0,
+    "congestion_and_drc_inputs": 59,
+    "congestion_input": 63,
+    "congestion_label": 69,
+    "cts_complete": 74,
+    "cts_net_edges": 74,
+    "cts_nodes": 74,
+    "drc_input": 69,
+    "drc_label": 68,
+    "eligible": 54,
+    "eligible_groups": 31,
+    "exclusion_reasons": {
+      "absent_from_pinned_congestion_release": 11,
+      "missing_timing_components:place_nodes+place_net_edges": 11,
+      "missing_timing_components:route_nodes+route_net_edges": 1
+    },
+    "extract_wall_seconds": 200.80488209798932,
+    "extracted_bytes": 7634614218,
+    "extracted_components": 217,
+    "family": "Vortex-large",
+    "gzip_crc_tar_eof_verified_this_stage": true,
+    "joined_split_archive": 74,
+    "local_congestion_input": 0,
+    "pin_positions": 74,
+    "place_complete": 63,
+    "place_net_edges": 63,
+    "place_nodes": 63,
+    "place_route_with_local_input": 0,
+    "raster_origins": {
+      "pinned_mirror": 54
+    },
+    "route_complete": 73,
+    "route_net_edges": 73,
+    "route_nodes": 73,
+    "routing_sha256_verified": 54,
+    "scan_wall_seconds": 136.17727110302076,
+    "selected": 31,
+    "selected_fillers": {
+      "fi_ap": 4,
+      "fi_ar": 27
+    },
+    "split": "val",
+    "split_count": 74,
+    "split_row": 74,
+    "total_ids": 74
+  },
+  "Vortex-small": {
+    "all_stages_complete": 96,
+    "archive_member_count": 683,
+    "archive_objects": [
+      {
+        "bytes": 3084153830,
+        "filename": "Vortex-small.tar.gz",
+        "lfs_sha256": "265e400442d99d180e195eb72f784b1597de0b6d1bb306a248ec716cf0aedd13",
+        "path": "CircuitNet-N14/timing_features/Vortex-small.tar.gz"
+      }
+    ],
+    "archive_present": 96,
+    "assembly_wall_seconds": 35.34044568997342,
+    "complete_with_congestion_input": 84,
+    "complete_with_local_input": 3,
+    "congestion_and_drc_inputs": 82,
+    "congestion_input": 84,
+    "congestion_label": 89,
+    "cts_complete": 96,
+    "cts_net_edges": 96,
+    "cts_nodes": 96,
+    "drc_input": 94,
+    "drc_label": 86,
+    "eligible": 84,
+    "eligible_groups": 48,
+    "exclusion_reasons": {
+      "absent_from_pinned_congestion_release": 12
+    },
+    "extract_wall_seconds": 0.0,
+    "extracted_bytes": 0,
+    "extracted_components": 0,
+    "family": "Vortex-small",
+    "gzip_crc_tar_eof_verified_this_stage": false,
+    "joined_split_archive": 96,
+    "local_congestion_input": 3,
+    "pin_positions": 96,
+    "place_complete": 96,
+    "place_net_edges": 96,
+    "place_nodes": 96,
+    "place_route_with_local_input": 3,
+    "raster_origins": {
+      "pinned_mirror": 35,
+      "verified_local": 49
+    },
+    "route_complete": 96,
+    "route_net_edges": 96,
+    "route_nodes": 96,
+    "routing_sha256_verified": 84,
+    "scan_wall_seconds": 0.0,
+    "selected": 48,
+    "selected_fillers": {
+      "fi_ap": 5,
+      "fi_ar": 43
+    },
+    "split": "val",
+    "split_count": 96,
+    "split_row": 96,
+    "total_ids": 96
+  },
+  "nvdla-large": {
+    "all_stages_complete": 51,
+    "archive_member_count": 413,
+    "archive_objects": [
+      {
+        "bytes": 21474836480,
+        "filename": "nvdla-large-part-aa",
+        "lfs_sha256": "3f2cebd4d1a58316bf67c22eaf5b6c932f568425f1a9cc1941267a35f91b4950",
+        "path": "CircuitNet-N14/timing_features/nvdla-large-part-aa"
+      },
+      {
+        "bytes": 8568146682,
+        "filename": "nvdla-large-part-ab",
+        "lfs_sha256": "f951364c68cee992b676b563ea0a9a1e86ba43f58ee03bdb17298259408ef4b2",
+        "path": "CircuitNet-N14/timing_features/nvdla-large-part-ab"
+      }
+    ],
+    "archive_present": 68,
+    "assembly_wall_seconds": 1456.9407443689415,
+    "complete_with_congestion_input": 37,
+    "complete_with_local_input": 34,
+    "congestion_and_drc_inputs": 44,
+    "congestion_input": 52,
+    "congestion_label": 61,
+    "cts_complete": 58,
+    "cts_net_edges": 58,
+    "cts_nodes": 58,
+    "drc_input": 58,
+    "drc_label": 54,
+    "eligible": 37,
+    "eligible_groups": 24,
+    "exclusion_reasons": {
+      "absent_from_pinned_congestion_release": 16,
+      "missing_timing_components:place_nodes+place_net_edges+cts_nodes+cts_net_edges+route_nodes+route_net_edges": 10,
+      "missing_timing_components:route_nodes+route_net_edges": 7
+    },
+    "extract_wall_seconds": 297.1573382210918,
+    "extracted_bytes": 13142787297,
+    "extracted_components": 168,
+    "family": "nvdla-large",
+    "gzip_crc_tar_eof_verified_this_stage": true,
+    "joined_split_archive": 68,
+    "local_congestion_input": 47,
+    "pin_positions": 68,
+    "place_complete": 58,
+    "place_net_edges": 58,
+    "place_nodes": 58,
+    "place_route_with_local_input": 34,
+    "raster_origins": {
+      "pinned_mirror": 3,
+      "verified_local": 34
+    },
+    "route_complete": 51,
+    "route_net_edges": 51,
+    "route_nodes": 51,
+    "routing_sha256_verified": 37,
+    "scan_wall_seconds": 244.87593372003175,
+    "selected": 24,
+    "selected_fillers": {
+      "fi_ap": 9,
+      "fi_ar": 15
+    },
+    "split": "test",
+    "split_count": 68,
+    "split_row": 68,
+    "total_ids": 68
+  },
+  "nvdla-small": {
+    "all_stages_complete": 76,
+    "archive_member_count": 659,
+    "archive_objects": [
+      {
+        "bytes": 6620066306,
+        "filename": "nvdla-small.tar.gz",
+        "lfs_sha256": "e12367f2a4da87f1b561130e8e358343dab297f9762af646096d79a0dca6b0da",
+        "path": "CircuitNet-N14/timing_features/nvdla-small.tar.gz"
+      }
+    ],
+    "archive_present": 96,
+    "assembly_wall_seconds": 3.92039991193451,
+    "complete_with_congestion_input": 64,
+    "complete_with_local_input": 58,
+    "congestion_and_drc_inputs": 78,
+    "congestion_input": 82,
+    "congestion_label": 89,
+    "cts_complete": 77,
+    "cts_net_edges": 95,
+    "cts_nodes": 95,
+    "drc_input": 91,
+    "drc_label": 86,
+    "eligible": 58,
+    "eligible_groups": 35,
+    "exclusion_reasons": {
+      "absent_from_pinned_congestion_release": 14,
+      "missing_local_raster_required_by_frozen_phase3b_test": 6,
+      "missing_timing_components:cts_nodes+cts_net_edges": 1,
+      "missing_timing_components:pin_positions": 17,
+      "missing_timing_components:pin_positions+route_nodes+route_net_edges": 1,
+      "missing_timing_components:route_nodes+route_net_edges": 1
+    },
+    "extract_wall_seconds": 0.0,
+    "extracted_bytes": 0,
+    "extracted_components": 0,
+    "family": "nvdla-small",
+    "gzip_crc_tar_eof_verified_this_stage": false,
+    "joined_split_archive": 96,
+    "local_congestion_input": 75,
+    "pin_positions": 78,
+    "place_complete": 78,
+    "place_net_edges": 96,
+    "place_nodes": 96,
+    "place_route_with_local_input": 59,
+    "raster_origins": {
+      "verified_local": 58
+    },
+    "route_complete": 77,
+    "route_net_edges": 94,
+    "route_nodes": 94,
+    "routing_sha256_verified": 58,
+    "scan_wall_seconds": 0.0,
+    "selected": 35,
+    "selected_fillers": {
+      "fi_ap": 7,
+      "fi_ar": 28
+    },
+    "split": "test",
+    "split_count": 96,
+    "split_row": 96,
+    "total_ids": 96
+  },
+  "openc910-1": {
+    "all_stages_complete": 96,
+    "archive_member_count": 683,
+    "archive_objects": [
+      {
+        "bytes": 21815524473,
+        "filename": "openc910-1.tar.gz",
+        "lfs_sha256": "8051c1892d908c236d40df8db4f527de2b3f7ce8c3102d249731392eca9c76e4",
+        "path": "CircuitNet-N14/timing_features/openc910-1.tar.gz"
+      }
+    ],
+    "archive_present": 96,
+    "assembly_wall_seconds": 1693.016947899945,
+    "complete_with_congestion_input": 82,
+    "complete_with_local_input": 75,
+    "congestion_and_drc_inputs": 78,
+    "congestion_input": 82,
+    "congestion_label": 89,
+    "cts_complete": 96,
+    "cts_net_edges": 96,
+    "cts_nodes": 96,
+    "drc_input": 90,
+    "drc_label": 92,
+    "eligible": 82,
+    "eligible_groups": 46,
+    "exclusion_reasons": {
+      "absent_from_pinned_congestion_release": 14
+    },
+    "extract_wall_seconds": 239.2413257129956,
+    "extracted_bytes": 11451975528,
+    "extracted_components": 322,
+    "family": "openc910-1",
+    "gzip_crc_tar_eof_verified_this_stage": true,
+    "joined_split_archive": 96,
+    "local_congestion_input": 75,
+    "pin_positions": 96,
+    "place_complete": 96,
+    "place_net_edges": 96,
+    "place_nodes": 96,
+    "place_route_with_local_input": 75,
+    "raster_origins": {
+      "pinned_mirror": 7,
+      "verified_local": 75
+    },
+    "route_complete": 96,
+    "route_net_edges": 96,
+    "route_nodes": 96,
+    "routing_sha256_verified": 82,
+    "scan_wall_seconds": 161.9759232609067,
+    "selected": 46,
+    "selected_fillers": {
+      "fi_ap": 5,
+      "fi_ar": 41
+    },
+    "split": "test",
+    "split_count": 96,
+    "split_row": 96,
+    "total_ids": 96
+  }
+}

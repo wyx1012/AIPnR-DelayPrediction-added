@@ -1,0 +1,63 @@
+{
+  "all_stages_complete": 76,
+  "archive_member_count": 659,
+  "archive_objects": [
+    {
+      "bytes": 6620066306,
+      "filename": "nvdla-small.tar.gz",
+      "lfs_sha256": "e12367f2a4da87f1b561130e8e358343dab297f9762af646096d79a0dca6b0da",
+      "path": "CircuitNet-N14/timing_features/nvdla-small.tar.gz"
+    }
+  ],
+  "archive_present": 96,
+  "assembly_wall_seconds": 3.92039991193451,
+  "complete_with_congestion_input": 64,
+  "complete_with_local_input": 58,
+  "congestion_and_drc_inputs": 78,
+  "congestion_input": 82,
+  "congestion_label": 89,
+  "cts_complete": 77,
+  "cts_net_edges": 95,
+  "cts_nodes": 95,
+  "drc_input": 91,
+  "drc_label": 86,
+  "eligible": 58,
+  "eligible_groups": 35,
+  "exclusion_reasons": {
+    "absent_from_pinned_congestion_release": 14,
+    "missing_local_raster_required_by_frozen_phase3b_test": 6,
+    "missing_timing_components:cts_nodes+cts_net_edges": 1,
+    "missing_timing_components:pin_positions": 17,
+    "missing_timing_components:pin_positions+route_nodes+route_net_edges": 1,
+    "missing_timing_components:route_nodes+route_net_edges": 1
+  },
+  "extract_wall_seconds": 0.0,
+  "extracted_bytes": 0,
+  "extracted_components": 0,
+  "family": "nvdla-small",
+  "gzip_crc_tar_eof_verified_this_stage": false,
+  "joined_split_archive": 96,
+  "local_congestion_input": 75,
+  "pin_positions": 78,
+  "place_complete": 78,
+  "place_net_edges": 96,
+  "place_nodes": 96,
+  "place_route_with_local_input": 59,
+  "raster_origins": {
+    "verified_local": 58
+  },
+  "route_complete": 77,
+  "route_net_edges": 94,
+  "route_nodes": 94,
+  "routing_sha256_verified": 58,
+  "scan_wall_seconds": 0.0,
+  "selected": 35,
+  "selected_fillers": {
+    "fi_ap": 7,
+    "fi_ar": 28
+  },
+  "split": "test",
+  "split_count": 96,
+  "split_row": 96,
+  "total_ids": 96
+}

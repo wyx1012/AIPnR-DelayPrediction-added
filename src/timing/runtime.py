@@ -35,7 +35,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def setup(seed, device_name):
+def setup(seed, device_name, warn_only=False):
     device = torch.device(device_name)
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     if device.type == "cuda":
@@ -49,8 +49,13 @@ def setup(seed, device_name):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.use_deterministic_algorithms(True)
+    torch.use_deterministic_algorithms(True, warn_only=warn_only)
     return device
+
+
+def phase3b_read_only(path):
+    root = Path("reproduction/timing/phase3_multifamily").resolve()
+    return Path(path).resolve().is_relative_to(root)
 
 
 def read_manifest(path):

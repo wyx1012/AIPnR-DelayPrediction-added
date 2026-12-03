@@ -1,0 +1,59 @@
+{
+  "all_stages_complete": 96,
+  "archive_member_count": 683,
+  "archive_objects": [
+    {
+      "bytes": 3084153830,
+      "filename": "Vortex-small.tar.gz",
+      "lfs_sha256": "265e400442d99d180e195eb72f784b1597de0b6d1bb306a248ec716cf0aedd13",
+      "path": "CircuitNet-N14/timing_features/Vortex-small.tar.gz"
+    }
+  ],
+  "archive_present": 96,
+  "assembly_wall_seconds": 35.34044568997342,
+  "complete_with_congestion_input": 84,
+  "complete_with_local_input": 3,
+  "congestion_and_drc_inputs": 82,
+  "congestion_input": 84,
+  "congestion_label": 89,
+  "cts_complete": 96,
+  "cts_net_edges": 96,
+  "cts_nodes": 96,
+  "drc_input": 94,
+  "drc_label": 86,
+  "eligible": 84,
+  "eligible_groups": 48,
+  "exclusion_reasons": {
+    "absent_from_pinned_congestion_release": 12
+  },
+  "extract_wall_seconds": 0.0,
+  "extracted_bytes": 0,
+  "extracted_components": 0,
+  "family": "Vortex-small",
+  "gzip_crc_tar_eof_verified_this_stage": false,
+  "joined_split_archive": 96,
+  "local_congestion_input": 3,
+  "pin_positions": 96,
+  "place_complete": 96,
+  "place_net_edges": 96,
+  "place_nodes": 96,
+  "place_route_with_local_input": 3,
+  "raster_origins": {
+    "pinned_mirror": 35,
+    "verified_local": 49
+  },
+  "route_complete": 96,
+  "route_net_edges": 96,
+  "route_nodes": 96,
+  "routing_sha256_verified": 84,
+  "scan_wall_seconds": 0.0,
+  "selected": 48,
+  "selected_fillers": {
+    "fi_ap": 5,
+    "fi_ar": 43
+  },
+  "split": "val",
+  "split_count": 96,
+  "split_row": 96,
+  "total_ids": 96
+}

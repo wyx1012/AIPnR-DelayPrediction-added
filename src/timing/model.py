@@ -76,14 +76,44 @@ class BidirectionalLayer(nn.Module):
         return self.norm(states + self.update(torch.cat((states, incoming, outgoing), dim=1)))
 
 
+class ContextProjector(nn.Module):
+    """Project each ordered spatial scale to an equally sized branch."""
+
+    def __init__(self, scale_dims, proj_dim):
+        super().__init__()
+        self.dims = tuple(dim for _, dim in scale_dims)
+        if (not self.dims or min(self.dims) <= 0
+                or len({name for name, _ in scale_dims}) != len(self.dims)):
+            raise ValueError("Context projection requires unique scales and positive input dimensions")
+        branch_dim = max(16, proj_dim // 2)
+        self.branches = nn.ModuleList(
+            nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, branch_dim), nn.SiLU())
+            for dim in self.dims
+        )
+        self.project = nn.Sequential(nn.Linear(len(self.dims) * branch_dim, proj_dim),
+                                     nn.SiLU(), nn.LayerNorm(proj_dim))
+
+    def forward(self, context):
+        parts = context.split(self.dims, dim=-1)
+        return self.project(torch.cat([branch(part) for branch, part in zip(self.branches, parts)], dim=-1))
+
+
 class GraphTimingNet(nn.Module):
     """Groups B–D share residual pin states and an optional spatial context input."""
 
-    def __init__(self, width=32, layers=2, context_dim=0):
+    def __init__(self, width=32, layers=2, context_dim=0, context_proj_dim: int = 0,
+                 context_scale_dims: list | None = None):
         super().__init__()
         self.project = nn.Sequential(nn.Linear(len(NODE_FEATURES), width), nn.SiLU())
         self.layers = nn.ModuleList(BidirectionalLayer(width) for _ in range(layers))
-        self.head = DelayHead(width, width, context_dim)
+        if context_proj_dim < 0:
+            raise ValueError("Context projection dimension must be nonnegative")
+        self.context_projector = None
+        if context_proj_dim:
+            if not context_scale_dims or sum(dim for _, dim in context_scale_dims) != context_dim:
+                raise ValueError("Context projection scale dimensions must sum to context_dim")
+            self.context_projector = ContextProjector(context_scale_dims, context_proj_dim)
+        self.head = DelayHead(width, width, context_proj_dim or context_dim)
 
     def encode(self, nodes, edge_index, arcs):
         src, dst = edge_index
@@ -97,17 +127,23 @@ class GraphTimingNet(nn.Module):
         return state
 
     def decode(self, states, edge_index, arcs, context=None):
+        if self.context_projector is not None:
+            if context is None or context.shape != (len(arcs), sum(self.context_projector.dims)):
+                raise ValueError("Expected one complete context vector per arc")
+            context = self.context_projector(context)
         return self.head(states, edge_index, arcs, context)
 
     def forward(self, nodes, edge_index, arcs, context=None):
         return self.decode(self.encode(nodes, edge_index, arcs), edge_index, arcs, context)
 
 
-def make_model(name, width, layers, context_dim=0):
-    if name == "geometry_mlp" and context_dim == 0:
+def make_model(name, width, layers, context_dim=0, context_proj_dim: int = 0,
+               context_scale_dims: list | None = None):
+    if name == "geometry_mlp" and context_dim == context_proj_dim == 0:
         return GeometryMLP(width=width)
-    if name == "graph_only" and context_dim == 0:
+    if name == "graph_only" and context_dim == context_proj_dim == 0:
         return GraphTimingNet(width=width, layers=layers)
     if name in ("raw_raster", "conditioner") and context_dim > 0:
-        return GraphTimingNet(width=width, layers=layers, context_dim=context_dim)
+        return GraphTimingNet(width=width, layers=layers, context_dim=context_dim,
+                              context_proj_dim=context_proj_dim, context_scale_dims=context_scale_dims)
     raise ValueError(f"Unsupported model/context combination {name!r}/{context_dim}")

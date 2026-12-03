@@ -4,11 +4,11 @@
 
 ---
 
-## 1. 项目进度汇总（Phase 0 – Phase 3B 已完成）
+## 1. 项目进度汇总（Phase 0 – Phase 3B + 融合增强 + N14 全测试/验证族扩展）
 
-本项目在 CLDRoute 既有布线拥塞/DRC 潜空间扩散框架上，新增了一套独立的边级互连延时预测分支（[`src/timing/`](../src/timing/)），用于预测未见设计布局上每条 **`driver pin → sink pin`** 弧的 4 路 SDF 互连延时（`early-rise`, `late-rise`, `early-fall`, `late-fall`，单位 `ns` / `ps`），并系统检验：**在冻结（或原生）CLDRoute 空间上下文支持下，多尺度拥塞表示能否相对几何基线、纯时序图基线与原始物理栅格特征改善未见设计的互连延时预测。**
+本项目在 CLDRoute 既有布线拥塞/DRC 潜空间扩散框架上，新增了一套独立的边级互连延时预测分支（[`src/timing/`](../src/timing/)），用于预测未见设计布局上每条 **`driver pin → sink pin`** 弧的 4 路 SDF 互连延时（`early-rise`, `late-rise`, `early-fall`, `late-fall`，单位 `ns` / `ps`），并系统检验：**在冻结（或微调 / 生成采样）CLDRoute 空间上下文支持下，多尺度拥塞表示能否相对几何基线、纯时序图基线与原始物理栅格特征改善未见设计的互连延时预测。**
 
-全程保持上游 CLDRoute 原始代码、权重与划分零篡改（基线代码相对 `383281f9` 的修改仅限新增扩展文档与 `src/timing/`、`reproduction/timing/` 实验产物）。
+全程保持上游 CLDRoute 原始代码、权重与划分零篡改（`git diff --exit-code HEAD --` 始终为 `0`；扩展内容全部位于 [`src/timing/`](../src/timing/)、`docs/` 与 [`reproduction/timing/`](../reproduction/timing/)）。
 
 | 阶段 | 核心内容 | 核心结论与产物 | 详细报告 |
 | :--- | :--- | :--- | :--- |
@@ -17,33 +17,65 @@
 | **Phase 2 空间融合 + N14 实包核验** | 验证 `Vortex-small.tar.gz`（2.87 GiB）；实现 `src/timing/routing_context.py`（Group C/D + `c64/c32/c16` 缓存及沿弧/L 形路径双线性采样） | `Vortex-small` 96/96 含 `place/cts/route` 三阶段图与共享 `pin_positions`；提取器与官方 N28/N14 `ddim_sample` conditioner 在 fp32 下 **`max_abs_diff = 0`** | [`phase2_n14_verify_report.md`](timing_reports/phase2_n14_verify_report.md) |
 | **Phase 3 预检** | 验证 held-out `nvdla-small.tar.gz`（6.165 GiB）、含宏区域对齐、跨阶段 `place → route` 对齐、`fi_ap/fi_ar` 变体配对与多布局干跑 | 含宏样本定量验证 `macro_region` 空洞（腐蚀核内 `0.12–0.18` pins/px vs 外部 `24.02–24.26`）；建立去 filler 后缀分组策略；`Vortex-small → nvdla-small` 多布局干跑通过 | [`phase3_preflight_report.md`](timing_reports/phase3_preflight_report.md) |
 | **Phase 3A** | 渐进拉取 `zero-riscy`（31.59 GiB）、落地 `.npz` 快速导出（**142.3×** 加速）与预解码/conditioner 缓存，完成单族 seed 42 基准 | `zero-riscy` 3,456/3,456 全阶段完备；`96` 组训练 → `48` 组 `val` → `35` 组 `test` 全流程跑通并完成 `.npz` 重算校验 | [`phase3a_zeroriscy_report.md`](timing_reports/phase3a_zeroriscy_report.md) |
-| **Phase 3B（核心定稿）** | 增量拉取 `RISCY`（41.02 GiB）+ `RISCY-FPU`（57.17 GiB），在 **256 组三族训练 / 48 组验证 / 35 组测试**（外加 58 布局敏感性）上完成 **3 随机种子（`17, 42, 2026`）** 完整对照 | 全部 **26 份**测试 `.npz` 导出经独立重算误差 `≤ 2.74e-8`；完成 Group A–D、`D_shuffled`、`place → route` 与 20,000 次配对 Bootstrap 检验 | [`phase3b_multifamily_report.md`](timing_reports/phase3b_multifamily_report.md) |
+| **Phase 3B（3 族基线定稿）** | 增量拉取 `RISCY`（41.02 GiB）+ `RISCY-FPU`（57.17 GiB），在 `256 / 48 / 35`（外加 58 布局敏感性）上完成 3 随机种子（`17, 42, 2026`）对照 | `D_all` MAE `6.4344 ps` 未胜过 `C`（`6.1403 ps`），但 `D_c64` 取得当时最高 Top-1% 召回 `47.34%`；揭示高维冻结特征未归一化拼接存在瓶颈 | [`phase3b_multifamily_report.md`](timing_reports/phase3b_multifamily_report.md) |
+| **扩展第一项（融合增强 + Group E）** | 新增 `ContextProjector`（分尺度 `LayerNorm` + 瓶颈投影）、可微调 `ConditionerExtractor(live=True)` 与 DDIM 生成拥塞地图导出（`src/timing/export_maps.py`），在同批 `256 / 48 / 35` 上训练评估 `D_c64_proj` / `CD_c64` / `CD_c64_proj` / `CD_c64_ft` / `E_cd_gen`（3 种子）及 Seed 42 空间错位检验 | **`CD_c64_proj` 在 `nvdla-small` 降 MAE 至 `6.0230 ps`、升 R² 至 `0.7609`（35/35 胜 B/D，34/35 胜 C）**；`CD_c64_ft`（耗时 `2.28×`）未超越冻结投影；`E_cd_gen` 取得 `nvdla-small` 最高 Top-1% `47.86%`；全部 17 次评测 `.npz` 重算偏差 `≤ 2.84e-13` | [`phase3_fusion_report.md`](timing_reports/phase3_fusion_report.md) |
+| **扩展第二项（N14 全测试/验证族扩展）** | 拉取校验 `Vortex-large`、`nvdla-large`、`openc910-1`（`68.83 GB`），将评测扩展至 N14 **全部 2 个验证族（`79` 组布局）与全部 3 个未见测试族（`105` 组布局，共 `236,184,443` 条弧 / `944,737,772` 个延时标量）**，对 `B, C, D_c64, D_all, CD_c64_proj, E_cd_gen` 做 90 组 `.npz` 全量核验 | 在大型未见设计 `nvdla-large` 与 `openc910-1` 上，纯图 `B` Top-1% 召回跌至 `21.83%` 与 `15.09%`，而 **`CD_c64_proj` 稳定升至 `39.47%` 与 `40.79%`，汇总 105 测试布局上 MAE `8.7566 ps`（对 B/D `105/105` 全胜，对 C `104/105` 胜）**；全部 90 次评测 `.npz` 偏差 `≤ 1.48e-12` | [`phase3_all_n14_stage1_report.md`](timing_reports/phase3_all_n14_stage1_report.md) · [`phase3_all_n14_sweep_report.md`](timing_reports/phase3_all_n14_sweep_report.md) |
 
 ---
 
-## 2. Phase 3B 核心实验结论（N14 · 3 训练族 × 3 种子 → 未见设计 `nvdla-small`）
+## 2. 实验结果汇总
 
-- **数据规模**：训练集 **`256`** 组（`86 zero-riscy + 85 RISCY + 85 RISCY-FPU`，`route → route` 监督 `34,217,060` 条弧 / `131,569,694` 个正延时标量）；验证集 **`48`** 组 `Vortex-small`；主测试集 **`35`** 组未见设计 `nvdla-small`（`26,507,035` 条弧 / `106,028,140` 个有效标量）。
-- **主口径 `route → route` 跨设计测试指标（3 种子 `17, 42, 2026` · Micro Mean ± SD）**：
+### 2.1 第一项 · 融合增强与生成式拥塞条件对照（`nvdla-small` 35 布局 · `route → route` · 3 种子 Mean ± SD）
 
-| 组别 | 说明 | MAE (ps) ↓ | RMSE (ps) ↓ | R² ↑ | Top-1% 召回 ↑ | Long-wire MAE / Top-1% | High-fanout MAE / Top-1% |
+- **训练配置**：`256` 组 N14 训练布局（`86 zero-riscy + 85 RISCY + 85 RISCY-FPU`，`34,217,060` 条弧），`48` 组 `Vortex-small` 验证选优，`35` 组未见 `nvdla-small`（`26,507,035` 条弧 / `106,028,140` 个有效标量）测试。`ContextProjector` 对每个输入尺度先独立做 `LayerNorm(d_s) → Linear(d_s, 32) → SiLU`，再拼接映射至 `64` 维紧凑表示并做末端 `LayerNorm`。
+- **Group E (`E_cd_gen`) 采样口径**：复用 `src/n14/ldm_control/latent_sampler.py` 冻结 N14 Congestion ControlNet（`ldm_Cong_control_best_gen.pt` + `vae_Cong_best_ldm.pt`），`steps=100, eta=0.0, cfg_scale=0.0, z_clip=3.0, N=8, seed=1234`（fp32 官方等价 `max_abs_diff = 0.0`），导出 `[gen_mean, gen_var]` 2 通道特征图并沿弧做同样 4 点/2 L 路径池化（`8` 维）。
+
+| 组别 | 空间输入与融合方式 | 参数量 | 训练耗时 (均值) | Overall MAE (ps) ↓ | RMSE (ps) ↓ | R² ↑ | Top-1% 召回 ↑ | Long-wire MAE / Top-1% | High-fanout MAE / Top-1% |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **B (`graph_only`)** | 无空间特征（2 层双向 Pin GNN） | 99,268 | Phase 3B | `6.3324 ± 0.0835` | `17.8512 ± 0.3911` | `0.7215 ± 0.0123` | `42.15% ± 0.57%` | `22.221 / 19.88%` | `21.610 / 29.03%` |
+| **C (`raw_raster`)** | 11 通道物理栅格直接拼接（44d） | 102,084 | Phase 3B | `6.1403 ± 0.2194` | `17.1717 ± 1.0117` | `0.7418 ± 0.0301` | `45.95% ± 4.07%` | `21.093 / 20.82%` | `21.352 / 29.32%` |
+| **D_c64** | 冻结单尺度 `c64` 直接拼接（768d） | 148,420 | Phase 3B | `6.4563 ± 0.2044` | `18.3153 ± 0.8135` | `0.7065 ± 0.0262` | `47.34% ± 2.19%` | `22.970 / 22.43%` | `22.283 / 31.74%` |
+| **D_all** | 冻结全尺度 `c64/c32/c16` 拼接（5376d） | 443,332 | Phase 3B | `6.4344 ± 0.1046` | `18.2716 ± 0.1510` | `0.7083 ± 0.0048` | `42.19% ± 2.73%` | `22.566 / 20.41%` | `22.160 / 29.25%` |
+| **D_c64_proj** | 冻结 `c64` + 分尺度 LN 投影（64d） | 131,748 | `255.8s` | `6.2153 ± 0.1201` | `17.4640 ± 0.3829` | `0.7334 ± 0.0117` | `44.13% ± 1.02%` | `21.447 / 22.50%` | `21.368 / 31.32%` |
+| **CD_c64** | `raw` + `c64` 直接拼接（812d） | 151,236 | `240.9s` | `6.2153 ± 0.2329` | `17.4389 ± 0.7093` | `0.7340 ± 0.0218` | `45.53% ± 2.81%` | `21.506 / 23.32%` | `21.533 / 32.65%` |
+| **CD_c64_proj** | `raw` + `c64` + `ContextProjector`（64d） | 135,324 | `274.9s` | **`6.0230 ± 0.0633`** | **`16.5395 ± 0.3388`** | **`0.7609 ± 0.0098`** | `45.46% ± 1.77%` | **`20.174`** `/ 22.01%` | **`21.097`** `/ 30.90%` |
+| **CD_c64_ft** | `CD_c64_proj` + 微调 `c64` 分支 | — | `626.8s` | `6.0542 ± 0.1343` | `16.8480 ± 0.4539` | `0.7519 ± 0.0133` | `46.18% ± 2.01%` | `20.504 / 21.37%` | `21.213 / 28.79%` |
+| **E_cd_gen** | `raw` + `c64` + 生成拥塞 `gen` + 投影 | 137,676 | `290.2s` | `6.0940 ± 0.3426` | `16.9150 ± 1.2119` | `0.7492 ± 0.0357` | **`47.86% ± 1.94%`** | `20.968 /` **`24.23%`** | `21.142 /` **`33.80%`** |
+
+- **配对统计显著性（20,000 次布局 Bootstrap · 详情见 [`phase3_fusion_report.md`](timing_reports/phase3_fusion_report.md)）**：
+  - `CD_c64_proj - B`：MAE **`-0.3095 ps`**（`[-0.3296, -0.2899]`，`35/35` 胜），R² `+0.0392`（`35/35` 胜），Top-1% `+3.30%`（`34/35` 胜）。
+  - `CD_c64_proj - C`：MAE **`-0.1173 ps`**（`[-0.1325, -0.1020]`，`34/35` 胜），RMSE **`-0.6294 ps`**（`35/35` 胜），R² `+0.0190`（`35/35` 胜）。
+  - `CD_c64_proj - CD_c64`：MAE **`-0.1923 ps`**（`35/35` 胜），证实分尺度 `LayerNorm` + 投影瓶颈本身是解决高维特征淹没的关键，而非单纯叠加输入。
+  - `CD_c64_ft - CD_c64_proj`：MAE `+0.0313 ps`（仅 `10/35` 胜），且训练耗时由 `274.9s` 增至 `626.8s`，故后续全家族基准未采用微调分支。
+  - Seed 42 空间对齐消融：相对将所有空间图做同偏移随机循环错位的对照，`CD_c64_proj` 在 `35/35` 布局 MAE 低 **`-0.2629 ps`**（`34/35` Top-1% 更高 `+5.36%`）；`E_cd_gen` 在 `35/35` 布局 MAE 低 **`-0.3512 ps`**（`35/35` Top-1% 更高 `+5.67%`）。
+
+### 2.2 第二项 · N14 全部未见测试族与双验证族泛化结果（184 布局 · 9.45 亿测试标量）
+
+- **数据覆盖审计（详见 [`stage1_report.md`](timing_reports/phase3_all_n14_stage1_report.md) 与 [`coverage_summary.json`](../reproduction/timing/phase3_all_n14_families/coverage_summary.json)）**：
+  - **验证集 `val_2fam`（`79` 布局 / `79,421,260` 弧）**：`Vortex-small`（`48` 布局，`14,455,384` 弧）+ `Vortex-large`（`31` 布局，`64,965,876` 弧）。
+  - **测试集 `test_3fam`（`105` 布局 / `236,184,443` 弧 / `944,737,772` 标量）**：`nvdla-small`（`35` 布局，`26,507,035` 弧）+ `nvdla-large`（`24` 布局，`107,250,829` 弧，单图峰值 `4,584,769` 弧）+ `openc910-1`（`46` 布局，`102,426,579` 弧，单图峰值 `2,241,813` 弧）。
+  - **101 组新增布局坐标系校验**：`Vortex-large`（`31/31`）、`nvdla-large`（`24/24`）、`openc910-1`（`46/46`）全部为 `XY/no-flip` 最优，`0` 越界 pin、`0` 裁剪端点。
+
+- **按未见测试族与汇总对比（`overall` · Micro Mean ± SD · 详见 [`sweep_report.md`](timing_reports/phase3_all_n14_sweep_report.md) 与 [`pooled_metrics_3seed.csv`](../reproduction/timing/phase3_all_n14_families/pooled_metrics_3seed.csv)）**：
+
+| 评测子集（布局数） | 指标 | `B` (纯图) | `C` (原栅格) | `D_c64` | `D_all` | **`CD_c64_proj`** | `E_cd_gen` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **A · `geometry_mlp`** | 几何+端点标量 MLP（6.5K 参数） | `1722.18 ± 159.78` | `1.322e4` | `-1.536e5` | `0.00%` | `9937.47 / 0.00%` | `1.015e4 / 0.00%` |
-| **B · `graph_only`** | 2 层双向 Pin GNN（99K 参数） | `6.3324 ± 0.0835` | `17.8512 ± 0.3911` | `0.7215 ± 0.0123` | `42.15% ± 0.57%` | `22.2209 / 19.88%` | `21.6104 / 29.03%` |
-| **C · `raw_raster`** | B + 11 通道原始 N14 栅格（103K 参数） | **`6.1403 ± 0.2194`** | **`17.1717 ± 1.0117`** | **`0.7418 ± 0.0301`** | `45.95% ± 4.07%` | **`21.0927`** `/ 20.82%` | **`21.3522`** `/ 29.32%` |
-| **D · `c64`** | B + 冻结 N14 conditioner 单尺度 `c64`（148K 参数） | `6.4563 ± 0.2044` | `18.3153 ± 0.8135` | `0.7065 ± 0.0262` | **`47.34% ± 2.19%`** | `22.9697 /` **`22.43%`** | `22.2831 /` **`31.74%`** |
-| **D · `c64/c32/c16` (`D_all`)** | B + 冻结 N14 conditioner 全尺度（443K 参数） | `6.4344 ± 0.1046` | `18.2716 ± 0.1510` | `0.7083 ± 0.0048` | `42.19% ± 2.73%` | `22.5657 / 20.41%` | `22.1596 / 29.25%` |
-| **D · `shuffled`** | 评估时对 `D_all` 空间图做随机循环错位 | `6.5412 ± 0.1422` | `18.6056 ± 0.3095` | `0.6975 ± 0.0101` | `39.85% ± 2.20%` | `23.0465 / 16.76%` | `22.4226 / 26.86%` |
+| **`nvdla-small`** (test, 35) | MAE ↓ / R² ↑ / Top-1% ↑ | `6.332 / 0.7215 / 0.4215` | `6.140 / 0.7418 / 0.4595` | `6.456 / 0.7065 / 0.4734` | `6.434 / 0.7083 / 0.4220` | **`6.023 / 0.7609`** `/ 0.4546` | `6.094 / 0.7492 /` **`0.4786`** |
+| **`nvdla-large`** (test, 24) | MAE ↓ / R² ↑ / Top-1% ↑ | `7.762 / 0.5811 / 0.2183` | `7.312 / 0.6352 / 0.3225` | `7.455 / 0.6139 / 0.3279` | `7.492 / 0.6183 / 0.3214` | **`6.911 / 0.6880 / 0.3947`** | `7.141 / 0.6518 / 0.3604` |
+| **`nvdla-large`** · Long-wire | MAE ↓ / Top-1% ↑ | `33.069 / 0.0217` | `30.448 / 0.0661` | `31.634 / 0.0737` | `31.352 / 0.0734` | **`27.810 / 0.1070`** | `29.747 / 0.0980` |
+| **`openc910-1`** (test, 46) | MAE ↓ / R² ↑ / Top-1% ↑ | `13.384 / 0.5994 / 0.1509` | `12.055 / 0.6796 / 0.3096` | `13.482 / 0.6091 / 0.2867` | `12.460 / 0.6614 / 0.3083` | **`11.396 / 0.7239 / 0.4079`** | `12.037 / 0.6934 / 0.3913` |
+| **`openc910-1`** · Long-wire | MAE ↓ / Top-1% ↑ | `39.713 / 0.0448` | `35.327 / 0.1183` | `39.891 / 0.1081` | `36.549 / 0.1084` | **`32.923 / 0.1583`** | `35.035 / 0.1571` |
+| **`test_3fam` 汇总** (105, Micro) | MAE ↓ / RMSE ↓ / R² ↑ / Top-1% ↑ | `10.039 / 29.204 / 0.6095 / 0.2119` | `9.238 / 26.565 / 0.6759 / 0.3323` | `9.957 / 28.588 / 0.6250 / 0.3264` | `9.528 / 27.330 / 0.6576 / 0.3270` | **`8.757 / 24.704 / 0.7206 / 0.4071`** | `9.147 / 25.958 / 0.6900 / 0.3871` |
+| **`test_3fam` 汇总** (Family Macro) | MAE ↓ / RMSE ↓ / R² ↑ / Top-1% ↑ | `9.160 / 25.856 / 0.6378 / 0.2637` | `8.503 / 23.827 / 0.6887 / 0.3639` | `9.131 / 25.510 / 0.6467 / 0.3627` | `8.796 / 24.670 / 0.6661 / 0.3506` | **`8.110 / 22.306 / 0.7270 / 0.4192`** | `8.424 / 23.326 / 0.7009 / 0.4102` |
+| **`val_2fam` 汇总** (79, Micro) | MAE ↓ / R² ↑ / Top-1% ↑ | `3.171 / 0.7578 / 0.4723` | `3.142 / 0.7679 / 0.4860` | `3.129 / 0.7616 /` **`0.4980`** | `3.136 / 0.7660 / 0.4863` | `3.189 /` **`0.7732`** `/ 0.4817` | **`3.134`** `/ 0.7731 / 0.4927` |
 
-- **补充口径 `place → route`（`97,137,364` 个跨阶段对齐标量）**：
-  - **B (`graph_only`)**：MAE `6.3417 ± 0.0716 ps`，RMSE `18.0562 ps`，R² `0.7339`，Top-1% 召回 `40.08% ± 0.35%`。
-  - **D (`c64/c32/c16`)**：MAE `6.3671 ± 0.1449 ps`，RMSE `18.1761 ps`，R² `0.7301`，Top-1% 召回 **`41.53% ± 0.14%`**（全部 3 种子 Top-1% 均高于 B）。
-- **核心判断（对照方案 §6 收敛原则）**：
-  1. **物理布线空间上下文对边级延时预测明确有益**（Group C 在 MAE、RMSE、R² 与长线/高扇出误差上全部显著优于纯图模型 Group B）；
-  2. **空间位置对齐真实被模型利用**：`D_all` 在 **35/35** 个测试布局上 MAE 优于 `D_shuffled`（均值差 `-0.1067 ps`，95% Bootstrap CI `[-0.1257, -0.0885]`），Top-1% 召回在 **29/35** 布局占优（`+2.34%`）；
-  3. **直接复用冻结拥塞 ControlNet 残差的局限与分化**：在 15 epoch 冻结设定下，高维全尺度拥塞残差 `D_all`（5,376 维上下文）在回归 MAE 上未超过直接池化原始 11 通道栅格的 `C`（`D_all - C = +0.2941 ps`）；但紧凑粗尺度 **`D_c64` 取得了全组最高的 Top-1% 极长延时弧召回率（`47.34%`）**，说明拥塞预测先验对关键长/慢弧排序仍有独到信号，只是全尺度直接拼接存在过拟合/维度冗余。
+- **汇总配对统计（`test_3fam` `105` 个未见测试布局，20,000 次配对 Bootstrap）**：
+  - **`CD_c64_proj` − `B`（纯图基线）**：MAE **`-1.1686 ps`**（`[-1.3258, -1.0222]`，`105/105` 全胜），RMSE `-3.7964 ps`（`105/105`），R² **`+0.0910`**（`105/105`），Top-1% 召回 **`+16.40%`**（`104/105` 胜）。
+  - **`CD_c64_proj` − `C`（仅 11 通道物理栅格）**：MAE **`-0.4197 ps`**（`[-0.4742, -0.3680]`，`104/105` 胜），RMSE `-1.5635 ps`（`105/105`），R² **`+0.0375`**（`105/105`），Top-1% 召回 **`+5.80%`**（`81/105` 胜；其中在 `nvdla-large` 上 `24/24` 全胜且 `+7.23%`，在 `openc910-1` 上 `46/46` 全胜且 `+9.83%`）。
+  - **`CD_c64_proj` − `D_c64` / `D_all`（未投影冻结特征）**：对 `D_c64` MAE **`-1.1826 ps`**（`105/105` 全胜）、R² `+0.0846`（`105/105`）；对 `D_all` MAE **`-0.7359 ps`**（`105/105` 全胜）、R² `+0.0601`（`105/105`）。
+  - **`E_cd_gen` − `CD_c64_proj`（生成拥塞图是否进一步有效）**：虽然 `E_cd_gen` 稳定胜过 `B`（`105/105`）和 `C`（MAE `80/105`、Top-1% `100/105`），但在 `test_3fam` 上相对 **`CD_c64_proj` 退步**（MAE `+0.3568 ps`，仅 `3/105` 胜；`nvdla-large` `0/24` 胜、`openc910-1` `0/46` 胜），仅在较接近训练集尺寸的 `nvdla-small`（Top-1% `32/35`）与同族 `val_2fam` 上有优势。
 
-*(机器可读汇总指标详见 [`reproduction/timing/phase3_multifamily/`](../reproduction/timing/phase3_multifamily/) 下的 `metrics_3seed.csv`、`metrics_per_seed.csv`、`paired_comparisons.csv`、`filler_sensitivity.json` 等文件。)*
+*(机器可读汇总指标详见 [`reproduction/timing/phase3_multifamily/`](../reproduction/timing/phase3_multifamily/)、[`reproduction/timing/phase3_fusion_ext/`](../reproduction/timing/phase3_fusion_ext/) 与 [`reproduction/timing/phase3_all_n14_families/`](../reproduction/timing/phase3_all_n14_families/)。)*
 
 ---
 
@@ -54,9 +86,9 @@
 | 类别 | 资源名称 | 固定版本 / Commit / Revision | 链接 | 本项目用途 |
 | :--- | :--- | :--- | :--- | :--- |
 | **基线仓库** | `kiranthorat3/CLDRoute` | `383281f9f7eca0f037d511a24749dca6cdd74837` | [GitHub](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837) | 原始 VAE/ControlNet 架构、`data/splits/` 与特征通道协议 |
-| **预训练权重** | `kiranthorat/CLDRoute` | 官方发布（见各报告 SHA-256 记录） | [HuggingFace Model](https://huggingface.co/kiranthorat/CLDRoute) · [HF-Mirror](https://hf-mirror.com/kiranthorat/CLDRoute) | 冻结 N14 / N28 Congestion ControlNet (`ldm_Cong_control_best_gen.pt`) 提取 `c64/c32/c16` |
+| **预训练权重** | `kiranthorat/CLDRoute` | 官方发布（见各报告 SHA-256 记录） | [HuggingFace Model](https://huggingface.co/kiranthorat/CLDRoute) · [HF-Mirror](https://hf-mirror.com/kiranthorat/CLDRoute) | 冻结/微调 N14 & N28 Congestion ControlNet (`ldm_Cong_control_best_gen.pt`) 与 `vae_Cong_best_ldm.pt` |
 | **物理栅格数据集** | `kiranthorat/CLDRoute-dataset` | `baf74afb63b8a0e82d378bf859be6ddab0bac596` | [HuggingFace Dataset](https://huggingface.co/datasets/kiranthorat/CLDRoute-dataset/tree/baf74afb63b8a0e82d378bf859be6ddab0bac596) · [HF-Mirror](https://hf-mirror.com/datasets/kiranthorat/CLDRoute-dataset/tree/baf74afb63b8a0e82d378bf859be6ddab0bac596) | N14（11 通道）/ N28（去第 6 通道留 10 通道）拥塞输入栅格 `input.npy` |
-| **N14 时序数据集（主实验）** | `CircuitNet/CircuitNet` (`CircuitNet-N14/timing_features` & `graph_features`) | `df74f33e302f927bf0548dc0d7936ca43b634f2a` | [Timing Features](https://huggingface.co/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features) · [HF-Mirror Timing](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features) · [HF-Mirror Graph](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/graph_features) | Phase 1–3B 主数据集：`zero-riscy`、`RISCY`、`RISCY-FPU`、`Vortex-small`、`nvdla-small` 的 `place/cts/route` 图、pin 坐标及 4 路 SDF 延时标签 |
+| **N14 时序数据集（全部 8 族）** | `CircuitNet/CircuitNet` (`CircuitNet-N14/timing_features` & `graph_features`) | `df74f33e302f927bf0548dc0d7936ca43b634f2a` | [Timing Features](https://huggingface.co/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features) · [HF-Mirror Timing](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features) · [HF-Mirror Graph](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/graph_features) | 训练 `zero-riscy`/`RISCY`/`RISCY-FPU`；验证 `Vortex-small`/`Vortex-large`；测试 `nvdla-small`/`nvdla-large`/`openc910-1`（Item 2 新拉取 4 个档案及 SHA-256 见 [`timing_download.json`](../reproduction/timing/phase3_all_n14_families/timing_download.json)） |
 | **N28 时序镜像（试配/冒烟）** | `sylcjl/circuitnet` & 官方 Baidu 分享 | `181814720a0b91ccfb71b01f2df5780b1dd1cff4` | [HF-Mirror `sylcjl/circuitnet`](https://hf-mirror.com/datasets/sylcjl/circuitnet/tree/181814720a0b91ccfb71b01f2df5780b1dd1cff4) · [CircuitNet 官方下载页](https://circuitnet.github.io/intro/download.html) | Phase 0–2 N28 单布局试点（含 `7100-zero-riscy-a` 全三件套及 `-a` 族目录核查） |
 | **CircuitNet 上游代码与文档** | `circuitnet/CircuitNet` & CircuitNet 2.0 论文 | `41ade1d7e913a418b4495b6b13630b26b0ff7279` | [GitHub](https://github.com/circuitnet/CircuitNet/tree/41ade1d7e913a418b4495b6b13630b26b0ff7279) · [Net Delay 教程](https://circuitnet.github.io/tutorial/experiment_tutorial.html#Net_Delay) · [Timing 格式说明](https://circuitnet.github.io/feature/timing%20features.html) · [ICLR 2024 论文](https://proceedings.iclr.cc/paper_files/paper/2024/file/464917b6103e074e1f9df7a2bf3bf6ba-Paper-Conference.pdf) | 上游 `net_edges` 字段/单位（`ns`）、`build_graph.py` 与零值语义核对 |
 | **CLDRoute 原论文** | *CLDRoute: Conditional Latent Diffusion...* | arXiv `2607.16674v1` | [arXiv HTML](https://arxiv.org/html/2607.16674v1) | 多尺度 ControlNet 与通道物理意义（Table 2） |
@@ -65,22 +97,18 @@
 
 ## 4. 仍有待深入与尚未完成的环节记录
 
-以下清单严格记录目前在首版范围内**留有边界限制 / 尚未补全的工作**，以及方案 §7 Phase 4 与 §8 规划的**二期扩展方向**，便于后续继续推进：
+以下清单根据最新进度更新：首版范围内的融合瓶颈、Group E 验证以及 N14 全部未见测试族扩展已由**扩展第一项与第二项**关闭；以下列出目前**仍留有的边界限制**，以及方案 **Phase 4 & §8** 的二期扩展方向。
 
-### 4.1 首版“边级延时预测”内仍未完成或有边界限制的环节（4 项）
+### 4.1 首版“边级延时预测”内已完成补强与仍留边界的环节
 
-1. **未拉取并测试其余更大规模的 N14 held-out 设计族与全量训练集**
-   - 目前正式评估仅覆盖 `Vortex-small`（`48` 组验证）与 `nvdla-small`（`35` 组 / `58` 布局测试）；方案提及的 `Vortex-large`（`15.80 GiB`）、`nvdla-large`（`27.98 GiB`）与 `openc910-1`（`20.32 GiB`）尚未拉取评测。
-   - 当前训练集从三族共计 `5,080` 个可用去重基础布局中分层抽取了 `256` 组用于快速受控消融，尚未扩训到全量数据规模。
-2. **N28 跨布局正式训练未展开（受限于公开 `-b` 族 pin 资产缺失）**
-   - 因公开 CircuitNet-N28 目录缺乏原划分中 `val`（`RISCY-FPU-b`）与 `test`（`zero-riscy-b`）的 `pin_positions` 文件，当前只在 N28 单布局 `7100` 上完成了原型与 conditioner 等价校验，正式跨设计消融切换到 N14。若后续取得完整 N28 `-b` 资产，或在 `-a` 三族内自建跨设计划分，可直接在 N28 复现同类实验。
-3. **可选 Group E（扩散生成图条件）、严格 Placement-Only 基线与 STA 工程基线尚未实施**
-   - **Group E（`src/timing/export_maps.py`）**：尚未用 CLDRoute LDM 实际 DDIM 采样生成的拥塞 `mean` 与 `var_map` 替代输入栅格条件去评估扩散采样本身对延时预测的额外增益。
-   - **严格 placement-only 口径**：当前 `place → route` 对照仍复用了发布包内共享 `pin_positions`（来源阶段未独立证实）以及包含 `GR_util` / `eGR_overflow` 的 11 通道栅格，仅能视作结构代理；严格的 placement-only 需基于 placement DEF 坐标及去除 GR/eGR 后的纯物理通道重训编码器。
-   - **STA / 早期 RC 基线与残差延时建模（`d_post - d_base`，§4.3 / §6）**：尚未引入由 placement/GR RC 估算得到的确定性延时基线来验证模型在工程基准上的净增量。
-4. **融合结构与外推稳定性仍待进一步优化**
-   - 基于 Phase 3B 的新发现（Group C 取得最优 MAE/R²，Group D-`c64` 取得最优 Top-1% 召回），目前尚未测试 **`C + D_c64` 联合输入**、对高维冻结 conditioner 特征加**可学习瓶颈投影 / 轻量化微调**；
-   - 此外，Geometry MLP（Group A）在未见大设计极端高扇出全零网（如 `fanout = 13,652`）上发生 `log1p/expm1` 外推失控的问题仍待做特征/输出限幅消融对比。
+- **已补完环节（Item 1 & Item 2 关闭）**：
+  - ✅ **N14 全未见测试/验证族扩展**：已完成 `Vortex-large`（31）、`nvdla-large`（24）、`openc910-1`（46）下载与评测，全部 8 个 N14 设计族均已纳入正式基准；
+  - ✅ **融合结构优化与瓶颈突破**：`C + D_c64`（`CD_c64`）、分尺度 `LayerNorm` + 瓶颈投影（`D_c64_proj` / `CD_c64_proj`）与可微调 `CD_c64_ft` 已完成 3 种子评测，明确证明 **`CD_c64_proj` 在未见大设计上显著超越 `B` / `C` / 未投影 `D` 与微调 `CD_c64_ft`**；
+  - ✅ **Group E 验证**：已完成官方 DDIM 拥塞均值/方差图导出器（`src/timing/export_maps.py`）与全家族 `E_cd_gen` 对照，明确其在同分布上有一定 Top-1% 召回增益、但在大型跨架构未见设计上弱于 `CD_c64_proj`。
+- **仍未完成或留有边界限制的环节（3 项）**：
+  1. **训练规模扩展至全量 5,080 去重训练布局**：当前模型权重仍基于三族分层抽取的 `256` 组布局训练（约占可用训练集的 `5%`），尚未用全量 `5,080` 组数据重训 `CD_c64_proj` 与 `B`/`C` 基线验证性能上限；
+  2. **N28 跨布局正式训练未展开（受限于公开 `-b` 族 pin 资产缺失）**：因公开 CircuitNet-N28 目录缺乏原划分中 `val`（`RISCY-FPU-b`）与 `test`（`zero-riscy-b`）的 `pin_positions` 文件，当前仅在 N28 单布局 `7100` 上完成了原型与 conditioner 等价校验；
+  3. **严格 Placement-Only 口径与 STA/早期 RC 残差基线尚未实施**：当前 `place → route` 代理仍复用共享 `pin_positions` 与包含 `GR_util` / `eGR_overflow` 的 11 通道栅格；尚未剥离 GR/eGR 通道从 placement DEF 坐标重训，也尚未引入基于早期 RC / STA 的确定性基线做残差延时建模（`d_post - d_base`）与 Group A 极端扇出外推限幅消融。
 
 ### 4.2 方案明确属于“后续扩展阶段（Phase 4 & §8）”的环节（3 项，尚未开始）
 

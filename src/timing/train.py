@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import nullcontext
+from dataclasses import replace
 import math
 from pathlib import Path
 import shlex
@@ -33,7 +34,7 @@ def load_samples(rows, args, smoke, split):
 
 
 def run_layout(model, batch, transform, loss_name, chunk_size, optimizer=None, sampler=None, profile=None):
-    """Backpropagate decoder chunks into a shared encoder once per layout."""
+    """Backpropagate decoder chunks into the shared encoders once per layout."""
     count = int(batch.mask.sum())
     if count == 0:
         return 0.0, 0
@@ -46,6 +47,11 @@ def run_layout(model, batch, transform, loss_name, chunk_size, optimizer=None, s
             states = model.encode(batch.nodes, batch.edge_index, batch.arcs)
         encoder_grad = optimizer is not None and states.requires_grad
         decoder_states = states.detach().requires_grad_() if encoder_grad else states
+        live_maps = {key: value for key, value in sampler.maps.items() if value.requires_grad} if (
+            optimizer is not None and sampler is not None) else {}
+        if live_maps:
+            leaf_maps = {key: value.detach().requires_grad_() for key, value in live_maps.items()}
+            sampler = replace(sampler, maps={**sampler.maps, **leaf_maps})
         total = states.new_zeros(())
         for start in range(0, len(batch.arcs), chunk_size):
             section = slice(start, start + chunk_size)
@@ -56,7 +62,8 @@ def run_layout(model, batch, transform, loss_name, chunk_size, optimizer=None, s
             context = None
             if sampler is not None:
                 with measure("arc_context_sample"):
-                    context = sampler.sample(batch.context_xy[edges[0]], batch.context_xy[edges[1]])
+                    context = sampler.sample(batch.context_xy[edges[0]], batch.context_xy[edges[1]],
+                                             requires_grad=bool(live_maps))
             with measure("graph_forward"):
                 pred = model.decode(decoder_states, edges, batch.arcs[section], context)
             truth = transform.forward(batch.labels[section][mask])
@@ -70,20 +77,32 @@ def run_layout(model, batch, transform, loss_name, chunk_size, optimizer=None, s
         if optimizer:
             if encoder_grad:
                 states.backward(decoder_states.grad)
-            gradients = [p.grad for p in model.parameters() if p.grad is not None]
-            if not gradients or not torch.stack([torch.isfinite(g).all() for g in gradients]).all():
+            if live_maps:
+                map_grads = [leaf_maps[key].grad for key in live_maps]
+                if any(grad is None for grad in map_grads):
+                    raise RuntimeError("Missing gradient for a live conditioner map")
+                torch.autograd.backward(list(live_maps.values()), map_grads)
+            parameters = [param for group in optimizer.param_groups for param in group["params"]
+                          if param.grad is not None]
+            if not parameters or not torch.stack([torch.isfinite(p.grad).all() for p in parameters]).all():
                 raise FloatingPointError("Missing or nonfinite gradients")
+            if live_maps:
+                torch.nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)
             optimizer.step()
     return value, count
 
 
 def phase(model, samples, transform, args, profile, optimizer=None, context=None, smoke_sampler=None):
-    model.train(optimizer is not None)
+    training = optimizer is not None
+    model.train(training)
+    if context is not None:
+        context.train(training)
     loss_sum, count, steps = 0.0, 0, 0
     for row, layout, indices, _ in samples:
         sampler = smoke_sampler
         if context is not None and sampler is None:
-            sampler = context.prepare(row, layout)
+            with torch.set_grad_enabled(training):
+                sampler = context.prepare(row, layout)
         with profile.measure("layout_to_device"):
             batch = layout.batch(indices, args.torch_device, with_context=sampler is not None)
         value, valid = run_layout(model, batch, transform, args.loss, args.batch_edges,
@@ -160,6 +179,8 @@ def main():
     parser.add_argument("--smoke-sample", help="Single original training layout, for arc smoke testing only")
     parser.add_argument("--smoke-train-groups", type=int, default=6000)
     parser.add_argument("--smoke-val-groups", type=int, default=2000)
+    parser.add_argument("--context_proj_dim", type=int, default=0)
+    parser.add_argument("--conditioner_lr", type=float, default=1e-4)
     add_context_arguments(parser)
     add_stage_arguments(parser)
     add_layout_cache_argument(parser)
@@ -170,6 +191,8 @@ def main():
     if (min(args.epochs, args.batch_edges, args.layers, args.width) <= 0
             or not (0 < args.lr < math.inf and 0 < args.hard_quantile < 1)):
         parser.error("Epochs, chunk size, width, layers and learning rate must be positive; quantile must be in (0, 1)")
+    if args.context_proj_dim < 0 or not 0 < args.conditioner_lr < math.inf:
+        parser.error("--context_proj_dim must be nonnegative and --conditioner_lr must be positive")
     if bool(args.graph_stage) != bool(args.label_stage):
         parser.error("Select both --graph_stage and --label_stage")
     if args.export_best_val and args.no_validation:
@@ -184,7 +207,7 @@ def main():
                        for key, val in vars(args).items()}
     hyperparameters["manifest"] = [str(path) for path in args.manifest]
     fingerprint = manifest_fingerprint(args.manifest, sha256)
-    args.torch_device = setup(args.seed, args.device)
+    args.torch_device = setup(args.seed, args.device, warn_only=args.finetune_conditioner)
     profile = Profile(args.torch_device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     rows = read_manifest(args.manifest)
@@ -210,15 +233,26 @@ def main():
                 for item in inputs if "stage_coverage" in item["layout"]]
     if coverage:
         write_csv(args.output_dir / "training_stage_coverage.csv", coverage[0].keys(), coverage)
-    model_args = {"name": args.model, "width": args.width, "layers": args.layers}
+    model_args = {"name": args.model, "width": args.width, "layers": args.layers,
+                  "context_proj_dim": args.context_proj_dim, "context_scale_dims": None}
     context = make_context(args, args.model, tr + va, args.torch_device, profile)
     smoke_sampler = None
     if context is not None:
         model_args["context_dim"] = context.dim
-        if smoke:
+        model_args["context_scale_dims"] = context.scale_dims
+        if smoke and not context.finetune:
             smoke_sampler = context.prepare(row, layout)
     model = make_model(**model_args).to(args.torch_device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
+    conditioner = context.extractor.model if context and context.finetune else None
+    groups = [{"params": model.parameters()}]
+    if conditioner is not None:
+        groups.append({"params": conditioner.parameters(), "lr": args.conditioner_lr})
+    optimizer = torch.optim.Adam(groups, lr=args.lr)
+    fusion_config = {"context_proj_dim": args.context_proj_dim,
+                     "context_scale_dims": model_args["context_scale_dims"],
+                     "finetune_conditioner": args.finetune_conditioner,
+                     "conditioner_lr": args.conditioner_lr,
+                     "deterministic_warn_only": args.finetune_conditioner}
     print(f"training={len(tr)} validation={len(va)} width={args.width} "
           f"batch_edges={args.batch_edges} parameters={sum(p.numel() for p in model.parameters())}", flush=True)
     history = []
@@ -260,6 +294,8 @@ def main():
                 "smoke_raster_sha256": context.inputs[args.smoke_sample] if context and smoke else None,
                 "smoke_input_sha256": inputs[0]["input_sha256"] if smoke else None,
                 "feature_stages": sorted({row["feature_stage"] for row in tr}),
+                **fusion_config,
+                **({"conditioner_state_dict": conditioner.state_dict()} if conditioner is not None else {}),
             }, args.output_dir / "checkpoint.pt")
         if args.layout_cache_dir is not None or epoch == 1 or epoch == args.epochs or epoch % 10 == 0:
             validation = f" val={val_loss:.8g}" if val_loss is not None else ""
@@ -267,7 +303,14 @@ def main():
     device_stats = profile.summary()
     loop_seconds = time.perf_counter() - loop_started
     write_csv(args.output_dir / "loss_history.csv", history[0].keys(), history)
+    saved_conditioner = {}
+    if conditioner is not None:
+        selected = torch.load(args.output_dir / "checkpoint.pt", map_location="cpu", weights_only=True)
+        saved_conditioner["conditioner_state_dict"] = {
+            name: tensor.tolist() for name, tensor in selected["conditioner_state_dict"].items()
+        }
     write_json(args.output_dir / "run_metadata.json", {
+        **fusion_config, **saved_conditioner,
         "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "command": shlex.join([sys.executable, "-m", "src.timing.train", *sys.argv[1:]]),
         "hyperparameters": hyperparameters, "target_transform": vars(transform),
@@ -297,6 +340,8 @@ def main():
             command.extend(("--manifest", str(manifest)))
         if args.layout_cache_dir:
             command.extend(("--layout_cache_dir", str(args.layout_cache_dir)))
+        if args.gen_cache_dir:
+            command.extend(("--gen_cache_dir", str(args.gen_cache_dir)))
         subprocess.run(command, check=True)
 
 

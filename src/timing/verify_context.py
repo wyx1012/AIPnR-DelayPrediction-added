@@ -11,7 +11,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from .routing_context import ArcSpatialSampler, ConditionerExtractor, GridFrame, SCALES, congestion_input
+from .routing_context import (ArcSpatialSampler, CONDITIONER_SCALES, ConditionerExtractor, GridFrame,
+                              SCALES, congestion_input)
 from .runtime import setup, sha256, write_json
 
 
@@ -24,7 +25,7 @@ def spike_checks(device, frame):
     h, w = ((0, size - 1) if frame.axes == "xy" else (size - 1, 0))
     raw[0, 0, h, w] = 1
     out = {}
-    for scale, side in zip(SCALES, (256, 64, 32, 16)):
+    for scale, side in zip(SCALES, (256, 64, 32, 16, 256)):
         image = F.max_pool2d(raw, size // side)
         sampler = ArcSpatialSampler({scale: image}, frame)
         probes = {"correct": point, "transposed": point.flip(-1),
@@ -84,7 +85,7 @@ def equivalence(repo, node, checkpoint, raster, outdir, device):
 
     def capture(module, inputs, outputs):
         assert torch.equal(inputs[0], feat)
-        theirs.update(zip(SCALES[1:], outputs))
+        theirs.update(zip(CONDITIONER_SCALES, outputs))
         raise Captured
 
     hook = official.register_forward_hook(capture)
@@ -100,7 +101,7 @@ def equivalence(repo, node, checkpoint, raster, outdir, device):
     ours = extractor.extract(congestion_input(raster, extractor.drop_channels))
     theirs["raw"] = feat
     results = {}
-    for scale in SCALES:
+    for scale in ("raw", *CONDITIONER_SCALES):
         expected, observed = theirs[scale], ours[scale]
         assert observed.shape == expected.shape and observed.dtype == expected.dtype == torch.float32
         difference = (expected - observed).abs().max().item()

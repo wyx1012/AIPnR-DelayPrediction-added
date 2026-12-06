@@ -1,0 +1,69 @@
+{
+  "latent_stats": {
+    "z_mean": [
+      0.0005120897549204528,
+      -0.0044288067147135735,
+      0.002658094512298703,
+      0.0007831256953068078,
+      0.00030443808645941317,
+      0.00464635482057929,
+      0.00850734207779169,
+      -0.002084009349346161
+    ],
+    "z_std": [
+      1.5261855125427246,
+      1.4059725999832153,
+      1.5307283401489258,
+      1.4709645509719849,
+      1.6363526582717896,
+      1.8480393886566162,
+      1.4522430896759033,
+      1.755381464958191
+    ],
+    "min_ch_std": 1.4059725999832153,
+    "mean_ch_std": 1.5782334506511688,
+    "train_samples": 5069
+  },
+  "families": {
+    "Vortex-small": {
+      "layouts": 48,
+      "valid_tile_mae_norm": 0.0756498328410089,
+      "valid_tile_mae_ps": 9.195671379566193,
+      "spearman_mean": 0.8770947796556087,
+      "hotspot_top10_recall": 0.7896618576050883,
+      "hotspot_top5_recall": 0.7677943658034194
+    },
+    "Vortex-large": {
+      "layouts": 31,
+      "valid_tile_mae_norm": 0.08361946214591304,
+      "valid_tile_mae_ps": 10.039965444995511,
+      "spearman_mean": 0.8753379827132985,
+      "hotspot_top10_recall": 0.8164194565840721,
+      "hotspot_top5_recall": 0.758092120725206
+    },
+    "nvdla-small": {
+      "layouts": 35,
+      "valid_tile_mae_norm": 0.08818367804799761,
+      "valid_tile_mae_ps": 13.77854379926409,
+      "spearman_mean": 0.8919460741238945,
+      "hotspot_top10_recall": 0.7559650499481503,
+      "hotspot_top5_recall": 0.4628937591618356
+    },
+    "nvdla-large": {
+      "layouts": 24,
+      "valid_tile_mae_norm": 0.14221661320577064,
+      "valid_tile_mae_ps": 29.10400692621867,
+      "spearman_mean": 0.8824969386873914,
+      "hotspot_top10_recall": 0.5526110802752154,
+      "hotspot_top5_recall": 0.2924640648370931
+    },
+    "openc910-1": {
+      "layouts": 46,
+      "valid_tile_mae_norm": 0.3571034047914588,
+      "valid_tile_mae_ps": 68.93774778946586,
+      "spearman_mean": 0.8750113803180796,
+      "hotspot_top10_recall": 0.31724350417257613,
+      "hotspot_top5_recall": 0.14972901671207978
+    }
+  }
+}

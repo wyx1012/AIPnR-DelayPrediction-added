@@ -1,0 +1,8 @@
+{
+  "total_maps": 5253,
+  "norm": {
+    "scale_ns": 0.01626112498342991,
+    "z_max": 2.3935670852661133,
+    "sample_train_layouts": 300
+  }
+}

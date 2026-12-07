@@ -1,0 +1,48 @@
+{
+  "full_val": {
+    "cqr_delta_all_z": 0.009511839598417282,
+    "cqr_delta_pos_z": 0.006916981190443039,
+    "empirical_rho_layout": 0.05,
+    "path_global_alpha_scale": 0.47945375766961235,
+    "path_buckets": {
+      "3-6": {
+        "count": 771,
+        "alpha_scale": 0.5568113138313453,
+        "delta_add_ps": 56.45319328906449
+      },
+      "7-12": {
+        "count": 4021,
+        "alpha_scale": 0.5499053119769794,
+        "delta_add_ps": 72.42712557899102
+      },
+      "13+": {
+        "count": 968,
+        "alpha_scale": 0.07701744414427894,
+        "delta_add_ps": 9.57851137302486
+      }
+    }
+  },
+  "half_val_for_vortex_small": {
+    "cqr_delta_all_z": 0.009310558438301086,
+    "cqr_delta_pos_z": 0.006477586925029755,
+    "empirical_rho_layout": 0.05,
+    "path_global_alpha_scale": 0.5912338004446643,
+    "path_buckets": {
+      "3-6": {
+        "count": 384,
+        "alpha_scale": 1.167629694495656,
+        "delta_add_ps": 110.34746018535536
+      },
+      "7-12": {
+        "count": 1893,
+        "alpha_scale": 0.701715756134047,
+        "delta_add_ps": 88.8901337714009
+      },
+      "13+": {
+        "count": 603,
+        "alpha_scale": 0.11629239297022984,
+        "delta_add_ps": 13.73715157095452
+      }
+    }
+  }
+}

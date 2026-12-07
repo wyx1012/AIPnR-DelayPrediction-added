@@ -1,0 +1,48 @@
+{
+  "full_val": {
+    "cqr_delta_all_z": -0.003385782241821289,
+    "cqr_delta_pos_z": -0.012442365288734436,
+    "empirical_rho_layout": 0.05,
+    "path_global_alpha_scale": 0.3772754240971975,
+    "path_buckets": {
+      "3-6": {
+        "count": 771,
+        "alpha_scale": 0.05173607021888835,
+        "delta_add_ps": 9.34250360385311
+      },
+      "7-12": {
+        "count": 4021,
+        "alpha_scale": 0.4759081838565524,
+        "delta_add_ps": 80.62543931029715
+      },
+      "13+": {
+        "count": 968,
+        "alpha_scale": 0.0,
+        "delta_add_ps": 0.0
+      }
+    }
+  },
+  "half_val_for_vortex_small": {
+    "cqr_delta_all_z": -0.00581572949886322,
+    "cqr_delta_pos_z": -0.015099644660949707,
+    "empirical_rho_layout": 0.05,
+    "path_global_alpha_scale": 0.39004576534671803,
+    "path_buckets": {
+      "3-6": {
+        "count": 384,
+        "alpha_scale": 0.0,
+        "delta_add_ps": 0.0
+      },
+      "7-12": {
+        "count": 1893,
+        "alpha_scale": 0.4943825824690851,
+        "delta_add_ps": 81.27548914481427
+      },
+      "13+": {
+        "count": 603,
+        "alpha_scale": 0.0,
+        "delta_add_ps": 0.0
+      }
+    }
+  }
+}

@@ -20,12 +20,12 @@
 
 本仓库在 [`kiranthorat3/CLDRoute`](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837) 的基础上新增了独立的时序延时预测模块 [`src/timing/`](src/timing/)，实现了从 **布局特征读取 → 双向 Pin 时序图构建 → 空间特征（原始物理栅格 / 冻结 CLDRoute Congestion `MultiScaleConditioner` 多尺度残差 `c64/c32/c16`）沿弧与 L 形路径双线性采样池化 → 4 路 SDF `driver → sink` 互连延时回归（`early-rise`, `late-rise`, `early-fall`, `late-fall`）** 的完整流水线，并系统检验了引入 CLDRoute 空间上下文对未见设计族泛化的实际价值。
 
-### 已完成成果摘要（Phase 0 – Phase 4 全闭环 · 边界消融 · §8.1/§8.2/§8.3 二期扩展）
+### 已完成成果摘要（Phase 0 – Phase 5 Plan B · 统一强主模型 & 外部 SOTA 正交基准）
 
 - **代码实现（[`src/timing/`](src/timing/)）**：
   - 核心流水线：资产配对（`build_manifest.py`）、时序图/跨阶段配对数据集（`dataset.py`、`stages.py`、`layout_cache.py`）、冻结/可微调 N14 & N28 `MultiScaleConditioner` 提取与沿弧 L 形路径双线性采样器（`routing_context.py`，与官方 `ddim_sample` fp32 `max_abs_diff = 0`）、几何与双向图回归模型（`model.py`：Group A `GeometryMLP`、Group B `GraphTimingNet`、Group C `raw_raster`、Group D `conditioner`、带分尺度 `LayerNorm` 瓶颈融合的 `ContextProjector`）。
   - 扩散拥塞导出、全量扩训与 N28 重建脚本：官方 DDIM 拥塞均值/方差图导出器（`export_maps.py`）、Item 1 融合消融（`phase3_fusion_{run,verify,report}.py`）、Item 2 N14 全验证/测试族扩展（`phase3_all_n14_{data,cache,run,verify,report}.py`）、N14 全量 `5,069` 布局校验与流式训练编排（`phase3_full5080_{sources,data,cache,preprocessing,smoke,monitor,verify,stage2_run,stage2_worker}.py`）、N28 LEF+DEF placement 引脚重建与 3 折 LOFO 对比管线（`n28_step1_manifest.py`、`n28_757_{probe_place,prepare,build,lofo_run}.py`）。
-  - Phase 3 边界消融与 Phase 4 二期扩展模块：边界消融引擎与模型（`ablation_models.py`、`ablation_engine.py`：去 GR/eGR 通道剥离与 `PlacementSpatialEncoder`、`--clamp-fanout`/`--clamp-geom`/`--zero-gate`、早期 STA `d_place` + 有符号 `asinh` 残差学习）、§8.1 拓扑 Endpoint Slack/WNS/TNS 与 25% 减延干预闭环代理（`phase4_closure.py`）、§8.2 `256×256` 时序风险图与 `TimingVAE`/`DetRiskUNet`/`TimingControlNet`（`phase4_risk_map.py`）、§8.3 `P10/P50/P90` 分位数回归 + Split CQR + 相关性路径 MC CI（`phase4_uncertainty.py`）。
+  - Phase 3 边界消融、Phase 4 二期扩展与 Phase 5 Plan B 统一架构：边界消融引擎与模型（`ablation_models.py`、`ablation_engine.py`）、§8.1/§8.2/§8.3 二期模块（`phase4_closure.py`、`phase4_risk_map.py`、`phase4_uncertainty.py`）、异构 `net_edge + cell_edge` 20 波 DAG 主干（`hetero_dag_model.py`）、`UnifiedTimingModel`（NNLS `Elmore` `gate_src_port` 残差 + Net BBox 空间交叉注意力 + `[P10,P50,P90]` 联合头，`unified_timing.py`）、外部文献 SOTA 正交适配器（`CircuitNet2GNN` / `TimingGCN` / `PreRoutGNN`，`external_baselines.py`）、分跳路径级 Split CQR（`path_cqr.py`）及结果汇总器（`aggregate_phase5.py`）。
 - **核心结论 1 · 融合增强与生成拥塞对照（Item 1 · `35` 组未见 `nvdla-small` · `route → route` · 3 种子 `17, 42, 2026`）**：
   - 分尺度 `LayerNorm` + 瓶颈投影 **`CD_c64_proj`**（`raw + c64 → 64-d`，`135,324` 参数）全面打破了 Phase 3B 直接拼接高维冻结特征的瓶颈：MAE 从 `B` 的 `6.3324 ps` / `C` 的 `6.1403 ps` / `D_c64` 的 `6.4563 ps` 降至 **`6.0230 ± 0.0633 ps`**，R² 升至 **`0.7609 ± 0.0098`**，在 **35/35** 布局胜过 `B`/`D_c64`/`D_all`/`CD_c64`，**34/35** 布局胜过纯原始栅格 `C`（`ΔMAE = -0.1173 ps`, 95% CI `[-0.1325, -0.1020]`）。
   - 可微调 conditioner 分支 **`CD_c64_ft`**（训练均值 `626.8s` vs `CD_c64_proj` `274.9s`）MAE 为 `6.0542 ps`（仅 `10/35` 布局胜过 `CD_c64_proj`），收益不及冻结投影。
@@ -54,6 +54,10 @@
   - **§8.1 拓扑 Endpoint WNS/TNS 与 25% 关键路径优化代理**：跨 24 级 `FF/Q → FF/D` 波形传播下，endpoint arrival Spearman 相关系数达 **`0.973–0.988`**；对 `nvdla-large`，纯图 `B` 的 `WNS Gain` 仅 `0.50%`，而 `C / CD_c64_proj` 恢复至 **`9.25% / 8.25%`**，在 `openc910-1` 上 `CD_c64_proj` 取得最高 `WNS Gain`（`11.75%`）与 `TNS Gain`（`32.87%`）。
   - **§8.2 `256×256` P95 时序风险图（全量 `5,253` 布局）**：`TimingVAE` 实现全 5 族 `ρ = 0.875–0.892` 高保真重建（无后验坍塌）；对照试验实证纯 2D 栅格图（`DetRiskUNet ρ = 0.235–0.396`, `TimingControlNet DDIM-50 ρ = 0.099–0.280`）因缺乏网表扇出与驱动拓扑而显著弱于边级图模型。
   - **§8.3 分位数不确定性与 Split CQR + 路径相关性置信区间**：叠加生成拥塞均值/方差图（`[gen_mean, gen_var]`）的 **`CD_quantile_gen`** 在全部 5 族取得 **`79.0%–82.1%`** 校准 80% 边级覆盖率（`Vortex-small 80.0% / Vortex-large 81.6% / nvdla-small 81.0% / nvdla-large 79.0% / openc910-1 82.1%`），且将极端关键边 **`Top-1%` 区间覆盖率** 相对无生成上下文基线拉升至 **`63.5% / 76.1% / 46.5% / 26.2% / 31.3%`**（`nvdla-large +9.7×`、`openc910-1 +78×`），同时在未见大型族明显提升 `P50` 精度（`nvdla-large R² 0.6094→0.6694`，`openc910-1 0.6626→0.7527`）。
+- **核心结论 7 · Phase 5 Plan B（统一强主模型、外部 SOTA 正交对照、CircuitNet `80/20` 与 Path-Level Split CQR · 详见 [`phase5_unified_plan_b_report.md`](docs/timing_reports/phase5_unified_plan_b_report.md) 与 [`reproduction/timing/phase5_unified/aggregated/`](reproduction/timing/phase5_unified/aggregated/)）**：
+  - **统一主模型（N14 `256` 跨 5 族 · 3 种子 `42, 43, 44`）**：`Unified_HeteroDAG (cond_gen)` 全 5 族零负 R²、`AZ <= 0.28 ps`，未见 `test_3fam` 宏均值达 **`MAE 7.470 ps / R² 0.7677 / Top-1% 45.19%`**（`cond_full s42` `R² 0.7818`，`openc910-1 R² 0.8088`，`nvdla-large R² 0.7365 / Top-1% 43.90%`），明显领先最强外部 SOTA `TimingGCN+cond_gen`（`test_3fam R² 0.7173 / Top-1% 34.44%`）。
+  - **全测试床 100% 一致空间正交增益**：在 **CircuitNet `80/20`**（`88` 测试布局）上 `+cond_gen` 提升 `4/4` 架构（`TimingGCN R² 0.8721→0.8959` / `log1p R² 0.9747`，`Unified Top-1% 58.92%` 居首、`rawCov80 79.7%`）；在 **N28 `753 DEF-place`** 3 折 LOFO 上 `+cond_full` 提升 `3/3` 架构（`PreRoutGNN 0.6747→0.7207`，`TimingGCN 0.6717→0.7120 / Top-1% 73.66%`，`Unified 0.6675→0.7163`）。
+  - **分跳路径级 Split CQR（[`path_cqr.py`](src/timing/path_cqr.py)）**：`Vortex-small` 同域路径级 80% 覆盖率由 `62.1%` 提至 **`87.0%–88.8%`**，`few_shot_3` 使 `Vortex-large` / `nvdla-large` 恢复至 `92.8% / 88.3%`（`Unified`）与 `98.4% / 90.7%`（`P4_v2`）。
 
 ### 使用的数据集与固定版本链接
 
@@ -71,7 +75,11 @@
 - **方案后续扩展阶段 Phase 4 & §8 全部 3 项已完成基线闭环（见 [`phase4_extensions_report.md`](docs/timing_reports/phase4_extensions_report.md)）**：
   1. ✅ **Endpoint Setup Slack / WNS / TNS 预测与优化代理（§8.1 · [`phase4_closure.py`](src/timing/phase4_closure.py)）**：`wire_only` 与 `14nm FO4 cell_proxy` 双口径验证完成（后续若接入外部 Liberty `.lib`/SDC 与 OpenROAD/OpenSTA，可直接衔接物理综合）；
   2. ✅ **`256×256` 生成式时序风险图与 `task=timing` ControlNet（§8.2 · [`phase4_risk_map.py`](src/timing/phase4_risk_map.py)）**：完成全量 `5,253` 张图导出、`TimingVAE`、`DetRiskUNet` 与 `TimingControlNet` 基准评测；
-  3. ✅ **分位数延时不确定性与 Split CQR + 路径相关性区间（§8.3 · [`phase4_uncertainty.py`](src/timing/phase4_uncertainty.py)）**：完成全 5 族 CQR 校准与 Monte Carlo 路径 CI 评测（后续可进一步探索直接面向多跳路径粒度的路径级保形校准）。
+  3. ✅ **分位数延时不确定性与 Split CQR + 路径相关性区间（§8.3 · [`phase4_uncertainty.py`](src/timing/phase4_uncertainty.py)）**：完成全 5 族 CQR 校准与 Monte Carlo 路径 CI 评测。
+- **Phase 5 Plan B（统一强主模型、外部 SOTA 正交对照与路径级 Split CQR · 见 [`phase5_unified_plan_b_report.md`](docs/timing_reports/phase5_unified_plan_b_report.md)）**：
+  1. ✅ **`Unified_HeteroDAG` 统一主模型与 N14 `256` 3 种子评测**：`test_3fam` 3 种子均值 `R² 0.7677 / Top-1% 45.19%`，零负 `R²`、`AZ <= 0.28 ps`。
+  2. ✅ **外部文献 SOTA 正交矩阵 & CircuitNet `80/20` & N28 `753 DEF-place`**：`CircuitNet2GNN` / `TimingGCN` / `PreRoutGNN` 在全部测试床上均被 CLDRoute 空间上下文一致提升。
+  3. ✅ **分跳路径级 Split CQR & §8.1 复评**：`Vortex-small` 同域路径覆盖率 `87.0%–88.8%`，`few_shot_3` 恢复大芯片覆盖率至 `60.3%–98.5%`。
 
 ---
 
@@ -308,7 +316,8 @@ CLDRoute/
 │   ├── phase3_all_n14_families/# Item 2: All N14 val/test families (184 layouts) 3-seed results
 │   ├── phase3_full5080/        # Full 5,069 N14 training audits, smoke & seed=42 5-family summary
 │   ├── n28_pin_rebuild/        # CircuitNet-N28 DEF+LEF rebuild & source index audit
-│   └── n28_757/                # N28 753-layout 3-fold LOFO & placement-vs-route paired summary
+│   ├── n28_757/                # N28 753-layout 3-fold LOFO & placement-vs-route paired summary
+│   └── phase5_unified/         # Plan B: Unified_HeteroDAG, external SOTA 80/20 & cross-family, N28 LOFO, Path CQR
 ├── scripts/
 │   ├── train/              # 12 training shell scripts
 │   └── eval/               # 8 evaluation shell scripts

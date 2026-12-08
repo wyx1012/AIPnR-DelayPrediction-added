@@ -443,5 +443,22 @@ li { margin: 4px 0; }
 <li><strong>双头梯度解耦（核心胜负手）</strong>：把主点预测 <code>P50</code> 与不确定性 <code>[P10, P90]</code> 偏移头从损失耦合中<strong>解耦</strong>——主干 + <code>P50</code> 用全局 <code>smooth_l1_loss</code> + 适度尾部权重（保 <code>TimingGCN</code> 级别的超低 <code>MAE</code> 与跨家族 <code>R²</code>）；分位数偏置头通过对主干表征做 <strong><code>detach()</code></strong> 独立学习 <code>[P50 - P10, P90 - P50]</code> 区间宽度，彻底消除分位数回归对点预测精度的拖累。</li>
 <li><strong>全量 <code>5,069</code> 扩训与多样本路径校准</strong>：使用已构建好的 <code>5,069</code> 流式缓存与 <code>--clamp-fanout/+geom</code> 训练，将有望在<strong>同分布 <code>MAE</code>、跨大芯片 <code>R²</code>/<code>Top-1%</code> 与全族 <code>R² &gt; 0.80</code></strong> 上实现全面突破。</li>
 </ul>
+<hr />
+<h2>四、 学术定位：Related Work 边界与核心新意声明（投稿对齐）</h2>
+<h3>4.1 已有工作边界（Related Work 必须清晰引用与区分）</h3>
+<ol>
+<li><strong>纯网表 DAG 时序预测主线</strong>：<strong>CircuitNet 2.0</strong>（<em>ICLR 2024</em>）、<strong>TimingGCN</strong>（<em>DAC 2022</em>）、<strong>PreRoutGNN</strong>（<em>AAAI 2024</em>）等工作核心聚焦于电路拓扑图的消息传播与层序驱动计算，均不包含预训练扩散拥塞场条件融合或跨架构空间上下文外挂对比。</li>
+<li><strong>常规“GNN + CNN 多模态时序预测”先驱工作</strong>：学术界此前已有将网表 GNN 与原始版图空间/拥塞栅格 CNN 相结合的预布线时序工作，典型代表包括 <strong>PRO-TIME</strong>（<em>Pre-Routing Optimization-Aware Timing Prediction via Multimodal Learning</em>，采用 <code>GNN + CNN + Transformer</code> 预测优化后时序）、围绕 GNN 与 CNN 模态失衡开展 Pareto 优化的多模态方法、以及在拥塞预测中结合拓扑图与几何图的 <strong>HybridNet</strong>。因此，<strong>论文写作中不能笼统宣称“首次将空间/拥塞特征引入时序 GNN”</strong>，而应将其作为常规物理栅格基线 <code>C</code> 的上位文献语境加以明确区隔。</li>
+</ol>
+<h3>4.2 本工作的核心新意边界（此前文献未见）</h3>
+<ol>
+<li><strong>预训练条件潜空间扩散可布线性表征的跨任务迁移</strong>：原 <strong>CLDRoute</strong>（arXiv <code>2607.16674</code>, <em>ICCAD 2026</em>）仅用于生成布线拥塞图与 DRC 热点，而物理设计领域其余扩散模型主要集中于热力图合成（如 <strong>DALI-PD</strong>）或布局生成（如 <strong>DiffPlace</strong>）。<strong>将预训练条件潜空间扩散拥塞模型（<code>MultiScaleConditioner c64</code> 与 DDIM 多抽样生成统计量 <code>[gen_mean, gen_var]</code>）跨任务迁移至边级互连延时预测与尾部风险识别</strong>，此前尚未见先例。</li>
+<li><strong>揭示并解决预训练扩散特征“淹没失真”，稳定胜过常规 CNN 物理栅格 <code>C</code></strong>：直接拼接高维预训练扩散特征（如 <code>D_c64</code>）会因尺度失衡淹没稀疏物理信号而劣于纯原始栅格基线 <code>C</code>；必须通过<strong>分尺度独立 <code>LayerNorm</code> 瓶颈投影（<code>ContextProjector</code>）与 Net-BBox 9 点局部交叉注意力（<code>SpatialCrossAttnFusion</code>）</strong>方可逆转退化并稳定胜出 <code>C</code>，同时扩散方差 <code>gen_var</code> 显著提升极端 <code>Top-1%</code> 关键尾部召回与区间覆盖率。</li>
+<li><strong>跨架构“模型无关通用正交增益”的系统性实证</strong>：将同一扩散空间表征模块分别外挂至 3 个代表性 SOTA 时序 GNN 基线（<code>CircuitNet 2.0 GNN</code>、<code>TimingGCN</code>、<code>PreRoutGNN</code>）与 <code>Unified_HeteroDAG</code>，在 <strong>CircuitNet <code>80/20</code>（<code>4/4</code> 架构全涨）</strong>、<strong>N14 跨未见大型 SoC（<code>3/3</code> 外部基线全涨）</strong> 及 <strong>N28 <code>DEF-place</code>（<code>3/3</code> 架构 × <code>3/3</code> 折全涨）</strong> 三类互补测试床上一致验证了其正交普适性。</li>
+</ol>
+<h3>4.3 推荐论文核心定位与 Contribution 表述（可直接用于 Abstract / Introduction）</h3>
+<blockquote>
+<p><em>“不同于以往仅依赖网表图传播（TimingGCN、PreRoutGNN）或从头以常规 CNN 编码原始布局栅格（PRO-TIME 类思路）的方法，本文首次将预训练条件潜空间扩散可布线性模型（CLDRoute）的多尺度表征与生成式拥塞不确定性方差迁移至预布线边级延时预测，提出尺度解耦归一化与 Net-BBox 交叉注意力融合机制，并系统实证该扩散空间表征作为模型无关的正交上下文增益，可一致提升多类代表性 SOTA 时序 GNN 在同分布、跨未见大型异构 SoC 与无泄漏布局阶段测试床上的精度与关键尾部识别能力。”</em></p>
+</blockquote>
 </body>
 </html>

@@ -18,7 +18,7 @@
 
 > **进度说明与完整路线图**：详见 [`docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md`](docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md)、[`docs/CLDRoute_延时预测扩展实施方案.md`](docs/CLDRoute_延时预测扩展实施方案.md) 与各阶段验证报告 [`docs/timing_reports/`](docs/timing_reports/)。
 >
-> **Phase 5 Plan B 核心对比与结论总览（多格式直接查阅）**：[`Markdown 版`](docs/timing_reports/phase5_comparison_and_conclusions.md) · [`HTML 排版版`](docs/timing_reports/phase5_comparison_and_conclusions.html) · [`PDF 打印版`](docs/timing_reports/phase5_comparison_and_conclusions.pdf)
+> **Phase 5 Plan B 核心对比与结论总览（多格式直接查阅）**：[`Markdown 版`](docs/timing_reports/phase5_comparison_and_conclusions.md) · [`HTML 排版版`](docs/timing_reports/phase5_comparison_and_conclusions.html) · [`PDF 打印版`](docs/timing_reports/phase5_comparison_and_conclusions.pdf) · [`PPT 汇报版`](docs/timing_reports/CLDRoute_Phase5_汇报.pptx)
 
 本仓库在 [`kiranthorat3/CLDRoute`](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837) 的基础上新增了独立的时序延时预测模块 [`src/timing/`](src/timing/)，实现了从 **布局特征读取 → 双向 Pin 时序图构建 → 空间特征（原始物理栅格 / 冻结 CLDRoute Congestion `MultiScaleConditioner` 多尺度残差 `c64/c32/c16`）沿弧与 L 形路径双线性采样池化 → 4 路 SDF `driver → sink` 互连延时回归（`early-rise`, `late-rise`, `early-fall`, `late-fall`）** 的完整流水线，并系统检验了引入 CLDRoute 空间上下文对未见设计族泛化的实际价值。
 

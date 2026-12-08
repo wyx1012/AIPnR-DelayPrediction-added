@@ -61,7 +61,7 @@
   - **全部测试床上的“空间上下文正交提分”与胜负边界**：
     - **CircuitNet `80/20`**（`88` 测试布局）：`+cond_gen` 提升 **4/4** 架构（`CircuitNet2GNN R² 0.8115→0.8611 / MAE 6.264→5.381 ps`，`PreRoutGNN R² 0.8731→0.8940 / MAE 4.787→4.433 ps`，`TimingGCN R² 0.8721→0.8959 / MAE 4.755→4.396 ps / log1p R² 0.9747`，`Unified R² 0.8554→0.8732 / MAE 5.635→5.248 ps`）；`Unified+cond_gen` 获全场最高 **`Top-1% 58.92%`**（`rawCov80 79.7%`），而同分布纯点 `MAE/R²` 由 `TimingGCN+cond_gen` 与 `PreRoutGNN+cond_gen` 领先。
     - **N28 `753 DEF-place`** 3 折 LOFO（零布线泄漏）：`+cond_full` 对 **3/3** 架构在全 3 折均一致提分；横向对比上三家 `R²` 与 `Top-1%` 处于同一梯队（`PreRoutGNN 0.7207`, `Unified 0.7163`, `TimingGCN 0.7120`；`Top-1% 72.46%–73.66%`），3 折均值 `MAE` 上 `TimingGCN`（`4.396 ps`）与 `PreRoutGNN`（`4.405 ps`）优于 `Unified`（`4.986 ps`）。
-  - **空间创新与演进方向**：本扩展在冻结原作者 CLDRoute `MultiScaleConditioner` (`c64`) 与 DDIM 拥塞分布 (`[gen_mean, gen_var]`) 的基础上，自主攻克了分尺度 `LayerNorm` 瓶颈融合、9 点 Net-BBox Steiner 坐标采样、`SpatialCrossAttnFusion` 交叉注意力与 `cond_nogr_mask` 去泄漏表征；未来可采用“全局点回归骨干 + 梯度隔离（`detach()`）分位数偏置头 + 全量 `5,069` 布局扩训”构建统一全能版 `Unified-V2`。
+  - **学术新意定位与演进方向**：明确区隔纯网表图线（`TimingGCN` / `PreRoutGNN`）与常规物理栅格 CNN 多模态工作（如 `PRO-TIME` 类思路），确立本工作的核心原创点为**首次将预训练条件潜空间扩散可布线性模型（CLDRoute `c64` + `[gen_mean, gen_var]`）跨任务迁移至边级延时与尾部风险预测**，并通过分尺度 `LayerNorm` 瓶颈融合（破解特征淹没、稳定胜过纯栅格 `C`）、9 点 Net-BBox Steiner 坐标采样、`SpatialCrossAttnFusion` 交叉注意力与 `cond_nogr_mask` 去泄漏表征实现模型无关通用正交增益；未来可采用“全局点回归骨干 + 梯度隔离（`detach()`）分位数偏置头 + 全量 `5,069` 布局扩训”构建统一全能版 `Unified-V2`。
   - **分跳路径级 Split CQR（[`path_cqr.py`](src/timing/path_cqr.py)）**：`Vortex-small` 同域路径级 80% 覆盖率由 `62.1%` 提至 **`87.0%–88.8%`**，`few_shot_3` 使 `Vortex-large` / `nvdla-large` 恢复至 `92.8% / 88.3%`（`Unified`）与 `98.4% / 90.7%`（`P4_v2`），零样本跨大芯片外推与全 5 族 `R² > 0.80` 目标边界见总览报告审计。
 
 ### 使用的数据集与固定版本链接

@@ -27,6 +27,7 @@ from .unified_timing import (
     UnifiedContextManager,
     UnifiedTimingModel,
     compute_net_bbox,
+    create_unified_model,
     layout_d_base,
     sample_arc_spatial_tokens,
 )
@@ -400,7 +401,9 @@ def make_unified_predictor(ckpt_path: Path, args, device: torch.device):
         args.gen_cache_dir, None, device, keep_in_memory=False,
     )
     place_cnn_ch = (7 if node == "n14" else 6) if spatial_mode == "place_cnn" else None
-    model = UnifiedTimingModel(
+    model_version = ckpt.get("model_version", saved_args.get("model_version", "v1"))
+    model = create_unified_model(
+        model_version,
         width=int(saved_args.get("width", 64)),
         layers=int(saved_args.get("layers", 2)),
         scale_channels=ctx_mgr.scale_channels,
@@ -409,6 +412,7 @@ def make_unified_predictor(ckpt_path: Path, args, device: torch.device):
         place_cnn_ch=place_cnn_ch,
         use_wave_sweep=not bool(saved_args.get("no_wave_sweep", False)),
         attn_dim=int(saved_args.get("attn_dim", 48)),
+        use_vnode_gate=bool(saved_args.get("vnode_gate", False)),
     ).to(device)
     model.load_state_dict(ckpt["model"])
     model.eval()

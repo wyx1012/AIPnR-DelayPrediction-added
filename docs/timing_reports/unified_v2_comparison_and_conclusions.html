@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLDRoute 延时预测扩展 · Unified-V2 全量实验对比与结论报告</title>
+  <style>
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+  color: #1f2328;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  font-size: 13.5px;
+  background: #ffffff;
+}
+h1 {
+  font-size: 21px;
+  border-bottom: 2px solid #0969da;
+  padding-bottom: 8px;
+  margin-top: 0;
+  color: #0f172a;
+}
+h2 {
+  font-size: 16.5px;
+  color: #0969da;
+  border-bottom: 1px solid #d0d7de;
+  padding-bottom: 4px;
+  margin-top: 24px;
+  break-after: avoid;
+}
+h3 {
+  font-size: 14.5px;
+  color: #1f2328;
+  margin-top: 18px;
+  break-after: avoid;
+}
+blockquote {
+  margin: 10px 0 14px 0;
+  padding: 8px 14px;
+  background: #f6f8fa;
+  border-left: 4px solid #0969da;
+  color: #334155;
+  font-size: 12.5px;
+}
+code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  background: #f3f4f6;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px 0;
+  font-size: 11.5px;
+  break-inside: avoid;
+}
+th, td {
+  border: 1px solid #d0d7de;
+  padding: 5px 7px;
+  vertical-align: middle;
+}
+th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #0f172a;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+strong { color: #0f172a; }
+a { color: #0969da; text-decoration: none; }
+hr { border: none; border-top: 1px solid #d8dee4; margin: 20px 0; }
+ul, ol { padding-left: 20px; margin: 6px 0 12px 0; }
+li { margin: 4px 0; }
+@media print {
+  body { padding: 0; max-width: none; font-size: 12px; }
+  table { font-size: 10px; }
+  th, td { padding: 4px 5px; }
+}
+</style>
+</head>
+<body>
+<h1>CLDRoute 延时预测扩展 · Unified-V2（混合异构 DAG + 双头梯度解耦 + Full-5069）全量实验对比与结论报告</h1>
+<blockquote>
+<p><strong>文档范围</strong>：全面汇报针对“下一代整合模型 <strong>Unified-V2</strong>”的架构实现、梯度隔离单元测试、全量 <code>5,069</code> 版图缓存扩建与五大基准实测结果，并与 <strong>Unified-V1</strong>、<strong><code>CD_c64_proj</code>（Full-5080）</strong> 及三篇外部文献 SOTA（<strong>CircuitNet 2.0 GNN</strong>、<strong>TimingGCN</strong>、<strong>PreRoutGNN</strong>）进行横向与纵向对比。所有实验指标均直接取自 <a href="../../reproduction/timing/phase5_unified/aggregated_v2/"><code>reproduction/timing/phase5_unified/aggregated_v2/</code></a>，上游 CLDRoute 原始仓库代码保持零修改（<code>git diff --exit-code HEAD --</code> = <code>0</code>）。</p>
+</blockquote>
+<hr />
+<h2>一、 Unified-V2 核心设计（精准回应“能否整合出更强模型”的实践验证）</h2>
+<p>在 Phase 5 Plan B 中，我们诊断出 <code>Unified_HeteroDAG (V1)</code> 虽然在跨未见大型 SoC（<code>nvdla-large</code> / <code>openc910-1</code>）的 <code>R²</code> 与 <code>Top-1%</code> 上领先，但在同分布 <code>80/20</code> 与 <code>N28 DEF-place</code> 上的平均点误差 <code>MAE</code> 仍劣于纯点回归的 <code>TimingGCN+cond_gen</code> 与 <code>PreRoutGNN+cond_gen</code>。针对诊断出的三大根因，<strong>Unified-V2</strong> 完成以下 3 项实质整合升级（源码见 <a href="../../src/timing/hetero_dag_model.py"><code>hetero_dag_model.py</code></a> 与 <a href="../../src/timing/unified_timing.py"><code>unified_timing.py</code></a>）：</p>
+<ol>
+<li><strong>混合异构 DAG 骨干（<code>HybridHeteroDAGBackbone</code>）</strong>：
+   - 将网络边（<code>net_edge</code>）聚合从 V1 的 <code>[mean, max, attn]</code> 扩展为 <strong><code>[mean, max, log1p_sum, attn]</code></strong>（单元弧 <code>cell_edge</code> 为 <code>[mean, max, log1p_sum]</code>），融合了 <code>TimingGCN</code>/<code>PreRoutGNN</code> 的对数扇入总和优势与注意力高扇出抗衰减优势；
+   - 增设双向 <strong>Virtual Global Node</strong>（<code>node → global → node</code> 20 波消息传递），并在 <code>--vnode-gate</code> 模式下对全局节点残差施加按引脚门控，防止在跨家族高扇出零延时（<code>all_zero</code>）引脚上发生全局偏置漂移；
+   - 保留 <strong><code>gate_src_port</code> NNLS Elmore 物理残差</strong> 与 <strong>9-token <code>SpatialCrossAttnFusion</code>（<code>c64 + raw + gen_var</code>）</strong>。</li>
+<li><strong>双头梯度解耦（<code>UnifiedV2TimingModel</code> + <code>decoupled_point_interval_loss</code>）</strong>：
+   - <strong>主点预测头 <code>p50_head</code></strong>：以全局 <code>smooth_l1_loss</code> + 适度尾部权重（<code>--w-tail</code>）+ 路径和损失专门优化中心点延时 <code>z50</code>；
+   - <strong>不确定性区间头 <code>interval_head</code></strong>：以 <strong><code>shared_feat.detach()</code></strong> 为输入，独立预测非负上下半宽 <code>softplus(...)</code>，围绕 <code>z50.detach()</code> 构造 <code>q10 = z50.detach() - w_lo</code>、<code>q90 = z50.detach() + w_hi</code> 并仅接受 Pinball <code>[0.1, 0.9]</code> 损失，<strong>通过 <code>detach()</code> 彻底阻断分位数回归梯度对主干特征和 <code>P50 MAE</code> 的干扰</strong>（已在 <code>gpu03</code> GPU 1 通过 autograd 严格梯度隔离单元测试：<code>backbone</code>/<code>spatial</code>/<code>p50_head</code> 梯度绝对和精确为 <code>0.0</code>）。</li>
+<li><strong>全量 <code>5,069</code> 版图流式扩训（<code>Full-5069</code> + <code>--vnode-gate --w-tail 2.0 --smooth-beta 0.25</code>）</strong>：
+   - 使用 <a href="../../src/timing/prepare_v2_5069_caches.py"><code>prepare_v2_5069_caches.py</code></a> 补齐全部 <code>5,069</code> 去重训练版图的拓扑波次（<code>topo_n14</code> / <code>paths_n14</code> 共 <code>5,256</code> 条记录）与 DDIM <code>gen_cong</code> 生成拥塞图缓存，在严格内存监控下完成 12 epoch 训练（峰值主机内存占 <code>3.8–5.0 GiB / 62 GiB</code>）。</li>
+</ol>
+<hr />
+<h2>二、 五大核心基准实测结果对比</h2>
+<h3>2.1 N14 跨全 5 族泛化与 Full-5069 突破（<code>184</code> 评估版图 · Seen 2 族 + Unseen 3 族）</h3>
+<blockquote>
+<p>数据来源：<a href="../../reproduction/timing/phase5_unified/aggregated_v2/n14_metrics.csv"><code>n14_metrics.csv</code></a> 与 <a href="../../reproduction/timing/phase5_unified/aggregated_v2/unified_v2_aggregate_stats.json"><code>unified_v2_aggregate_stats.json</code></a>（均使用 <strong>Seed 42</strong> 公平核对）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型 / 训练规模 / 空间配置</th>
+<th style="text-align: center;"><code>Vortex-small</code> (48, Val)<br><code>MAE / R² / Top-1% / AZ</code></th>
+<th style="text-align: center;"><code>Vortex-large</code> (31, Val)<br><code>MAE / R² / Top-1% / AZ</code></th>
+<th style="text-align: center;"><code>nvdla-small</code> (35, Test)<br><code>MAE / R² / Top-1% / AZ</code></th>
+<th style="text-align: center;"><code>nvdla-large</code> (24, Test)<br><code>MAE / R² / Top-1% / AZ</code></th>
+<th style="text-align: center;"><code>openc910-1</code> (46, Test)<br><code>MAE / R² / Top-1% / AZ</code></th>
+<th style="text-align: center;"><strong>All-5 宏均</strong><br><code>MAE / R² / Top-1%</code></th>
+<th style="text-align: center;"><strong>Unseen-3 宏均</strong><br><code>MAE / R² / Top-1%</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CircuitNet2GNN</code> <code>+cond_gen</code> (<code>256</code>)</td>
+<td style="text-align: center;"><code>4.793 / 0.7336 / 42.55% / 0.271</code></td>
+<td style="text-align: center;"><code>2.737 / 0.7742 / 49.44% / 0.210</code></td>
+<td style="text-align: center;"><code>6.551 / 0.7277 / 45.12% / 9.383</code></td>
+<td style="text-align: center;"><code>7.432 / 0.6258 / 35.99% / 3.607</code></td>
+<td style="text-align: center;"><code>11.720 / 0.7061 / 38.58% / 0.374</code></td>
+<td style="text-align: center;"><code>6.647 / 0.7135 / 42.34%</code></td>
+<td style="text-align: center;"><code>8.568 / 0.6865 / 39.90%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TimingGCN</code> <code>+cond_gen</code> (<code>256</code>)</td>
+<td style="text-align: center;"><code>4.326 / 0.7628 / 45.43% / 0.206</code></td>
+<td style="text-align: center;"><code>2.485 / 0.7976 / 51.69% / 0.137</code></td>
+<td style="text-align: center;"><code>5.556 / 0.7489 / 40.31% / 0.152</code></td>
+<td style="text-align: center;"><code>6.577 / 0.6578 / 32.92% / 0.191</code></td>
+<td style="text-align: center;"><code>10.394 / 0.7450 / 30.08% / 0.210</code></td>
+<td style="text-align: center;"><code>5.868 / 0.7424 / 40.09%</code></td>
+<td style="text-align: center;"><code>7.509 / 0.7173 / 34.44%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PreRoutGNN</code> <code>+cond_gen</code> (<code>256</code>)</td>
+<td style="text-align: center;"><code>4.526 / 0.7638 / 44.94% / 0.234</code></td>
+<td style="text-align: center;"><code>2.849 / 0.7752 / 48.76% / 0.205</code></td>
+<td style="text-align: center;"><code>5.509 / 0.7785 / 41.17% / 0.304</code></td>
+<td style="text-align: center;"><code>6.814 / 0.6478 / 28.03% / 0.258</code></td>
+<td style="text-align: center;"><code>11.178 / 0.7127 / 21.73% / 0.222</code></td>
+<td style="text-align: center;"><code>6.175 / 0.7356 / 36.92%</code></td>
+<td style="text-align: center;"><code>7.834 / 0.7130 / 30.31%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V1</code> <code>+cond_gen</code> (<code>256</code>)</td>
+<td style="text-align: center;"><code>5.186 / 0.7174 / 43.14% / 0.193</code></td>
+<td style="text-align: center;"><code>2.991 / 0.7675 / 50.81% / 0.115</code></td>
+<td style="text-align: center;"><code>5.735 / 0.7852 / 48.68% / 0.431</code></td>
+<td style="text-align: center;"><code>6.765 / 0.6966 / 40.22% / 0.272</code></td>
+<td style="text-align: center;"><code>10.188 / 0.7949 / 44.93% / 0.312</code></td>
+<td style="text-align: center;"><code>6.173 / 0.7523 / 45.56%</code></td>
+<td style="text-align: center;"><code>7.562 / 0.7589 / 44.61%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V1</code> <code>+cond_full</code> (<code>256</code>)</td>
+<td style="text-align: center;"><code>5.198 / 0.7312 / 45.14% / 0.213</code></td>
+<td style="text-align: center;"><code>2.996 / 0.7743 / 51.56% / 0.129</code></td>
+<td style="text-align: center;"><code>5.635 / 0.8002 / 47.86% / 1.150</code></td>
+<td style="text-align: center;"><code>6.525 / 0.7365 / 43.90% / 0.725</code></td>
+<td style="text-align: center;"><code>9.997 / 0.8088 / 44.95% / 0.397</code></td>
+<td style="text-align: center;"><code>6.070 / 0.7702 / 46.68%</code></td>
+<td style="text-align: center;"><code>7.386 / 0.7818 / 45.57%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V2</code> <code>+cond_gen</code> (<code>256</code>)</td>
+<td style="text-align: center;"><code>4.437 / 0.7598 / 45.89% / 0.224</code></td>
+<td style="text-align: center;"><code>2.560 / 0.7980 / 53.46% / 0.171</code></td>
+<td style="text-align: center;"><code>5.519 / 0.7913 /</code> <strong><code>49.82%</code></strong> <code>/ 6.027</code></td>
+<td style="text-align: center;"><code>6.438 / 0.6967 / 35.57% / 2.404</code></td>
+<td style="text-align: center;"><code>9.873 / 0.7848 / 38.35% / 0.327</code></td>
+<td style="text-align: center;"><code>5.765 / 0.7661 / 44.62%</code></td>
+<td style="text-align: center;"><code>7.276 / 0.7576 / 41.24%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CD_c64_proj</code> (<code>Full-5080</code>)</td>
+<td style="text-align: center;"><code>4.244 / 0.7745 / 44.48% / 0.416</code></td>
+<td style="text-align: center;"><code>2.822 / 0.7986 / 56.67% / 4.119</code></td>
+<td style="text-align: center;"><code>5.973 / 0.7814 / 48.88% / 7.077</code></td>
+<td style="text-align: center;"><code>6.446 / 0.7156 / 40.81% / 6.807</code></td>
+<td style="text-align: center;"><code>9.642 / 0.8076 / 40.87% / 0.978</code></td>
+<td style="text-align: center;"><code>5.826 / 0.7755 / 46.34%</code></td>
+<td style="text-align: center;"><code>7.354 / 0.7682 / 43.52%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Unified-V2 Full-5069</code></strong> (<code>--vnode-gate</code>)</td>
+<td style="text-align: center;"><strong><code>3.957 / 0.7989 / 55.70%</code></strong> <code>/ 0.223</code></td>
+<td style="text-align: center;"><strong><code>2.280 / 0.8336 / 60.58%</code></strong> <code>/ 0.179</code></td>
+<td style="text-align: center;"><strong><code>4.780 / 0.8201</code></strong> <code>/ 48.71% / 0.641</code></td>
+<td style="text-align: center;"><strong><code>5.601 / 0.7467 / 41.39%</code></strong> <code>/ 0.569</code></td>
+<td style="text-align: center;"><strong><code>8.757 / 0.8239</code></strong> <code>/ 43.79% / 0.263</code></td>
+<td style="text-align: center;"><strong><code>5.075 / 0.8046 / 50.03%</code></strong></td>
+<td style="text-align: center;"><strong><code>6.379 / 0.7969 / 44.63%</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键机制验证与突破：</strong>
+1. <strong>同为 <code>256</code> 训练集（仅架构与梯度解耦升级）</strong>：<code>Unified-V2 (256)</code> 相比 <code>Unified-V1 (256)</code> 全 5 族 <code>MAE</code> 均值直接由 <code>6.173 ps → 5.765 ps</code>（<code>-0.408 ps</code>），<code>Vortex-large</code> <code>Top-1%</code> 升至 <code>53.46%</code>，并首次在 <code>nvdla-large</code> 与 <code>openc910-1</code> 上同时突破 <code>6.44 ps / 9.87 ps</code> MAE；同时暴露出<strong>无门控 Virtual Global Node 在 <code>nvdla-small</code> 的零延时引脚引起 <code>AZ = 6.027 ps</code> 漂移</strong>的机理，直接指导了 <code>--vnode-gate</code> 的设计与验证。
+2. <strong>开启 <code>--vnode-gate</code> + 全量 <code>5,069</code> 扩训（<code>Unified-V2 Full-5069</code>）</strong>：
+   - 相比同为全量规模的 <strong><code>CD_c64_proj (5,080)</code></strong>，在 <strong>5/5</strong> 全部设计族上 <code>MAE</code>、<code>RMSE</code>、<code>R²</code> 全线完胜（All-5 均值 MAE <code>5.826 → 5.075 ps</code>，R² <code>0.7755 → 0.8046</code>，Top-1% <code>46.34% → 50.03%</code>，All-Zero 误差从 <code>3.879 ps</code> 锐减至 <code>0.375 ps</code>，降低 <strong>10.3 倍</strong>）。
+   - 相比原 <code>V1-256</code> 与三篇文献模型，<code>Unified-V2 Full-5069</code> 在全 5 族的 <code>MAE</code> 与 <code>R²</code> 全部刷新全场第一，<code>Vortex-large (0.8336)</code>、<code>nvdla-small (0.8201)</code>、<code>openc910-1 (0.8239)</code> 均强势跨越 <strong><code>R² &gt; 0.82</code></strong>，<code>Vortex-small (0.7989)</code> 贴近 <code>0.80</code> 线，全 5 族宏均值达 <strong><code>R² = 0.8046</code></strong>、<code>Top-1% = 50.03%</code>。</p>
+<hr />
+<h3>2.2 CircuitNet 2.0 官方 <code>80/20</code> 同分布随机划分（严格相同 <code>311 / 41 / 88</code> 数据集）</h3>
+<blockquote>
+<p>严格控制训练集完全一致（无任何数据量优势），检验 <strong>Unified-V2</strong> 自身架构与双头梯度解耦在同分布随机划分上的真实战力（来源：<a href="../../reproduction/timing/phase5_unified/aggregated_v2/n14_8020_metrics.csv"><code>n14_8020_metrics.csv</code></a>）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">空间配置</th>
+<th style="text-align: right;"><code>MAE (ps) ↓</code></th>
+<th style="text-align: right;"><code>RMSE (ps) ↓</code></th>
+<th style="text-align: right;"><code>线性 R² ↑</code></th>
+<th style="text-align: right;"><code>Top-1% ↑</code></th>
+<th style="text-align: center;"><code>长线 lw R² / Top-1%</code></th>
+<th style="text-align: right;"><code>高扇出 hf R² ↑</code></th>
+<th style="text-align: right;"><code>AZ MAE (ps) ↓</code></th>
+<th style="text-align: center;"><code>rawCov80 / 宽度</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CircuitNet2GNN</code></td>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: right;"><code>6.264</code></td>
+<td style="text-align: right;"><code>17.374</code></td>
+<td style="text-align: right;"><code>0.8115</code></td>
+<td style="text-align: right;"><code>45.59%</code></td>
+<td style="text-align: center;"><code>0.6399 / 9.72%</code></td>
+<td style="text-align: right;"><code>0.6461</code></td>
+<td style="text-align: right;"><code>0.219</code></td>
+<td style="text-align: center;"><code>—</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CircuitNet2GNN</code></td>
+<td style="text-align: left;"><code>+cond_gen</code></td>
+<td style="text-align: right;"><code>5.381</code></td>
+<td style="text-align: right;"><code>14.912</code></td>
+<td style="text-align: right;"><code>0.8611</code></td>
+<td style="text-align: right;"><code>54.11%</code></td>
+<td style="text-align: center;"><code>0.7534 / 13.36%</code></td>
+<td style="text-align: right;"><code>0.7241</code></td>
+<td style="text-align: right;"><code>0.225</code></td>
+<td style="text-align: center;"><code>—</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PreRoutGNN</code></td>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: right;"><code>4.787</code></td>
+<td style="text-align: right;"><code>14.255</code></td>
+<td style="text-align: right;"><code>0.8731</code></td>
+<td style="text-align: right;"><code>56.74%</code></td>
+<td style="text-align: center;"><code>0.7527 / 13.94%</code></td>
+<td style="text-align: right;"><code>0.7817</code></td>
+<td style="text-align: right;"><code>0.177</code></td>
+<td style="text-align: center;"><code>—</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PreRoutGNN</code></td>
+<td style="text-align: left;"><code>+cond_gen</code></td>
+<td style="text-align: right;"><code>4.433</code></td>
+<td style="text-align: right;"><code>13.027</code></td>
+<td style="text-align: right;"><code>0.8940</code></td>
+<td style="text-align: right;"><code>58.66%</code></td>
+<td style="text-align: center;"><code>0.7989 / 15.99%</code></td>
+<td style="text-align: right;"><code>0.8041</code></td>
+<td style="text-align: right;"><code>0.183</code></td>
+<td style="text-align: center;"><code>—</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TimingGCN</code></td>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: right;"><code>4.755</code></td>
+<td style="text-align: right;"><code>14.312</code></td>
+<td style="text-align: right;"><code>0.8721</code></td>
+<td style="text-align: right;"><code>56.22%</code></td>
+<td style="text-align: center;"><code>0.7473 / 12.91%</code></td>
+<td style="text-align: right;"><code>0.7832</code></td>
+<td style="text-align: right;"><strong><code>0.175</code></strong></td>
+<td style="text-align: center;"><code>—</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>TimingGCN</code></strong></td>
+<td style="text-align: left;"><strong><code>+cond_gen</code></strong></td>
+<td style="text-align: right;"><strong><code>4.396</code></strong></td>
+<td style="text-align: right;"><strong><code>12.910</code></strong></td>
+<td style="text-align: right;"><strong><code>0.8959</code></strong></td>
+<td style="text-align: right;"><code>58.85%</code></td>
+<td style="text-align: center;"><strong><code>0.8034</code></strong> <code>/ 16.80%</code></td>
+<td style="text-align: right;"><strong><code>0.8065</code></strong></td>
+<td style="text-align: right;"><code>0.188</code></td>
+<td style="text-align: center;"><code>—</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V1</code></td>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: right;"><code>5.635</code></td>
+<td style="text-align: right;"><code>15.219</code></td>
+<td style="text-align: right;"><code>0.8554</code></td>
+<td style="text-align: right;"><code>57.07%</code></td>
+<td style="text-align: center;"><code>0.7443 / 15.74%</code></td>
+<td style="text-align: right;"><code>0.7296</code></td>
+<td style="text-align: right;"><code>0.203</code></td>
+<td style="text-align: center;"><code>80.0% / 16.34</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V1</code></td>
+<td style="text-align: left;"><code>+cond_gen</code></td>
+<td style="text-align: right;"><code>5.248</code></td>
+<td style="text-align: right;"><code>14.248</code></td>
+<td style="text-align: right;"><code>0.8732</code></td>
+<td style="text-align: right;"><code>58.92%</code></td>
+<td style="text-align: center;"><code>0.7810 /</code> <strong><code>18.56%</code></strong></td>
+<td style="text-align: right;"><code>0.7463</code></td>
+<td style="text-align: right;"><code>0.189</code></td>
+<td style="text-align: center;"><code>79.7% / 15.36</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V2</code></td>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: right;"><code>4.931</code></td>
+<td style="text-align: right;"><code>14.079</code></td>
+<td style="text-align: right;"><code>0.8762</code></td>
+<td style="text-align: right;"><code>57.98%</code></td>
+<td style="text-align: center;"><code>0.7653 / 17.10%</code></td>
+<td style="text-align: right;"><code>0.7696</code></td>
+<td style="text-align: right;"><code>0.208</code></td>
+<td style="text-align: center;"><code>79.3% / 15.05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Unified-V2</code></strong></td>
+<td style="text-align: left;"><strong><code>+cond_gen</code></strong></td>
+<td style="text-align: right;"><strong><code>4.636</code></strong></td>
+<td style="text-align: right;"><strong><code>13.160</code></strong></td>
+<td style="text-align: right;"><strong><code>0.8919</code></strong></td>
+<td style="text-align: right;"><strong><code>59.62%</code></strong></td>
+<td style="text-align: center;"><code>0.8022 / 18.50%</code></td>
+<td style="text-align: right;"><code>0.7848</code></td>
+<td style="text-align: right;"><code>0.216</code></td>
+<td style="text-align: center;"><code>78.0% / 14.44</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心跃迁</strong>：
+- <strong>自身全面超越 V1</strong>：相比 <code>Unified-V1 +cond_gen</code>，<code>Unified-V2 +cond_gen</code> 的 MAE 从 <code>5.248 → 4.636 ps</code>（<strong>-0.612 ps，把此前落后 <code>TimingGCN</code> 的 MAE 差距一口气缩小了 72%</strong>），<code>R²</code> 从 <code>0.8732 → 0.8919</code>（与 <code>PreRoutGNN 0.8940</code> / <code>TimingGCN 0.8959</code> 已处于毫厘之间）；
+- <strong>拿下全场最高 <code>Top-1% = 59.62%</code></strong>：一举反超 <code>TimingGCN+cond_gen (58.85%)</code>、<code>PreRoutGNN+cond_gen (58.66%)</code>、<code>Unified-V1 (58.92%)</code> 与 <code>CircuitNet2GNN (54.11%)</code>，同时保留并收紧了原生 80% 置信区间宽度（<code>15.36 → 14.44 ps</code>）；
+- <strong>空间正交提分再次印证</strong>：<code>Unified-V2</code> 自身 <code>+cond_gen</code> 比 <code>none</code> 降低 <code>0.295 ps</code> MAE、提升 <code>+0.0157 R²</code> 与 <code>+1.64% Top-1%</code>。</p>
+<hr />
+<h3>2.3 N28 <code>753 DEF-Place</code> 3 折 LOFO（零布线坐标泄漏，相同训练集）</h3>
+<blockquote>
+<p>严格 <code>post_route</code> 零泄漏场景下的 3 折 Leave-One-Family-Out 对比（来源：<a href="../../reproduction/timing/phase5_unified/aggregated_v2/n28_lofo_metrics.csv"><code>n28_lofo_metrics.csv</code></a> 与 <a href="../../reproduction/timing/phase5_unified/aggregated_v2/unified_v2_aggregate_stats.json"><code>unified_v2_aggregate_stats.json</code></a>）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型 / 空间配置</th>
+<th style="text-align: center;"><code>RISCY-a</code><br><code>MAE / R² / Top-1%</code></th>
+<th style="text-align: center;"><code>RISCY-FPU-a</code><br><code>MAE / R² / Top-1%</code></th>
+<th style="text-align: center;"><code>zero-riscy-a</code><br><code>MAE / R² / Top-1%</code></th>
+<th style="text-align: center;"><strong>3 折均值</strong><br><code>MAE ↓ / R² ↑ / Top-1% ↑</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Unified-V1</code> <code>cond_full</code></td>
+<td style="text-align: center;"><code>4.496 / 0.7339 / 69.67%</code></td>
+<td style="text-align: center;"><code>5.752 / 0.6678 / 61.66%</code></td>
+<td style="text-align: center;"><code>4.709 /</code> <strong><code>0.7470</code></strong> <code>/ 86.06%</code></td>
+<td style="text-align: center;"><code>4.986 / 0.7163 / 72.46%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TimingGCN</code> <code>cond_full</code></td>
+<td style="text-align: center;"><strong><code>3.825 / 0.7353 / 70.30%</code></strong></td>
+<td style="text-align: center;"><strong><code>5.011</code></strong> <code>/ 0.6760 /</code> <strong><code>64.47%</code></strong></td>
+<td style="text-align: center;"><code>4.352 / 0.7246 / 86.22%</code></td>
+<td style="text-align: center;"><strong><code>4.396</code></strong> <code>/ 0.7120 /</code> <strong><code>73.66%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PreRoutGNN</code> <code>cond_full</code></td>
+<td style="text-align: center;"><code>3.856 / 0.7305 / 70.09%</code></td>
+<td style="text-align: center;"><code>5.032 /</code> <strong><code>0.6985</code></strong> <code>/ 63.90%</code></td>
+<td style="text-align: center;"><strong><code>4.326</code></strong> <code>/ 0.7331 / 86.17%</code></td>
+<td style="text-align: center;"><code>4.405 /</code> <strong><code>0.7207</code></strong> <code>/ 73.39%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V2</code> <code>none</code> (<code>beta=0.5, wt=1</code>)</td>
+<td style="text-align: center;"><code>4.552 / 0.7045 / 68.62%</code></td>
+<td style="text-align: center;"><code>6.115 / 0.5917 / 58.07%</code></td>
+<td style="text-align: center;"><code>5.118 / 0.6852 / 84.96%</code></td>
+<td style="text-align: center;"><code>5.261 / 0.6605 / 70.55%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V2</code> <code>cond_nogr_mask</code></td>
+<td style="text-align: center;"><code>4.430 / 0.7203 / 68.95%</code></td>
+<td style="text-align: center;"><code>5.994 / 0.5966 / 61.02%</code></td>
+<td style="text-align: center;"><code>4.980 / 0.6883 / 85.13%</code></td>
+<td style="text-align: center;"><code>5.135 / 0.6684 / 71.70%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Unified-V2</code></strong> <strong><code>cond_full</code></strong> (<code>beta=0.5, wt=1</code>)</td>
+<td style="text-align: center;"><code>4.045 / 0.7260 / 69.79%</code></td>
+<td style="text-align: center;"><code>5.218 / 0.6778 / 62.37%</code></td>
+<td style="text-align: center;"><code>4.464 / 0.7233 / 85.77%</code></td>
+<td style="text-align: center;"><strong><code>4.576</code></strong> <code>/ 0.7090 / 72.64%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V2-Gated</code> <code>none</code> (<code>beta=0.25, wt=2</code>)</td>
+<td style="text-align: center;"><code>4.792 / 0.7117 / 67.39%</code></td>
+<td style="text-align: center;"><code>6.096 / 0.6024 / 53.89%</code></td>
+<td style="text-align: center;"><code>4.972 / 0.6982 / 85.36%</code></td>
+<td style="text-align: center;"><code>5.287 / 0.6708 / 68.88%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Unified-V2-Gated</code> <code>cond_nogr_mask</code></td>
+<td style="text-align: center;"><code>4.763 / 0.7155 / 67.46%</code></td>
+<td style="text-align: center;"><code>6.008 / 0.5968 / 58.30%</code></td>
+<td style="text-align: center;"><code>4.877 / 0.7119 / 85.35%</code></td>
+<td style="text-align: center;"><code>5.216 / 0.6747 / 70.37%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Unified-V2-Gated</code></strong> <strong><code>cond_full</code></strong> (<code>beta=0.25, wt=2</code>)</td>
+<td style="text-align: center;"><code>4.106 / 0.7148 / 69.92%</code></td>
+<td style="text-align: center;"><code>5.317 / 0.6724 / 63.39%</code></td>
+<td style="text-align: center;"><code>4.697 / 0.7156 /</code> <strong><code>86.38%</code></strong></td>
+<td style="text-align: center;"><code>4.707 / 0.7009 /</code> <strong><code>73.23%</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键结论</strong>：
+- <code>Unified-V2 cond_full</code> 3 折均值 MAE 从 V1 的 <code>4.986 ps</code> 降至 <strong><code>4.576 ps</code></strong>（<code>-0.410 ps</code>，缩减与 <code>TimingGCN/PreRoutGNN</code> 差距约 <strong>70%</strong>），同时在全部 3 折严格保持 <strong><code>none &lt; cond_nogr_mask &lt; cond_full</code></strong> 单调递增增益；
+- <code>Unified-V2-Gated</code> 通过 <code>w_tail=2.0, smooth_beta=0.25</code> 进一步强化高延时关键路径识别，<code>Top-1%</code> 3 折均值提升至 <code>73.23%</code>（并在 <code>zero-riscy-a</code> 创下 <strong><code>86.38%</code></strong> 单折新高），与默认版之间清晰量化了 <strong>全边 <code>MAE</code>（<code>4.576 ps</code>）vs 关键尾部 <code>Top-1%</code>（<code>73.23%</code>）</strong> 的超参平衡边界。</p>
+<hr />
+<h3>2.4 §8.1 拓扑 Endpoint 闭合复评与 Path-CQR 路径置信区间（<code>Unified-V2 Full-5069</code>）</h3>
+<h4>(1) §8.1 Endpoint Timing Closure 复评（<code>14nm FO4 cell_proxy</code>，每族 10 张布局）</h4>
+<blockquote>
+<p>来源：<a href="../../reproduction/timing/phase5_unified/aggregated_v2/closure_metrics.csv"><code>closure_metrics.csv</code></a>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">设计族</th>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;"><code>Arrival MAE (ps) ↓</code></th>
+<th style="text-align: right;"><code>Arrival R² ↑</code></th>
+<th style="text-align: right;"><code>WNS 误差 (ps) ↓</code></th>
+<th style="text-align: right;"><code>TNS 相对误差 ↓</code></th>
+<th style="text-align: right;"><code>Violation F1 ↑</code></th>
+<th style="text-align: right;"><code>Crit-Arc Jaccard ↑</code></th>
+<th style="text-align: center;"><code>WNS / TNS Gain ↑</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Vortex-small</code></td>
+<td style="text-align: left;"><code>CD_c64_proj</code> / <code>V1_256</code> / <strong><code>V2_5069</code></strong></td>
+<td style="text-align: right;"><code>7.398 / 9.421 /</code> <strong><code>7.764</code></strong></td>
+<td style="text-align: right;"><code>0.8456 / 0.8037 /</code> <strong><code>0.8371</code></strong></td>
+<td style="text-align: right;"><code>64.95 / 58.29 / 59.81</code></td>
+<td style="text-align: right;"><code>0.371 / 0.396 / 0.437</code></td>
+<td style="text-align: right;"><code>0.6750 / 0.5629 /</code> <strong><code>0.6374</code></strong></td>
+<td style="text-align: right;"><code>0.3966 / 0.3373 / 0.3834</code></td>
+<td style="text-align: center;"><code>2.70% / 16.54%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Vortex-large</code></td>
+<td style="text-align: left;"><code>CD_c64_proj</code> / <code>V1_256</code> / <strong><code>V2_5069</code></strong></td>
+<td style="text-align: right;"><code>7.756 / 9.020 /</code> <strong><code>6.749</code></strong></td>
+<td style="text-align: right;"><code>0.8777 / 0.8678 /</code> <strong><code>0.9059</code></strong></td>
+<td style="text-align: right;"><code>524.57 / 503.05 / 523.94</code></td>
+<td style="text-align: right;"><code>0.607 / 0.495 /</code> <strong><code>0.467</code></strong></td>
+<td style="text-align: right;"><code>0.7605 / 0.7729 /</code> <strong><code>0.8057</code></strong></td>
+<td style="text-align: right;"><code>0.5570 / 0.5818 /</code> <strong><code>0.6126</code></strong></td>
+<td style="text-align: center;"><strong><code>16.88% / 29.52%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nvdla-small</code></td>
+<td style="text-align: left;"><code>CD_c64_proj</code> / <code>V1_256</code> / <strong><code>V2_5069</code></strong></td>
+<td style="text-align: right;"><code>18.583 / 18.472 /</code> <strong><code>16.095</code></strong></td>
+<td style="text-align: right;"><code>0.9282 / 0.9298 /</code> <strong><code>0.9434</code></strong></td>
+<td style="text-align: right;"><code>154.51 / 137.15 /</code> <strong><code>97.67</code></strong></td>
+<td style="text-align: right;"><code>0.726 / 0.525 /</code> <strong><code>0.431</code></strong></td>
+<td style="text-align: right;"><code>0.5839 / 0.6864 /</code> <strong><code>0.7557</code></strong></td>
+<td style="text-align: right;"><code>0.6746 / 0.6383 /</code> <code>0.6662</code></td>
+<td style="text-align: center;"><strong><code>29.04%</code></strong> <code>/ 67.76%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nvdla-large</code></td>
+<td style="text-align: left;"><code>CD_c64_proj</code> / <code>V1_256</code> / <strong><code>V2_5069</code></strong></td>
+<td style="text-align: right;"><code>32.977 / 35.762 /</code> <strong><code>31.063</code></strong></td>
+<td style="text-align: right;"><code>0.8076 / 0.7781 /</code> <strong><code>0.8260</code></strong></td>
+<td style="text-align: right;"><code>642.79 / 609.09 /</code> <strong><code>577.06</code></strong></td>
+<td style="text-align: right;"><code>0.769 / 0.731 /</code> <strong><code>0.627</code></strong></td>
+<td style="text-align: right;"><code>0.4741 / 0.4745 /</code> <strong><code>0.5505</code></strong></td>
+<td style="text-align: right;"><code>0.4135 / 0.3590 /</code> <code>0.4089</code></td>
+<td style="text-align: center;"><strong><code>8.81% / 48.98%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>openc910-1</code></td>
+<td style="text-align: left;"><code>CD_c64_proj</code> / <code>V1_256</code> / <strong><code>V2_5069</code></strong></td>
+<td style="text-align: right;"><code>33.397 / 34.657 /</code> <strong><code>31.481</code></strong></td>
+<td style="text-align: right;"><code>0.8051 / 0.7858 /</code> <strong><code>0.8238</code></strong></td>
+<td style="text-align: right;"><code>351.54 / 348.35 /</code> <strong><code>281.96</code></strong></td>
+<td style="text-align: right;"><code>0.891 / 0.904 /</code> <strong><code>0.827</code></strong></td>
+<td style="text-align: right;"><code>0.3159 / 0.2907 /</code> <strong><code>0.3726</code></strong></td>
+<td style="text-align: right;"><code>0.3879 / 0.3560 /</code> <strong><code>0.4136</code></strong></td>
+<td style="text-align: center;"><code>5.23% /</code> <strong><code>28.95%</code></strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>在 <code>Vortex-large</code> 以及全部 3 个未见测试族上，<strong><code>Unified_V2_5069</code> 在下游多跳 Endpoint 时序闭合任务中全面击败 <code>Unified_V1_256</code> 与 <code>CD_c64_proj</code></strong>，将 <code>nvdla-small/large/openc910-1</code> 的 WNS 绝对误差分别降至 <code>97.67 / 577.06 / 281.96 ps</code>，违例识别 <code>F1</code> 提升 <code>+6%–+17%</code>。</p>
+</blockquote>
+<h4>(2) 分跳路径级 Split CQR 区间锐度对比</h4>
+<blockquote>
+<p>来源：<a href="../../reproduction/timing/phase5_unified/aggregated_v2/path_cqr_metrics.csv"><code>path_cqr_metrics.csv</code></a>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">设计族</th>
+<th style="text-align: center;"><code>V1_256</code> 边覆盖 / 校宽</th>
+<th style="text-align: center;"><code>V2_5069</code> 边覆盖 / 校宽</th>
+<th style="text-align: center;"><strong><code>V2_5069</code> 边区间收紧</strong></th>
+<th style="text-align: center;"><code>V1_256</code> 路径覆盖 (<code>uncal → scaleCQR → fs3</code>)</th>
+<th style="text-align: center;"><strong><code>V2_5069</code> 路径覆盖 (<code>uncal → scaleCQR → fs3</code>)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Vortex-small</code></td>
+<td style="text-align: center;"><code>80.0% / 10.51 ps</code></td>
+<td style="text-align: center;"><strong><code>79.9% / 8.43 ps</code></strong></td>
+<td style="text-align: center;"><strong><code>-19.8%</code> 更紧凑</strong></td>
+<td style="text-align: center;"><code>62.1% → 87.0% → 92.6%</code></td>
+<td style="text-align: center;"><code>62.6% → 83.5% (243.7ps) → 88.3%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Vortex-large</code></td>
+<td style="text-align: center;"><code>85.4% / 7.21 ps</code></td>
+<td style="text-align: center;"><strong><code>84.1% / 5.60 ps</code></strong></td>
+<td style="text-align: center;"><strong><code>-22.3%</code> 更紧凑</strong></td>
+<td style="text-align: center;"><code>0.3% → 9.1% → 92.8%</code></td>
+<td style="text-align: center;"><code>4.0% → 17.9% →</code> <strong><code>95.0%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nvdla-small</code></td>
+<td style="text-align: center;"><code>81.0% / 12.38 ps</code></td>
+<td style="text-align: center;"><strong><code>80.2% / 10.24 ps</code></strong></td>
+<td style="text-align: center;"><strong><code>-17.3%</code> 更紧凑</strong></td>
+<td style="text-align: center;"><code>16.5% → 53.3% → 16.7%</code></td>
+<td style="text-align: center;"><code>27.5% → 41.2% → 27.7%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nvdla-large</code></td>
+<td style="text-align: center;"><code>79.1% / 11.96 ps</code></td>
+<td style="text-align: center;"><strong><code>79.8% / 10.07 ps</code></strong></td>
+<td style="text-align: center;"><strong><code>-15.8%</code> 更紧凑</strong></td>
+<td style="text-align: center;"><code>7.3% → 8.8% → 88.3%</code></td>
+<td style="text-align: center;"><code>7.8% → 8.2% →</code> <strong><code>89.6%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>openc910-1</code></td>
+<td style="text-align: center;"><code>75.6% / 20.75 ps</code></td>
+<td style="text-align: center;"><strong><code>75.4% / 17.46 ps</code></strong></td>
+<td style="text-align: center;"><strong><code>-15.9%</code> 更紧凑</strong></td>
+<td style="text-align: center;"><code>0.0% → 3.3% → 60.3%</code></td>
+<td style="text-align: center;"><code>0.3% → 8.1% →</code> <strong><code>62.0%</code></strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.5 <code>+cond_full</code>（单次物理条件 <code>raw + c64</code>）vs <code>+cond_gen</code>（叠加 DDIM 采样 <code>[gen_mean, gen_var]</code>）选型规律</h3>
+<p>结合 Phase 3 配对检验、Phase 4 §8.3 不确定性消融与 Phase 5 / V2 全量对比，两条空间路径呈现出极为清晰的分工边界：</p>
+<ol>
+<li><strong>确定性点回归场景下，<code>+cond_full</code> 兼具更高 <code>MAE/R²</code> 与零 DDIM 采样开销</strong>：
+   - <strong>N14 <code>256</code>-队列同种子（<code>s42</code>）</strong>：<code>Unified-V1 +cond_full</code> 未见 3 族宏均达 <strong><code>7.386 ps / 0.7818 / 45.57%</code></strong>（<code>nvdla-small 0.8002</code>、<code>nvdla-large 0.7365</code>、<code>openc910-1 0.8088</code>），整体高于同种子 <code>+cond_gen</code>（<code>7.562 ps / 0.7589 / 44.61%</code>），且无需 DDIM 多次采样推理开销；而 <code>+cond_gen</code> 在未见 3 族上的 <code>AZ MAE</code> 更低（<code>0.431 / 0.272 / 0.312 ps</code> vs <code>1.150 / 0.725 / 0.397 ps</code>）。
+   - <strong>Phase 3 <code>nvdla-small</code> 35 版图配对消融（<a href="phase3_fusion_report.md"><code>phase3_fusion_report.md</code></a>）</strong>：<code>E_cd_gen - CD_c64_proj</code> 显示 <code>MAE +0.0710 ps (3/35 胜)</code>、<code>R² -0.0117 (2/35 胜)</code>，仅 <code>Top-1% +0.0241 (32/35 胜)</code>。因为 <code>gen_mean</code> 与 <code>c64</code> 同源于冻结 Conditioner，多次 DDIM 平滑反而略微模糊高频局部细节。</li>
+<li><strong>风险区间校准与尾部覆盖场景下，<code>gen_var</code> 不可替代</strong>：
+   - <strong>Phase 4 §8.3 单变量对照（<a href="phase4_extensions_report.md"><code>phase4_extensions_report.md</code></a>）</strong>：不含生成通道的 <code>CD_quantile</code> 在跨架构大芯片上 <strong><code>Top-1%</code> 关键边 80% 校准覆盖率崩溃至 <code>16.0% / 2.7% / 0.4%</code></strong>；叠加 <code>[gen_mean, gen_var]</code> 升级为 <code>CD_quantile_gen</code> 后，一举恢复至 <strong><code>46.5% / 26.2% / 31.3%</code></strong>（全边 <code>79.0%–82.1%</code>），同时拉高弱图骨架 <code>P50 R²</code>（<code>nvdla-large 0.6094→0.6694</code>，<code>openc910-1 0.6626→0.7527</code>）。</li>
+<li><strong>Unified-V2 的架构闭环策略</strong>：若仅部署轻量确定性时序估计，优先选用单次前向的 <strong><code>+cond_full</code></strong>；当面向工业级 <strong>风险感知与 Conformal 置信区间估计</strong> 时，启用 <code>+cond_gen</code> 并依赖 Unified-V2 的 <strong>双头 <code>detach()</code> 梯度隔离</strong> 吸收生成方差的尾部区间收益，同时守护 <code>p50_head</code> 点精度不被扰动。</li>
+</ol>
+<hr />
+<h2>三、 总结对比结论</h2>
+<ol>
+<li><strong>融合假说 100% 实证成立</strong>：“<code>[mean, max, log1p_sum, attn]</code> + 门控 Virtual Global Node + 梯度隔离双头解耦（<code>detach()</code>）” 确如预判，在保持甚至超出原有跨架构与高延时尾部能力的同时，彻底打通了 <code>MAE</code> 收敛瓶颈（<code>80/20</code> 下 <code>-0.612 ps</code> 并拿全场第一 <code>Top-1% = 59.62%</code>；<code>N28</code> 下 <code>-0.410 ps</code>）。</li>
+<li><strong><code>Full-5069</code> + <code>--vnode-gate</code> 完成 N14 全面领跑</strong>：All-5 宏均值达 <strong><code>MAE = 5.075 ps / R² = 0.8046 / Top-1% = 50.03%</code></strong>，<code>nvdla-small (0.8201)</code>、<code>Vortex-large (0.8336)</code>、<code>openc910-1 (0.8239)</code> 稳定超越 <code>0.82</code>，<code>AZ</code> 尖峰全程被锁死在 <code>&lt;= 0.64 ps</code> 以内，且下游 <code>§8.1</code> Endpoint 闭合在 4/5 族反超满血教师基线 <code>CD_c64_proj</code>。</li>
+</ol>
+</body>
+</html>

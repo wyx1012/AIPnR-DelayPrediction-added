@@ -667,3 +667,383 @@ class HeteroDAGBackbone(nn.Module):
                 h = self.fwd_sweep(h, topo.node_wave, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr)
                 h = self.rev_sweep(h, topo.node_wave, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr)
         return h
+
+
+def _scatter_stats(
+    dst: torch.Tensor,
+    msg: torch.Tensor,
+    num_nodes: int,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Compute segmented [mean, max, log1p_sum] over destination pins without NaNs."""
+    dim = msg.shape[-1]
+    sum_buf = msg.new_zeros((num_nodes, dim))
+    sum_buf.index_add_(0, dst, msg)
+    cnt = msg.new_zeros((num_nodes, 1))
+    cnt.index_add_(0, dst, msg.new_ones((len(dst), 1)))
+    mean_agg = sum_buf / cnt.clamp_min(1.0)
+    max_buf = msg.new_zeros((num_nodes, dim))
+    max_buf.scatter_reduce_(0, dst.unsqueeze(-1).expand(-1, dim), msg, reduce="amax", include_self=False)
+    logsum_agg = torch.sign(sum_buf) * torch.log1p(sum_buf.abs())
+    return mean_agg, max_buf, logsum_agg
+
+
+def scatter_mean_max_logsum(
+    src: torch.Tensor,
+    dst: torch.Tensor,
+    msg: torch.Tensor,
+    num_nodes: int,
+) -> torch.Tensor:
+    """Aggregate edge messages [E, D] into [N, 3*D] = [mean, max, log1p_sum]."""
+    if len(src) == 0:
+        return msg.new_zeros((num_nodes, 3 * msg.shape[-1]))
+    mean_agg, max_buf, logsum_agg = _scatter_stats(dst, msg, num_nodes)
+    return torch.cat((mean_agg, max_buf, logsum_agg), dim=-1)
+
+
+def scatter_mean_max_logsum_attn(
+    src: torch.Tensor,
+    dst: torch.Tensor,
+    msg: torch.Tensor,
+    attn_logits: torch.Tensor,
+    num_nodes: int,
+) -> torch.Tensor:
+    """Aggregate edge messages [E, D] into [N, 4*D] = [mean, max, log1p_sum, softmax_attn]."""
+    dim = msg.shape[-1]
+    if len(src) == 0:
+        return msg.new_zeros((num_nodes, 4 * dim))
+    mean_agg, max_buf, logsum_agg = _scatter_stats(dst, msg, num_nodes)
+    m_dst = msg.new_full((num_nodes,), -30.0)
+    m_dst.scatter_reduce_(0, dst, attn_logits, reduce="amax", include_self=True)
+    exp_w = torch.exp((attn_logits - m_dst[dst]).clamp(-20.0, 20.0))
+    denom = msg.new_zeros((num_nodes,))
+    denom.index_add_(0, dst, exp_w)
+    alpha = exp_w / denom[dst].clamp_min(1e-6)
+    attn_buf = msg.new_zeros((num_nodes, dim))
+    attn_buf.index_add_(0, dst, msg * alpha.unsqueeze(-1))
+    return torch.cat((mean_agg, max_buf, logsum_agg, attn_buf), dim=-1)
+
+
+def _should_ckpt(h: torch.Tensor) -> bool:
+    """Only checkpoint activations when needed (large graph or <=32 GiB GPU)."""
+    if not (h.requires_grad or torch.is_grad_enabled()):
+        return False
+    if h.shape[0] > 250_000:
+        return True
+    if h.device.type == "cuda":
+        return torch.cuda.get_device_properties(h.device).total_memory < 34 * (1024 ** 3)
+    return False
+
+
+class HeteroBidirV2Block(nn.Module):
+    """Unified-V2 Hetero layer: [mean, max, log1p_sum, attn] Net + [mean, max, log1p_sum] Cell + Virtual Global Node."""
+
+    def __init__(self, width: int, net_edge_dim: int, cell_edge_dim: int, use_vnode_gate: bool = False):
+        super().__init__()
+        self.net_fwd_msg = nn.Sequential(nn.Linear(2 * width + net_edge_dim, width), nn.SiLU())
+        self.net_rev_msg = nn.Sequential(nn.Linear(2 * width + net_edge_dim, width), nn.SiLU())
+        self.net_fwd_score = nn.Linear(width, 1)
+        self.net_rev_score = nn.Linear(width, 1)
+
+        self.cell_fwd_msg = nn.Sequential(nn.Linear(2 * width + cell_edge_dim, width), nn.SiLU())
+        self.cell_rev_msg = nn.Sequential(nn.Linear(2 * width + cell_edge_dim, width), nn.SiLU())
+
+        # Sliced projection: h (D) + nf (4D) + nr (4D) + cf (3D) + cr (3D) = 15D -> D
+        self.proj = nn.Linear(15 * width, width)
+        self.norm1 = nn.LayerNorm(width)
+        self.ffn = nn.Sequential(
+            nn.Linear(width, width * 2),
+            nn.SiLU(),
+            nn.Linear(width * 2, width),
+        )
+        self.norm2 = nn.LayerNorm(width)
+
+        # Bidirectional Virtual Global Node (mean pool -> scale-invariant across SoC sizes)
+        self.vnode_to_node = nn.Linear(width, width)
+        self.vnode_gate = nn.Linear(width, width) if use_vnode_gate else None
+        if self.vnode_gate is not None:
+            nn.init.constant_(self.vnode_gate.bias, -1.0)
+        self.vnode_upd = nn.Sequential(
+            nn.Linear(2 * width, width),
+            nn.SiLU(),
+            nn.Linear(width, width),
+        )
+        self.vnode_norm = nn.LayerNorm(width)
+
+    def _net_dir_proj(
+        self,
+        mlp: nn.Module,
+        score: nn.Module,
+        s_idx: torch.Tensor,
+        d_idx: torch.Tensor,
+        e_attr: torch.Tensor,
+        h: torch.Tensor,
+        w_slice: torch.Tensor,
+    ) -> torch.Tensor:
+        if len(s_idx) == 0:
+            return h.new_zeros((h.shape[0], w_slice.shape[0]))
+        m = _edge_mlp_chunked(mlp, h, h, e_attr, s_idx, d_idx)
+        agg = scatter_mean_max_logsum_attn(s_idx, d_idx, m, score(m).squeeze(-1), h.shape[0])
+        del m
+        return F.linear(agg, w_slice)
+
+    def _cell_dir_proj(
+        self,
+        mlp: nn.Module,
+        s_idx: torch.Tensor,
+        d_idx: torch.Tensor,
+        e_attr: torch.Tensor,
+        h: torch.Tensor,
+        w_slice: torch.Tensor,
+    ) -> torch.Tensor:
+        if len(s_idx) == 0:
+            return h.new_zeros((h.shape[0], w_slice.shape[0]))
+        m = _edge_mlp_chunked(mlp, h, h, e_attr, s_idx, d_idx)
+        agg = scatter_mean_max_logsum(s_idx, d_idx, m, h.shape[0])
+        del m
+        return F.linear(agg, w_slice)
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        g: torch.Tensor,
+        net_src: torch.Tensor,
+        net_dst: torch.Tensor,
+        net_attr: torch.Tensor,
+        cell_src: torch.Tensor,
+        cell_dst: torch.Tensor,
+        cell_attr: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        d = h.shape[1]
+        g_bc = self.vnode_to_node(g).unsqueeze(0)
+        if self.vnode_gate is not None:
+            g_bc = torch.sigmoid(self.vnode_gate(h)) * g_bc
+        h_in = h + g_bc
+        W = self.proj.weight
+        acc = F.linear(h_in, W[:, :d], self.proj.bias)
+
+        sub_ckpt = self.training and torch.is_grad_enabled() and h.shape[0] > 400_000
+        for mlp, score, s_idx, d_idx, e_attr, w_sl in (
+            (self.net_fwd_msg, self.net_fwd_score, net_src, net_dst, net_attr, W[:, d : 5 * d]),
+            (self.net_rev_msg, self.net_rev_score, net_dst, net_src, net_attr, W[:, 5 * d : 9 * d]),
+        ):
+            if sub_ckpt:
+                acc = acc + grad_checkpoint(
+                    self._net_dir_proj, mlp, score, s_idx, d_idx, e_attr, h_in, w_sl, use_reentrant=False,
+                )
+            else:
+                acc = acc + self._net_dir_proj(mlp, score, s_idx, d_idx, e_attr, h_in, w_sl)
+
+        for mlp, s_idx, d_idx, e_attr, w_sl in (
+            (self.cell_fwd_msg, cell_src, cell_dst, cell_attr, W[:, 9 * d : 12 * d]),
+            (self.cell_rev_msg, cell_dst, cell_src, cell_attr, W[:, 12 * d : 15 * d]),
+        ):
+            if sub_ckpt:
+                acc = acc + grad_checkpoint(
+                    self._cell_dir_proj, mlp, s_idx, d_idx, e_attr, h_in, w_sl, use_reentrant=False,
+                )
+            else:
+                acc = acc + self._cell_dir_proj(mlp, s_idx, d_idx, e_attr, h_in, w_sl)
+
+        h = self.norm1(h + acc)
+        del h_in, acc
+        h = self.norm2(h + self.ffn(h))
+        g = self.vnode_norm(g + self.vnode_upd(torch.cat((g, h.mean(dim=0)), dim=-1)))
+        return h, g
+
+
+class WaveSweepV2Pass(nn.Module):
+    """Unified-V2 topological wave sweep using [mean, max, log1p_sum, attn] Net and [mean, max, log1p_sum] Cell."""
+
+    def __init__(self, width: int, net_edge_dim: int, cell_edge_dim: int, reverse: bool = False):
+        super().__init__()
+        self.reverse = reverse
+        self.net_msg = nn.Sequential(nn.Linear(2 * width + net_edge_dim, width), nn.SiLU())
+        self.net_score = nn.Linear(width, 1)
+        self.cell_msg = nn.Sequential(nn.Linear(2 * width + cell_edge_dim, width), nn.SiLU())
+        # h_sub (D) + net (4D) + cell (3D) = 8D -> D
+        self.upd = nn.Sequential(
+            nn.Linear(8 * width, width),
+            nn.SiLU(),
+            nn.Linear(width, width),
+        )
+        self.gate = nn.Linear(8 * width, width)
+        self.norm = nn.LayerNorm(width)
+
+    def _run_bin(
+        self,
+        h: torch.Tensor,
+        target_idx: torch.Tensor,
+        lo: int,
+        hi: int,
+        nd_wave: torch.Tensor,
+        cd_wave: torch.Tensor | None,
+        ns: torch.Tensor,
+        nd: torch.Tensor,
+        net_attr: torch.Tensor,
+        cs: torch.Tensor,
+        cd: torch.Tensor,
+        cell_attr: torch.Tensor,
+    ) -> torch.Tensor:
+        dim = h.shape[1]
+        local_map = h.new_full((h.shape[0],), -1, dtype=torch.long)
+        local_map[target_idx] = torch.arange(len(target_idx), device=h.device)
+
+        em_n = (nd_wave >= lo) & (nd_wave <= hi)
+        if em_n.any():
+            es, ed, ea = ns[em_n], local_map[nd[em_n]], net_attr[em_n]
+            m_n = self.net_msg(torch.cat((h[es], h[target_idx[ed]], ea), dim=-1))
+            agg_n = scatter_mean_max_logsum_attn(es, ed, m_n, self.net_score(m_n).squeeze(-1), len(target_idx))
+        else:
+            agg_n = h.new_zeros((len(target_idx), 4 * dim))
+
+        if len(cs):
+            em_c = (cd_wave >= lo) & (cd_wave <= hi)
+            if em_c.any():
+                ces, ced, cea = cs[em_c], local_map[cd[em_c]], cell_attr[em_c]
+                m_c = self.cell_msg(torch.cat((h[ces], h[target_idx[ced]], cea), dim=-1))
+                agg_c = scatter_mean_max_logsum(ces, ced, m_c, len(target_idx))
+            else:
+                agg_c = h.new_zeros((len(target_idx), 3 * dim))
+        else:
+            agg_c = h.new_zeros((len(target_idx), 3 * dim))
+
+        h_sub = h[target_idx]
+        cat = torch.cat((h_sub, agg_n, agg_c), dim=-1)
+        g = torch.sigmoid(self.gate(cat))
+        return self.norm((1.0 - g) * h_sub + g * self.upd(cat))
+
+    def forward(
+        self,
+        h: torch.Tensor,
+        node_wave: torch.Tensor,
+        net_src: torch.Tensor,
+        net_dst: torch.Tensor,
+        net_attr: torch.Tensor,
+        cell_src: torch.Tensor,
+        cell_dst: torch.Tensor,
+        cell_attr: torch.Tensor,
+    ) -> torch.Tensor:
+        if self.reverse:
+            ns, nd, cs, cd, bins = net_dst, net_src, cell_dst, cell_src, tuple(reversed(WAVE_BINS))
+        else:
+            ns, nd, cs, cd, bins = net_src, net_dst, cell_src, cell_dst, WAVE_BINS
+
+        nd_wave = node_wave[nd]
+        cd_wave = node_wave[cd] if len(cd) else None
+        large_ckpt = self.training and torch.is_grad_enabled() and h.shape[0] > 800_000
+        for lo, hi in bins:
+            n_nodes_bin = (node_wave >= lo) & (node_wave <= hi)
+            if not n_nodes_bin.any():
+                continue
+            target_idx = n_nodes_bin.nonzero(as_tuple=False).squeeze(-1)
+            if large_ckpt:
+                h_upd = grad_checkpoint(
+                    self._run_bin, h, target_idx, lo, hi, nd_wave, cd_wave, ns, nd, net_attr, cs, cd, cell_attr,
+                    use_reentrant=False,
+                )
+            else:
+                h_upd = self._run_bin(h, target_idx, lo, hi, nd_wave, cd_wave, ns, nd, net_attr, cs, cd, cell_attr)
+            if torch.is_grad_enabled():
+                h = h.index_copy(0, target_idx, h_upd)
+            else:
+                h.index_copy_(0, target_idx, h_upd)
+        return h
+
+
+class HybridHeteroDAGBackbone(nn.Module):
+    """Unified-V2 Hybrid Backbone: [mean, max, log1p_sum, attn] + Virtual Global Node + WaveV2 + Skip Readout."""
+
+    def __init__(
+        self,
+        width: int = 64,
+        layers: int = 2,
+        term_emb_dim: int = 16,
+        max_fanout: float | None = 324.0,
+        geom_bounds: dict | None = None,
+        use_wave_sweep: bool = True,
+        use_vnode_gate: bool = False,
+    ):
+        super().__init__()
+        self.width = width
+        self.max_fanout = float(max_fanout) if max_fanout is not None else None
+        self.geom_bounds = geom_bounds
+        self.use_wave_sweep = use_wave_sweep
+
+        self.term_emb = nn.Embedding(NUM_TERM_TYPES, term_emb_dim)
+        # +1 for PreRoutGNN-style normalized topological wave depth encoding
+        in_dim = len(NODE_FEATURES) + NODE_PHYS_DIM + 1 + term_emb_dim
+        self.node_in = nn.Sequential(
+            nn.Linear(in_dim, width),
+            nn.LayerNorm(width),
+            nn.SiLU(),
+        )
+        self.global_init = nn.Sequential(
+            nn.Linear(width, width),
+            nn.LayerNorm(width),
+            nn.SiLU(),
+        )
+        net_dim = len(ARC_FEATURES)
+        self.blocks = nn.ModuleList([
+            HeteroBidirV2Block(width, net_dim, CELL_ATTR_DIM, use_vnode_gate=use_vnode_gate)
+            for _ in range(layers)
+        ])
+        if use_wave_sweep:
+            self.fwd_sweep = WaveSweepV2Pass(width, net_dim, CELL_ATTR_DIM, reverse=False)
+            self.rev_sweep = WaveSweepV2Pass(width, net_dim, CELL_ATTR_DIM, reverse=True)
+        else:
+            self.fwd_sweep = None
+            self.rev_sweep = None
+        self.out_proj = nn.Linear(2 * width, width)
+        self.out_norm = nn.LayerNorm(width)
+
+    def encode(
+        self,
+        nodes: torch.Tensor,
+        edge_index: torch.Tensor,
+        arcs: torch.Tensor,
+        topo: HeteroTopology,
+    ) -> torch.Tensor:
+        nc, ac = clamp_graph_fanout(nodes, arcs, self.max_fanout, self.geom_bounds)
+        phys = topo.node_phys
+        if self.max_fanout is not None:
+            phys = phys.clone()
+            phys[:, 5] = phys[:, 5].clamp(max=8.5)
+        wave_norm = (topo.node_wave.float() / float(MAX_WAVES)).unsqueeze(-1)
+        x = torch.cat((_node_scale(nc), phys, wave_norm, self.term_emb(topo.term_id)), dim=-1)
+        h0 = self.node_in(x)
+        g = self.global_init(h0.mean(dim=0))
+        h = h0
+
+        net_src, net_dst = edge_index
+        net_attr = scale_arcs(ac)
+        cell_src, cell_dst = topo.cell_edge_index
+        cell_attr = topo.cell_edge_attr
+
+        use_ckpt = self.training and torch.is_grad_enabled() and _should_ckpt(h)
+        for block in self.blocks:
+            if use_ckpt:
+                h, g = grad_checkpoint(
+                    block, h, g, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr,
+                    use_reentrant=False,
+                )
+            else:
+                h, g = block(h, g, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr)
+
+        if self.use_wave_sweep:
+            if use_ckpt:
+                h = grad_checkpoint(
+                    self.fwd_sweep, h, topo.node_wave, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr,
+                    use_reentrant=False,
+                )
+                h = grad_checkpoint(
+                    self.rev_sweep, h, topo.node_wave, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr,
+                    use_reentrant=False,
+                )
+            else:
+                h = self.fwd_sweep(h, topo.node_wave, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr)
+                h = self.rev_sweep(h, topo.node_wave, net_src, net_dst, net_attr, cell_src, cell_dst, cell_attr)
+
+        d = h.shape[1]
+        W = self.out_proj.weight
+        h_out = F.linear(h0, W[:, :d], self.out_proj.bias) + F.linear(h, W[:, d:])
+        return F.silu(self.out_norm(h_out))

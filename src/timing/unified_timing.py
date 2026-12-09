@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict, deque
 from dataclasses import dataclass
+import gc
 import hashlib
 import json
 import math
@@ -31,6 +32,7 @@ from .evaluate import Metrics, report_scopes
 from .hetero_dag_model import (
     HeteroDAGBackbone,
     HeteroTopology,
+    HybridHeteroDAGBackbone,
     load_or_build_topology,
 )
 from .layout_cache import add_layout_cache_argument, load_cached_layout
@@ -96,7 +98,7 @@ def fit_clamps_and_elmore(
     sp_tot_cnt = 0
     nnls_samples = []
     res_samples = []
-    for row in rows:
+    for row_idx, row in enumerate(rows):
         lay, topo = _load(row)
         mask = lay.label_mask.numpy()
         arcs = lay.arc_features.numpy()
@@ -162,6 +164,9 @@ def fit_clamps_and_elmore(
             y[vr_idx].astype(np.float32),
             b_sub,
         ))
+        del lay, topo, mask, arcs, nodes, ei, y, t_phys
+        if (row_idx + 1) % 256 == 0:
+            gc.collect()
 
     geom_bounds = {
         "max_abs_dx": max_abs_dx,
@@ -607,6 +612,136 @@ class UnifiedTimingModel(nn.Module):
         return torch.stack((q10, q50, q90), dim=-1)
 
 
+class UnifiedV2TimingModel(nn.Module):
+    """Unified-V2: Hybrid Hetero-DAG + Spatial Cross-Attention + Dual-Head Gradient Decoupling."""
+
+    def __init__(
+        self,
+        width: int,
+        layers: int,
+        scale_channels: dict[str, int],
+        max_fanout: float | None,
+        geom_bounds: dict | None,
+        place_cnn_ch: int | None = None,
+        use_wave_sweep: bool = True,
+        attn_dim: int = 48,
+        use_vnode_gate: bool = False,
+    ):
+        super().__init__()
+        self.max_fanout = float(max_fanout) if max_fanout is not None else None
+        self.geom_bounds = geom_bounds
+        self.place_cnn = PlacementSpatialEncoder(place_cnn_ch, out_ch=128) if place_cnn_ch else None
+        self.backbone = HybridHeteroDAGBackbone(
+            width=width, layers=layers, term_emb_dim=16,
+            max_fanout=max_fanout, geom_bounds=geom_bounds,
+            use_wave_sweep=use_wave_sweep, use_vnode_gate=use_vnode_gate,
+        )
+        self.spatial = SpatialCrossAttnFusion(width, scale_channels, attn_dim=attn_dim)
+        head_in = 2 * width + len(ARC_FEATURES) + len(CHANNELS) + self.spatial.out_dim
+        self.p50_head = nn.Sequential(
+            nn.Linear(head_in, width * 2),
+            nn.SiLU(),
+            nn.Linear(width * 2, width),
+            nn.SiLU(),
+            nn.Linear(width, len(CHANNELS)),
+        )
+        nn.init.normal_(self.p50_head[-1].weight, std=0.003)
+        nn.init.zeros_(self.p50_head[-1].bias)
+
+        self.interval_head = nn.Sequential(
+            nn.Linear(head_in, width * 2),
+            nn.SiLU(),
+            nn.Linear(width * 2, width),
+            nn.SiLU(),
+            nn.Linear(width, len(CHANNELS) * 2),
+        )
+        nn.init.normal_(self.interval_head[-1].weight, std=0.003)
+        nn.init.zeros_(self.interval_head[-1].bias)
+
+    def encode(self, nodes: torch.Tensor, edge_index: torch.Tensor, arcs: torch.Tensor, topo: HeteroTopology):
+        return self.backbone.encode(nodes, edge_index, arcs, topo)
+
+    def decode(
+        self,
+        states: torch.Tensor,
+        edge_index: torch.Tensor,
+        arcs: torch.Tensor,
+        tokens: dict[str, torch.Tensor],
+        base_z: torch.Tensor,
+    ) -> torch.Tensor:
+        _, ac = clamp_graph_fanout(states.new_zeros((1, len(NODE_FEATURES))), arcs, self.max_fanout, self.geom_bounds)
+        s_arcs = scale_arcs(ac)
+        h_u = states[edge_index[0]]
+        h_v = states[edge_index[1]]
+        parts = [h_u, h_v, s_arcs, base_z]
+        ctx = self.spatial(h_u, h_v, s_arcs, tokens)
+        if ctx is not None:
+            parts.append(ctx)
+        shared = torch.cat(parts, dim=-1)
+        q50 = self.p50_head(shared)
+        # Strict dual-head gradient decoupling: interval offsets depend only on detached shared features & q50.
+        delta = self.interval_head(shared.detach()).view(len(arcs), len(CHANNELS), 2)
+        q50_det = q50.detach()
+        q10 = q50_det - F.softplus(delta[..., 0])
+        q90 = q50_det + F.softplus(delta[..., 1])
+        return torch.stack((q10, q50, q90), dim=-1)
+
+
+def create_unified_model(
+    model_version: str,
+    width: int,
+    layers: int,
+    scale_channels: dict[str, int],
+    max_fanout: float | None,
+    geom_bounds: dict | None,
+    place_cnn_ch: int | None = None,
+    use_wave_sweep: bool = True,
+    attn_dim: int = 48,
+    use_vnode_gate: bool = False,
+) -> nn.Module:
+    """Instantiate Unified V1 or V2 timing architecture cleanly."""
+    if model_version == "v2":
+        return UnifiedV2TimingModel(
+            width=width, layers=layers, scale_channels=scale_channels,
+            max_fanout=max_fanout, geom_bounds=geom_bounds,
+            place_cnn_ch=place_cnn_ch, use_wave_sweep=use_wave_sweep,
+            attn_dim=attn_dim, use_vnode_gate=use_vnode_gate,
+        )
+    return UnifiedTimingModel(
+        width=width, layers=layers, scale_channels=scale_channels,
+        max_fanout=max_fanout, geom_bounds=geom_bounds,
+        place_cnn_ch=place_cnn_ch, use_wave_sweep=use_wave_sweep, attn_dim=attn_dim,
+    )
+
+
+def decoupled_point_interval_loss(
+    qz: torch.Tensor,
+    target_z: torch.Tensor,
+    y_true_ns: torch.Tensor,
+    mask: torch.Tensor,
+    top5_thresh_ns: float,
+    w_tail: float = 1.0,
+    smooth_beta: float = 0.5,
+) -> tuple[torch.Tensor, int]:
+    """V2 dual-head loss: global Smooth-L1 + moderate tail weight on P50, Pinball [0.1, 0.9] on detached Q10/Q90."""
+    if not mask.any():
+        return qz.sum() * 0.0, 0
+    q_m = qz[mask]                # [M, 3]
+    tz_m = target_z[mask]         # [M]
+    yn_m = y_true_ns[mask]        # [M]
+
+    is_tail = (yn_m >= top5_thresh_ns).to(q_m.dtype)
+    w_pt = 1.0 + w_tail * is_tail
+    pt_loss = (w_pt * F.smooth_l1_loss(q_m[:, 1], tz_m, reduction="none", beta=smooth_beta)).sum()
+
+    d10 = tz_m - q_m[:, 0]
+    d90 = tz_m - q_m[:, 2]
+    pb10 = torch.maximum(0.1 * d10, -0.9 * d10)
+    pb90 = torch.maximum(0.9 * d90, -0.1 * d90)
+    iv_loss = (0.5 * (pb10 + pb90)).sum()
+    return pt_loss + iv_loss, int(mask.sum().item())
+
+
 def compound_quantile_loss(
     qz: torch.Tensor,
     target_z: torch.Tensor,
@@ -691,9 +826,15 @@ def run_layout_unified(
                 if maps_use else {}
             )
             qz = model.decode(decoder_states, e_sec, batch.arcs[sec], toks, base_z_all[sec])
-            loss_sec, _ = compound_quantile_loss(
-                qz, target_z[sec], batch.labels[sec], m_sec, top5_thresh, w_tail=args.w_tail,
-            )
+            if getattr(args, "model_version", "v1") == "v2":
+                loss_sec, _ = decoupled_point_interval_loss(
+                    qz, target_z[sec], batch.labels[sec], m_sec, top5_thresh,
+                    w_tail=args.w_tail, smooth_beta=getattr(args, "smooth_beta", 0.5),
+                )
+            else:
+                loss_sec, _ = compound_quantile_loss(
+                    qz, target_z[sec], batch.labels[sec], m_sec, top5_thresh, w_tail=args.w_tail,
+                )
             scaled = loss_sec * inv_norm
             if training:
                 scaled.backward()
@@ -843,6 +984,13 @@ def evaluate_unified(
             )
             index_rows.append({"sample_id": row["sample_id"], "file": rel_file})
 
+        is_large = len(arcs) > 500_000
+        del lay, topo, d_base_np, d_base_t, base_z_all, batch, td, smaps, net_bbox, states, qz_parts, qz, q_ns, truth, mask, arcs, p50
+        if is_large:
+            gc.collect()
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
+
     summary = {
         "scopes": {k: v.values() for k, v in scope_metrics.items()},
         "edge_q_raw": {
@@ -883,6 +1031,9 @@ def train_and_eval(args):
     if args.max_val_layouts:
         va_rows = va_rows[:args.max_val_layouts]
 
+    if args.w_tail is None:
+        args.w_tail = 1.0 if args.model_version == "v2" else 3.0
+
     t0 = time.monotonic()
     fit_meta = fit_clamps_and_elmore(tr_rows, args)
     node = tr_rows[0]["node"].lower()
@@ -891,10 +1042,12 @@ def train_and_eval(args):
         args.gen_cache_dir, None, device, keep_in_memory=args.cache_context_in_memory,
     )
     place_cnn_ch = (7 if node == "n14" else 6) if args.spatial_mode == "place_cnn" else None
-    model = UnifiedTimingModel(
+    model = create_unified_model(
+        args.model_version,
         width=args.width, layers=args.layers, scale_channels=ctx_mgr.scale_channels,
         max_fanout=fit_meta["max_fanout"], geom_bounds=fit_meta["geom_bounds"],
-        place_cnn_ch=place_cnn_ch, use_wave_sweep=not args.no_wave_sweep, attn_dim=args.attn_dim,
+        place_cnn_ch=place_cnn_ch, use_wave_sweep=not args.no_wave_sweep,
+        attn_dim=args.attn_dim, use_vnode_gate=bool(args.vnode_gate),
     ).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(args.epochs, 1), eta_min=args.lr * 0.05)
@@ -943,6 +1096,12 @@ def train_and_eval(args):
                 )
                 ep_loss += lval
                 ep_n += n
+                is_large = len(lay.labels_ns) > 500_000
+                del lay, topo, d_base_np, d_base_t, batch, td, smaps, path_data
+                if is_large:
+                    gc.collect()
+                    if device.type == "cuda":
+                        torch.cuda.empty_cache()
             scheduler.step()
 
             va_sum = evaluate_unified(model, va_rows, fit_meta, ctx_mgr, args, device, out_dir=None)
@@ -957,6 +1116,7 @@ def train_and_eval(args):
             if is_best:
                 best_score = score
                 torch.save({
+                    "model_version": args.model_version,
                     "model": model.state_dict(),
                     "fit_meta": fit_meta,
                     "args": {k: _ser(v) for k, v in vars(args).items()} | {"node": node},
@@ -1022,14 +1182,17 @@ def build_parser():
     p.add_argument("--topo-cache-dir", type=Path, required=True)
     p.add_argument("--path-cache-dir", type=Path)
     p.add_argument("--cache-context-in-memory", action="store_true")
+    p.add_argument("--model-version", choices=("v1", "v2"), default="v1")
     p.add_argument("--width", type=int, default=64)
     p.add_argument("--layers", type=int, default=2)
     p.add_argument("--attn-dim", type=int, default=48)
     p.add_argument("--no-wave-sweep", action="store_true")
+    p.add_argument("--vnode-gate", action="store_true")
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--batch-edges", type=int, default=32768)
     p.add_argument("--lr", type=float, default=1e-3)
-    p.add_argument("--w-tail", type=float, default=3.0)
+    p.add_argument("--w-tail", type=float, default=None)
+    p.add_argument("--smooth-beta", type=float, default=0.5)
     p.add_argument("--lambda-path", type=float, default=0.25)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--max-train-layouts", type=int, default=0)

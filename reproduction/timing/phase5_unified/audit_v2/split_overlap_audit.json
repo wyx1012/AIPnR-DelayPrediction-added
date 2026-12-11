@@ -1,0 +1,705 @@
+{
+  "upstream_commit": "383281f9f7eca0f037d511a24749dca6cdd74837",
+  "checkpoints": {
+    "reproduction/test_eval/checkpoints/n14_cong_control/ldm_Cong_control_best_gen.pt": {
+      "sha256": "fd7e1d47d709a7f43fd1f66862e477b72b5aabd320e6109b5c243b7e404cbdad",
+      "bytes": 363546323,
+      "task": "Congestion",
+      "tech": "N14",
+      "proj_type": "multiscale_controlnet",
+      "C_feat": 11,
+      "base_channels": 128,
+      "drop_feat_ch": []
+    },
+    "reproduction/test_eval/checkpoints/n28_cong_control/ldm_Cong_control_best_gen.pt": {
+      "sha256": "d10cf6772694f080a7fe58e7242e0936df756a2eb9907fbe12b4bb17f1a25261",
+      "bytes": 363537043,
+      "task": "Congestion",
+      "tech": "None",
+      "proj_type": "multiscale_controlnet",
+      "C_feat": 10,
+      "base_channels": 128,
+      "drop_feat_ch": [
+        6
+      ]
+    },
+    "reproduction/test_eval/checkpoints/n14_cong_control/latent_config.json": {
+      "ae_ckpt": "/home/yxwang1/AIPnR/CLDRoute/ckpts/checkpoints/n14/vae_Cong_best_ldm.pt",
+      "vae_dir": "/home/yxwang1/AIPnR/CLDRoute/src/n14/cong_vae",
+      "out_dir": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/results/n14_cong_control",
+      "task": "Congestion",
+      "tech": "N14",
+      "latent_ch": 8,
+      "H_latent": 64,
+      "W_latent": 64,
+      "feature_dir": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/CircuitNet-N14/training_set_expanded/congestion/feature",
+      "label_dir": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/CircuitNet-N14/training_set_expanded/congestion/label",
+      "csv_train": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/no_train_or_val_samples.csv",
+      "csv_val": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/no_train_or_val_samples.csv",
+      "csv_test": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/n14_congestion/files_design/test_N14.csv",
+      "drop_feat_channels": [],
+      "feat_proj_ch": 64,
+      "base_channels": 128,
+      "dropout": 0.1,
+      "diffusion_steps": 1000,
+      "beta_schedule": "cosine",
+      "pred_type": "v",
+      "min_snr_gamma": 5.0,
+      "epochs": 200,
+      "batch_size": 16,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "warmup_steps": 1000,
+      "grad_clip": 1.0,
+      "num_workers": 4,
+      "seed": 42,
+      "cfg_drop_prob": 0.0,
+      "ema": true,
+      "ema_decay": 0.9999,
+      "aux_weight": 0.1,
+      "aux_t_cutoff": 200,
+      "eval_every": 10,
+      "eval_gen_batches": 30,
+      "eval_gen_steps": 100,
+      "eval_gen_eta": 0.0,
+      "eval_cfg_scale": 1.5,
+      "eval_seeds": [
+        42,
+        1234,
+        2345
+      ],
+      "eval_N": 1,
+      "z_clip": 3.0
+    },
+    "reproduction/test_eval/checkpoints/n28_cong_control/latent_config.json": {
+      "ae_ckpt": "/home/yxwang1/AIPnR/CLDRoute/ckpts/checkpoints/n28/vae_Cong_best_ldm.pt",
+      "vae_dir": "/home/yxwang1/AIPnR/CLDRoute/src/cong_vae",
+      "out_dir": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/results/n28_cong_control",
+      "task": "Congestion",
+      "latent_ch": 8,
+      "H_latent": 64,
+      "W_latent": 64,
+      "feature_dir": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/CircuitNet-N28/training_set_expanded/congestion/feature",
+      "label_dir": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/CircuitNet-N28/training_set_expanded/congestion/label",
+      "csv_train": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/no_train_or_val_samples.csv",
+      "csv_val": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/no_train_or_val_samples.csv",
+      "csv_test": "/home/yxwang1/AIPnR/CLDRoute/reproduction/test_eval/data/n28_congestion/files_design/test_N28.csv",
+      "drop_feat_channels": [
+        6
+      ],
+      "feat_proj_ch": 64,
+      "base_channels": 128,
+      "dropout": 0.1,
+      "diffusion_steps": 1000,
+      "beta_schedule": "cosine",
+      "pred_type": "v",
+      "min_snr_gamma": 5.0,
+      "epochs": 200,
+      "batch_size": 16,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "warmup_steps": 1000,
+      "grad_clip": 1.0,
+      "num_workers": 4,
+      "seed": 42,
+      "cfg_drop_prob": 0.0,
+      "ema": true,
+      "ema_decay": 0.9999,
+      "aux_weight": 0.1,
+      "aux_t_cutoff": 200,
+      "eval_every": 10,
+      "eval_gen_batches": 30,
+      "eval_gen_steps": 100,
+      "eval_gen_eta": 0.0,
+      "eval_cfg_scale": 1.5,
+      "eval_seeds": [
+        42,
+        1234,
+        2345
+      ],
+      "eval_N": 1
+    }
+  },
+  "cldroute_splits": {
+    "cl_n14_train": {
+      "count": 10368,
+      "families": {
+        "RISCY": 3456,
+        "RISCY-FPU": 3456,
+        "zero-riscy": 3456
+      }
+    },
+    "cl_n14_val": {
+      "count": 170,
+      "families": {
+        "Vortex-small": 96,
+        "Vortex-large": 74
+      }
+    },
+    "cl_n14_test": {
+      "count": 260,
+      "families": {
+        "nvdla-small": 96,
+        "nvdla-large": 68,
+        "openc910-1": 96
+      }
+    },
+    "cl_n28_train": {
+      "count": 7872,
+      "families": {
+        "RISCY-a": 2003,
+        "RISCY-FPU-a": 1969,
+        "zero-riscy-a": 2042,
+        "RISCY-b": 1858
+      }
+    },
+    "cl_n28_val": {
+      "count": 1248,
+      "families": {
+        "RISCY-FPU-b": 1248
+      }
+    },
+    "cl_n28_test": {
+      "count": 1122,
+      "families": {
+        "zero-riscy-b": 1122
+      }
+    }
+  },
+  "timing_manifests": {
+    "n14_256_train": {
+      "path": "reproduction/timing/phase3_multifamily/train_manifest.csv",
+      "sha256": "4f02a5eb865af8489a7c7634effb113dfa324dbb8d752853841c95192965e4a3",
+      "count": 256,
+      "unique_ids": 256,
+      "families": {
+        "zero-riscy": 86,
+        "RISCY": 85,
+        "RISCY-FPU": 85
+      },
+      "splits": {
+        "train": 256
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 256
+      }
+    },
+    "n14_256_val": {
+      "path": "reproduction/timing/phase3_multifamily/val_manifest.csv",
+      "sha256": "6b4d60d383737aac2ead5926bda24c04e4c042db6269d2afed127e5b574ec1ac",
+      "count": 48,
+      "unique_ids": 48,
+      "families": {
+        "Vortex-small": 48
+      },
+      "splits": {
+        "val": 48
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 48
+      }
+    },
+    "n14_5069_train": {
+      "path": "reproduction/timing/phase3_full5080/train_verified_manifest.csv",
+      "sha256": "5c984fab26deeedc3d154c925c3316d4034c74a491bf75b47a99f79d3fe2f310",
+      "count": 5069,
+      "unique_ids": 5069,
+      "families": {
+        "zero-riscy": 1693,
+        "RISCY": 1676,
+        "RISCY-FPU": 1700
+      },
+      "splits": {
+        "train": 5069
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 5069
+      }
+    },
+    "n14_5069_val": {
+      "path": "reproduction/timing/phase3_full5080/val_manifest.csv",
+      "sha256": "6b4d60d383737aac2ead5926bda24c04e4c042db6269d2afed127e5b574ec1ac",
+      "count": 48,
+      "unique_ids": 48,
+      "families": {
+        "Vortex-small": 48
+      },
+      "splits": {
+        "val": 48
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 48
+      }
+    },
+    "n14_8020_train": {
+      "path": "reproduction/timing/phase5_unified/splits_8020/train_8020.csv",
+      "sha256": "bd5a02f5eb147c54fd29bc71582d24a1161f9df0abb3c28a83ea87c23498f125",
+      "count": 311,
+      "unique_ids": 311,
+      "families": {
+        "RISCY": 60,
+        "RISCY-FPU": 60,
+        "Vortex-large": 22,
+        "Vortex-small": 33,
+        "nvdla-large": 17,
+        "nvdla-small": 25,
+        "openc910-1": 33,
+        "zero-riscy": 61
+      },
+      "splits": {
+        "train": 311
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 311
+      }
+    },
+    "n14_8020_val": {
+      "path": "reproduction/timing/phase5_unified/splits_8020/val_8020.csv",
+      "sha256": "66a65b43bea2af47377efe4647c3bbc3a69569d1bdb1a61cd152a58727af3dc0",
+      "count": 41,
+      "unique_ids": 41,
+      "families": {
+        "RISCY": 8,
+        "RISCY-FPU": 8,
+        "Vortex-large": 3,
+        "Vortex-small": 5,
+        "nvdla-large": 2,
+        "nvdla-small": 3,
+        "openc910-1": 4,
+        "zero-riscy": 8
+      },
+      "splits": {
+        "val": 41
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 41
+      }
+    },
+    "n14_8020_test": {
+      "path": "reproduction/timing/phase5_unified/splits_8020/test_8020.csv",
+      "sha256": "74dc6a37891027df7f83af4d3b7408318f57e2c7d2759a783153593bb1bddab2",
+      "count": 88,
+      "unique_ids": 88,
+      "families": {
+        "RISCY": 17,
+        "RISCY-FPU": 17,
+        "Vortex-large": 6,
+        "Vortex-small": 10,
+        "nvdla-large": 5,
+        "nvdla-small": 7,
+        "openc910-1": 9,
+        "zero-riscy": 17
+      },
+      "splits": {
+        "test": 88
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 88
+      }
+    },
+    "n14_eval_Vortex_s": {
+      "path": "reproduction/timing/phase3_full5080/manifests/Vortex-small.csv",
+      "sha256": "6b4d60d383737aac2ead5926bda24c04e4c042db6269d2afed127e5b574ec1ac",
+      "count": 48,
+      "unique_ids": 48,
+      "families": {
+        "Vortex-small": 48
+      },
+      "splits": {
+        "val": 48
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 48
+      }
+    },
+    "n14_eval_Vortex_l": {
+      "path": "reproduction/timing/phase3_full5080/manifests/Vortex-large.csv",
+      "sha256": "bb49ad0f92d9d0db2c60fb89fb26bdf27cb3ac9a591267444433ce169f6a8e80",
+      "count": 31,
+      "unique_ids": 31,
+      "families": {
+        "Vortex-large": 31
+      },
+      "splits": {
+        "val": 31
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 31
+      }
+    },
+    "n14_eval_nvdla_s": {
+      "path": "reproduction/timing/phase3_full5080/manifests/nvdla-small.csv",
+      "sha256": "ee41ca77b0abcbe9a644cd3c24b0984db261fbe2b4cff627f21780e4eb7fb708",
+      "count": 35,
+      "unique_ids": 35,
+      "families": {
+        "nvdla-small": 35
+      },
+      "splits": {
+        "test": 35
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 35
+      }
+    },
+    "n14_eval_nvdla_l": {
+      "path": "reproduction/timing/phase3_full5080/manifests/nvdla-large.csv",
+      "sha256": "3a961483342e84193c7c75a6ed81ffbd6662d0d72d609aacac7df50bb3cccc51",
+      "count": 24,
+      "unique_ids": 24,
+      "families": {
+        "nvdla-large": 24
+      },
+      "splits": {
+        "test": 24
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 24
+      }
+    },
+    "n14_eval_openc910": {
+      "path": "reproduction/timing/phase3_full5080/manifests/openc910-1.csv",
+      "sha256": "e3be5e92d35fa55c019bc76a5ca92f8456fa7d6763e004450029d49d235c5593",
+      "count": 46,
+      "unique_ids": 46,
+      "families": {
+        "openc910-1": 46
+      },
+      "splits": {
+        "test": 46
+      },
+      "stage_cols": {
+        "('post_route_graph_shared_pin_positions', 'post_route', 'released_n14_placements_plus_GR_and_eGR')": 46
+      }
+    },
+    "n28_753_usable": {
+      "path": "reproduction/timing/n28_757/cohort_usable.csv",
+      "sha256": "f79019de9f370a3a9c7ba113aea9af65dd349d401adef8a661e1c67ac7b6365a",
+      "count": 753,
+      "unique_ids": 753,
+      "families": {
+        "RISCY-a": 274,
+        "RISCY-FPU-a": 189,
+        "zero-riscy-a": 290
+      },
+      "splits": {
+        "train": 753
+      },
+      "stage_cols": {
+        "('', '', 'mixed_placement_and_early_global_routing')": 735,
+        "('post_route', '', 'mixed_placement_and_early_global_routing')": 18
+      }
+    },
+    "n28_fold_RISCY-FPU-a_place_test": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-FPU-a/place_test.csv",
+      "count": 189,
+      "families": {
+        "RISCY-FPU-a": 189
+      },
+      "splits": {
+        "test": 189
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 189
+      }
+    },
+    "n28_fold_RISCY-FPU-a_place_train": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-FPU-a/place_train.csv",
+      "count": 479,
+      "families": {
+        "RISCY-a": 233,
+        "zero-riscy-a": 246
+      },
+      "splits": {
+        "train": 479
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 479
+      }
+    },
+    "n28_fold_RISCY-FPU-a_place_val": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-FPU-a/place_val.csv",
+      "count": 85,
+      "families": {
+        "RISCY-a": 41,
+        "zero-riscy-a": 44
+      },
+      "splits": {
+        "val": 85
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 85
+      }
+    },
+    "n28_fold_RISCY-FPU-a_post_route_test": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-FPU-a/post_route_test.csv",
+      "count": 189,
+      "families": {
+        "RISCY-FPU-a": 189
+      },
+      "splits": {
+        "test": 189
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 189
+      }
+    },
+    "n28_fold_RISCY-FPU-a_post_route_train": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-FPU-a/post_route_train.csv",
+      "count": 479,
+      "families": {
+        "RISCY-a": 233,
+        "zero-riscy-a": 246
+      },
+      "splits": {
+        "train": 479
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 479
+      }
+    },
+    "n28_fold_RISCY-FPU-a_post_route_val": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-FPU-a/post_route_val.csv",
+      "count": 85,
+      "families": {
+        "RISCY-a": 41,
+        "zero-riscy-a": 44
+      },
+      "splits": {
+        "val": 85
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 85
+      }
+    },
+    "n28_fold_RISCY-a_place_test": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-a/place_test.csv",
+      "count": 274,
+      "families": {
+        "RISCY-a": 274
+      },
+      "splits": {
+        "test": 274
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 274
+      }
+    },
+    "n28_fold_RISCY-a_place_train": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-a/place_train.csv",
+      "count": 407,
+      "families": {
+        "RISCY-FPU-a": 161,
+        "zero-riscy-a": 246
+      },
+      "splits": {
+        "train": 407
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 407
+      }
+    },
+    "n28_fold_RISCY-a_place_val": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-a/place_val.csv",
+      "count": 72,
+      "families": {
+        "RISCY-FPU-a": 28,
+        "zero-riscy-a": 44
+      },
+      "splits": {
+        "val": 72
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 72
+      }
+    },
+    "n28_fold_RISCY-a_post_route_test": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-a/post_route_test.csv",
+      "count": 274,
+      "families": {
+        "RISCY-a": 274
+      },
+      "splits": {
+        "test": 274
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 274
+      }
+    },
+    "n28_fold_RISCY-a_post_route_train": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-a/post_route_train.csv",
+      "count": 407,
+      "families": {
+        "RISCY-FPU-a": 161,
+        "zero-riscy-a": 246
+      },
+      "splits": {
+        "train": 407
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 407
+      }
+    },
+    "n28_fold_RISCY-a_post_route_val": {
+      "path": "reproduction/timing/n28_757/folds/RISCY-a/post_route_val.csv",
+      "count": 72,
+      "families": {
+        "RISCY-FPU-a": 28,
+        "zero-riscy-a": 44
+      },
+      "splits": {
+        "val": 72
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 72
+      }
+    },
+    "n28_fold_zero-riscy-a_place_test": {
+      "path": "reproduction/timing/n28_757/folds/zero-riscy-a/place_test.csv",
+      "count": 290,
+      "families": {
+        "zero-riscy-a": 290
+      },
+      "splits": {
+        "test": 290
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 290
+      }
+    },
+    "n28_fold_zero-riscy-a_place_train": {
+      "path": "reproduction/timing/n28_757/folds/zero-riscy-a/place_train.csv",
+      "count": 394,
+      "families": {
+        "RISCY-a": 233,
+        "RISCY-FPU-a": 161
+      },
+      "splits": {
+        "train": 394
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 394
+      }
+    },
+    "n28_fold_zero-riscy-a_place_val": {
+      "path": "reproduction/timing/n28_757/folds/zero-riscy-a/place_val.csv",
+      "count": 69,
+      "families": {
+        "RISCY-a": 41,
+        "RISCY-FPU-a": 28
+      },
+      "splits": {
+        "val": 69
+      },
+      "stage_cols": {
+        "('placement_def_pin_positions', 'post_route', '')": 69
+      }
+    },
+    "n28_fold_zero-riscy-a_post_route_test": {
+      "path": "reproduction/timing/n28_757/folds/zero-riscy-a/post_route_test.csv",
+      "count": 290,
+      "families": {
+        "zero-riscy-a": 290
+      },
+      "splits": {
+        "test": 290
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 290
+      }
+    },
+    "n28_fold_zero-riscy-a_post_route_train": {
+      "path": "reproduction/timing/n28_757/folds/zero-riscy-a/post_route_train.csv",
+      "count": 394,
+      "families": {
+        "RISCY-a": 233,
+        "RISCY-FPU-a": 161
+      },
+      "splits": {
+        "train": 394
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 394
+      }
+    },
+    "n28_fold_zero-riscy-a_post_route_val": {
+      "path": "reproduction/timing/n28_757/folds/zero-riscy-a/post_route_val.csv",
+      "count": 69,
+      "families": {
+        "RISCY-a": 41,
+        "RISCY-FPU-a": 28
+      },
+      "splits": {
+        "val": 69
+      },
+      "stage_cols": {
+        "('post_route_pin_positions', 'post_route', '')": 69
+      }
+    }
+  },
+  "overlaps": {
+    "cl_n14_train_vs_unseen3_ids": 0,
+    "cl_n14_train_vs_unseen3_fams": [],
+    "cl_n14_train_vs_vortex_eval_ids": 0,
+    "cl_n14_train_vs_5069_train_ids": 5069,
+    "cl_n14_val_vs_vortex_eval_ids": 79,
+    "cl_n14_test_vs_unseen3_ids": 105,
+    "n14_256_subset_of_5069": true,
+    "n14_5069_train_vs_unseen3_ids": 0,
+    "n14_5069_train_vs_vortex_eval_ids": 0,
+    "n14_8020_train_vs_test_ids": 0,
+    "n14_8020_val_vs_test_ids": 0,
+    "cl_n28_train_vs_n28_753_ids": 753,
+    "cl_n28_train_fams_vs_n28_753_fams": {
+      "cl_n28_train": [
+        "RISCY-FPU-a",
+        "RISCY-a",
+        "RISCY-b",
+        "zero-riscy-a"
+      ],
+      "cl_n28_val": [
+        "RISCY-FPU-b"
+      ],
+      "cl_n28_test": [
+        "zero-riscy-b"
+      ],
+      "n28_753_usable": [
+        "RISCY-FPU-a",
+        "RISCY-a",
+        "zero-riscy-a"
+      ],
+      "intersection_train_fams": [
+        "RISCY-FPU-a",
+        "RISCY-a",
+        "zero-riscy-a"
+      ]
+    }
+  },
+  "caches": {
+    "layout_cache_n14": 5652,
+    "cond_cache_n14": 5276,
+    "gen_cache_n14": 5277,
+    "topo_cache_n14": 5256,
+    "path_cache_n14": 5253
+  },
+  "congestion_assets": {
+    "data_dir_entries": [
+      "data/splits"
+    ],
+    "reproduction_entries": [
+      "reproduction/execution_log",
+      "reproduction/test_eval",
+      "reproduction/repo_version.txt",
+      "reproduction/results_summary.md",
+      "reproduction/timing",
+      "reproduction/gpu03-2026-12-01",
+      "reproduction/smoke_n28_drc",
+      "reproduction/data_manifest.md",
+      "reproduction/code_audit.md",
+      "reproduction/environment.txt"
+    ],
+    "sample_routing_feature_path": "/home/yxwang1/AIPnR/CLDRoute/reproduction/timing/phase3_full5080/layouts/zero-riscy_freq_200_mp_1_fpu_50_fpa_1.0_p_0_fi_ar/input.npy",
+    "sample_routing_feature_exists": true,
+    "sample_5069_first20_routing_exists": 20
+  }
+}

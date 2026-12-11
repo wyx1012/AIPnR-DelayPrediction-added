@@ -1,0 +1,7 @@
+{
+  "cld_conditioner": 1392592,
+  "cld_latent_unet": 21312520,
+  "cld_cong_vae": 2269841,
+  "cld_cond_full_total": 1392592,
+  "cld_cond_gen_total": 26367545
+}

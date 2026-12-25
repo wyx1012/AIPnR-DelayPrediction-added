@@ -1,20 +1,18 @@
 <div align="center">
 
-# CLDRoute + Delay Prediction Extension
+# DiffTiming (AIPnR-DelayPrediction)
 
-### Conditional Latent Diffusion & Edge-Level Net Delay Prediction in Physical Design
+### Physics-Aware Diffusion-Conditioned Edge-Level Net Delay Prediction in Physical Design
 
-[![Upstream CLDRoute](https://img.shields.io/badge/Upstream-kiranthorat3%2FCLDRoute%40383281f-blue?style=for-the-badge)](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837)
-[![ICCAD 2026](https://img.shields.io/badge/ICCAD-2026-blue?style=for-the-badge)](https://iccad.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
-[![HuggingFace Models](https://img.shields.io/badge/🤗_Models-CLDRoute-orange?style=for-the-badge)](https://huggingface.co/kiranthorat/CLDRoute)
-[![HuggingFace Dataset](https://img.shields.io/badge/🤗_Dataset-CLDRoute--dataset-orange?style=for-the-badge)](https://huggingface.co/datasets/kiranthorat/CLDRoute-dataset)
+[![HuggingFace Checkpoints](https://img.shields.io/badge/🤗_Checkpoints-DiffTiming--checkpoints-orange?style=for-the-badge)](https://huggingface.co/yongxiao1012/DiffTiming-checkpoints)
+[![HuggingFace Dataset](https://img.shields.io/badge/🤗_Dataset-DiffTiming--dataset-orange?style=for-the-badge)](https://huggingface.co/datasets/yongxiao1012/DiffTiming-dataset)
 
 </div>
 
 ---
 
-## Delay Prediction Extension (Edge-Level Driver → Sink Net Delay)
+## Overview (Edge-Level Driver → Sink Net Delay Prediction)
 
 > **进度说明与完整路线图**：详见 [`docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md`](docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md)、[`docs/CLDRoute_延时预测扩展实施方案.md`](docs/CLDRoute_延时预测扩展实施方案.md) 与各阶段验证报告 [`docs/timing_reports/`](docs/timing_reports/)。
 >
@@ -24,7 +22,9 @@
 >
 > **DiffTiming 全阶段总览与 `P0–P2` 综合闭环（`Phase 0 → Unified-V2 → P0-1~5 · P1-1~4 · P2-1`）**：[`全阶段实验与 P0–P2 综合评估报告`](docs/timing_reports/p0_to_p2_comprehensive_experimental_review.md) · [`证据核查与路线图 (.md)`](docs/timing_reports/difftiming_evidence_audit_and_roadmap.md) · [`交互式审查网页 (.html)`](docs/timing_reports/difftiming_evidence_audit_and_roadmap.html) · [`21 页汇报 PPT`](docs/timing_reports/CLDRoute_Phase5_汇报.pptx) · [`21 页逐页详解 (.html)`](docs/timing_reports/CLDRoute_Phase5_V2_PPT每页详细讲解.html) · [`各专项分报告`](docs/timing_reports/)
 
-本仓库在 [`kiranthorat3/CLDRoute`](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837) 的基础上新增了独立的时序延时预测模块 [`src/timing/`](src/timing/)，实现了从 **布局特征读取 → 双向 Pin 时序图构建 → 空间特征（原始物理栅格 / 冻结 CLDRoute Congestion `MultiScaleConditioner` 多尺度残差 `c64/c32/c16`）沿弧与 L 形路径双线性采样池化 → 4 路 SDF `driver → sink` 互连延时回归（`early-rise`, `late-rise`, `early-fall`, `late-fall`）** 的完整流水线，并系统检验了引入 CLDRoute 空间上下文对未见设计族泛化的实际价值。
+本仓库仅收录自研的边级时序延时预测代码 [`src/timing/`](src/timing/)、实验报告 [`docs/`](docs/) 与汇总指标 [`reproduction/timing/`](reproduction/timing/)，实现了从 **布局特征读取 → 双向 Pin 时序图构建 → 空间特征（原始物理栅格 / 外部 CLDRoute Congestion `MultiScaleConditioner` 多尺度残差 `c64/c32/c16`）沿弧与 L 形路径双线性采样池化 → 4 路 SDF `driver → sink` 互连延时回归（`early-rise`, `late-rise`, `early-fall`, `late-fall`）** 的完整流水线，并系统检验了引入扩散可布线性空间上下文对未见设计族泛化的实际价值。
+
+> **模型权重与衍生特征仓库**：预训练及下游去重权重已发布至 [`yongxiao1012/DiffTiming-checkpoints`](https://huggingface.co/yongxiao1012/DiffTiming-checkpoints)；条件特征缓存、关键路径缓存、N28 Island 拥塞子集与划分表已发布至 [`yongxiao1012/DiffTiming-dataset`](https://huggingface.co/datasets/yongxiao1012/DiffTiming-dataset)。
 
 ### 已完成成果摘要（Phase 0 – Phase 5 Plan B · 统一强主模型 & 外部 SOTA 正交基准）
 
@@ -72,13 +72,38 @@
   - **N14 Full-`5,069` + `--vnode-gate` 实现跨全部 5 族全面领跑**：补齐全 `5,069` 布局缓存并开启门控虚拟全局节点后（治愈未门控版在 `nvdla-small` 的 `AZ 6.027 → 0.641 ps` 漂移），**`Unified-V2 Full-5069`** 在全 5 族（`Vortex-small/large` + 未见 `nvdla-small/large` + 未见 `openc910-1`）取得 **All-5 宏均 `MAE = 5.075 ps / R² = 0.8046 / Top-1% = 50.03%`**（`Vortex-small 3.957 / 0.7989 / 55.70%`、`Vortex-large 2.280 / 0.8336 / 60.58%`、`nvdla-small 4.780 / 0.8201 / 48.71%`、`nvdla-large 5.601 / 0.7467 / 41.39%`、`openc910-1 8.757 / 0.8239 / 43.79%`），**5/5 家族全面胜过同规模全量基线 `CD_c64_proj`（`5.826 ps / 0.7755 / 46.34%`）**；下游 **§8.1 Endpoint Closure V2** 在 `Vortex-large` 与全部 3 个未见家族全面击败 `CD_c64_proj` 与 `Unified-V1`；**Path-CQR V2** 在保持 `~80%` 校准边覆盖的同时将 5 族校准区间宽度整体收紧 **`15.8%–22.3%`**（`Vortex-large few_shot_3` 路径覆盖 **`95.0%`**、`nvdla-large` **`89.6%`**）。
   - **`+cond_full` vs `+cond_gen` 底层机制补充**：在确定性点预测场景（N14 `256`-队列同种子 `s42` 与 Phase 3 `E_cd_gen vs CD_c64_proj`）中，单次前向的 `+cond_full`（`raw + c64`）点精度与推理速度更优（`7.386 / 0.7818` vs `7.562 / 0.7589`），而叠加生成式方差 `[gen_mean, gen_var]` 的 `+cond_gen` 是挽救跨大芯片 `Top-1%` 关键尾部置信区间（Phase 4 §8.3 由 `16.0%/2.7%/0.4% → 46.5%/26.2%/31.3%`）的核心信号；`Unified-V2` 通过 `detach()` 双头解耦兼取二者之长。
 
-### 使用的数据集与固定版本链接
+### 仓库结构与外部上游依赖说明（CLDRoute / CircuitNet）
 
-- **CLDRoute 基线代码与划分**：[`kiranthorat3/CLDRoute`](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837)（commit `383281f9f7eca0f037d511a24749dca6cdd74837`）
-- **CLDRoute 预训练模型**：[`huggingface.co/kiranthorat/CLDRoute`](https://huggingface.co/kiranthorat/CLDRoute)（N14 / N28 Congestion ControlNet）
-- **CLDRoute 物理栅格特征**：[`huggingface.co/datasets/kiranthorat/CLDRoute-dataset`](https://huggingface.co/datasets/kiranthorat/CLDRoute-dataset/tree/baf74afb63b8a0e82d378bf859be6ddab0bac596)（revision `baf74afb63b8a0e82d378bf859be6ddab0bac596` · [HF-Mirror](https://hf-mirror.com/datasets/kiranthorat/CLDRoute-dataset/tree/baf74afb63b8a0e82d378bf859be6ddab0bac596)）
-- **CircuitNet-N14 时序数据（已覆盖全部 8 个设计族：`RISCY` / `RISCY-FPU` / `zero-riscy` / `Vortex-small` / `Vortex-large` / `nvdla-small` / `nvdla-large` / `openc910-1`）**：[`huggingface.co/datasets/CircuitNet/CircuitNet`](https://huggingface.co/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features)（revision `df74f33e302f927bf0548dc0d7936ca43b634f2a` · [HF-Mirror Timing](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features) · [HF-Mirror Graph](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/graph_features)）
-- **CircuitNet-N28 时序镜像（Phase 0–2 试配/冒烟）**：[`hf-mirror.com/datasets/sylcjl/circuitnet`](https://hf-mirror.com/datasets/sylcjl/circuitnet/tree/181814720a0b91ccfb71b01f2df5780b1dd1cff4)（revision `181814720a0b91ccfb71b01f2df5780b1dd1cff4`）与 [CircuitNet 官方下载页](https://circuitnet.github.io/intro/download.html)
+本仓库为 **DiffTiming** 独立代码库，**不包含** 上游 CLDRoute 源码、论文图表（`assets/`）、训练脚本（`scripts/`）或 DRC/baseline 等无关模块。仓库结构如下：
+
+- `src/timing/`：全部自研边级延时预测、异构 DAG 模型（`Unified-V1` / `Unified-V2`）、外部基线适配器（`TimingGCN` / `PreRoutGNN` / `CircuitNet2GNN`）、路径级 Split CQR、风险图与消融脚本。
+- `docs/`：设计方案、路线图、各阶段实验报告、审查网页与汇报材料。
+- `reproduction/timing/`：各阶段汇总指标 CSV/JSON 与审计产物。
+
+**仅作为外部上游依赖使用的 CLDRoute 部分组件**：
+
+1. **Congestion `MultiScaleConditioner`**（上游 `src/ldm_control/models.py`）：仅在在线提取多尺度空间条件特征（`c64/c32/c16`）或重训监督式拥塞编码器时调用（涉及 `src/timing/routing_context.py`、`src/timing/run_step2_supervised_cond.py`、`src/timing/run_step3_p0_4_n28_island.py`）。
+2. **Congestion VAE 与 DDIM 采样器（可选）**（上游 `src/n14/cong_vae`、`src/n14/ldm_control/latent_sampler.py`、`src/cong_vae`、`src/ldm_control`）：仅在重新生成 DDIM 拥塞均值/方差图、运行 Phase 4 风险图或从头重训 N28 3-Fold Island LDM 时调用（涉及 `src/timing/export_maps.py`、`src/timing/phase4_risk_map.py`、`src/timing/verify_context.py`）。
+
+> 若直接复用已预提取的条件特征缓存（[`yongxiao1012/DiffTiming-dataset`](https://huggingface.co/datasets/yongxiao1012/DiffTiming-dataset)）及已训练权重（[`yongxiao1012/DiffTiming-checkpoints`](https://huggingface.co/yongxiao1012/DiffTiming-checkpoints)），无需在仓库内复制任何 CLDRoute 源码。如需从头在线提取特征或重采样 DDIM 拥塞图，请单独获取上游 CLDRoute 并在运行时通过 `PYTHONPATH` 引入：
+>
+> ```bash
+> # 单独克隆外部上游依赖 CLDRoute（本仓库不包含其源码）
+> git clone https://github.com/kiranthorat3/CLDRoute.git /path/to/CLDRoute
+> git -C /path/to/CLDRoute checkout 383281f9f7eca0f037d511a24749dca6cdd74837
+>
+> # 将本仓库的 src/timing 挂载或加入 PYTHONPATH 后运行特征提取/采样脚本
+> ln -s "$(pwd)/src/timing" /path/to/CLDRoute/src/timing
+> export PYTHONPATH="/path/to/CLDRoute:${PYTHONPATH}"
+> ```
+
+### 发布产物与数据集参考（致谢）
+
+- **DiffTiming 模型权重（本项目）**：[`huggingface.co/yongxiao1012/DiffTiming-checkpoints`](https://huggingface.co/yongxiao1012/DiffTiming-checkpoints)
+- **DiffTiming 衍生特征与划分表（本项目）**：[`huggingface.co/datasets/yongxiao1012/DiffTiming-dataset`](https://huggingface.co/datasets/yongxiao1012/DiffTiming-dataset)
+- **外部上游依赖 · CLDRoute（MIT License，未随本仓库分发）**：[`kiranthorat3/CLDRoute`](https://github.com/kiranthorat3/CLDRoute/tree/383281f9f7eca0f037d511a24749dca6cdd74837)（commit `383281f9f7eca0f037d511a24749dca6cdd74837`）· [预训练权重](https://huggingface.co/kiranthorat/CLDRoute) · [物理栅格特征集](https://huggingface.co/datasets/kiranthorat/CLDRoute-dataset/tree/baf74afb63b8a0e82d378bf859be6ddab0bac596)（revision `baf74afb63b8a0e82d378bf859be6ddab0bac596`）
+- **CircuitNet-N14 时序数据（全部 8 个设计族：`RISCY` / `RISCY-FPU` / `zero-riscy` / `Vortex-small` / `Vortex-large` / `nvdla-small` / `nvdla-large` / `openc910-1`）**：[`huggingface.co/datasets/CircuitNet/CircuitNet`](https://huggingface.co/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features)（revision `df74f33e302f927bf0548dc0d7936ca43b634f2a` · [HF-Mirror Timing](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/timing_features) · [HF-Mirror Graph](https://hf-mirror.com/datasets/CircuitNet/CircuitNet/tree/df74f33e302f927bf0548dc0d7936ca43b634f2a/CircuitNet-N14/graph_features)）
+- **CircuitNet-N28 时序镜像**：[`hf-mirror.com/datasets/sylcjl/circuitnet`](https://hf-mirror.com/datasets/sylcjl/circuitnet/tree/181814720a0b91ccfb71b01f2df5780b1dd1cff4)（revision `181814720a0b91ccfb71b01f2df5780b1dd1cff4`）与 [CircuitNet 官方下载页](https://circuitnet.github.io/intro/download.html)
 - **CircuitNet 上游源码与时序文档**：[`circuitnet/CircuitNet`](https://github.com/circuitnet/CircuitNet/tree/41ade1d7e913a418b4495b6b13630b26b0ff7279)（commit `41ade1d7e913a418b4495b6b13630b26b0ff7279`）· [Timing Features](https://circuitnet.github.io/feature/timing%20features.html) · [Net Delay Tutorial](https://circuitnet.github.io/tutorial/experiment_tutorial.html#Net_Delay)
 
 ### 全部阶段闭环状态与留存探索前沿（详细展开见 [`docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md`](docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md)）

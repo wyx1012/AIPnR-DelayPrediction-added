@@ -118,6 +118,8 @@
   1. ✅ **`Unified_HeteroDAG` 统一主模型与 N14 `256` 3 种子评测**：`test_3fam` 3 种子均值 `R² 0.7677 / Top-1% 45.19%`，零负 `R²`、`AZ <= 0.28 ps`。
   2. ✅ **外部文献 SOTA 正交矩阵 & CircuitNet `80/20` & N28 `753 DEF-place`**：`CircuitNet2GNN` / `TimingGCN` / `PreRoutGNN` 在全部测试床上均被 CLDRoute 空间上下文一致提升。
   3. ✅ **分跳路径级 Split CQR & §8.1 复评**：`Vortex-small` 同域路径覆盖率 `87.0%–88.8%`，`few_shot_3` 恢复大芯片覆盖率至 `60.3%–98.5%`。
+- **Step 6 ICCAD 增补闭环（进行中，首批阶段结果已归档）**：
+  - 已启动 9 点×注意力 2×2 消融、`OpenC910` 物理分桶、多 FO4 灵敏度、`11ch` 同输入对照与 `P2` 多种子补齐。首批 `A_2pt_mean`（`n512`, `CLD_4688`, `s42`）已完成 4 设计评测（`nvdla-large` 待 `gpu03` 统一补评），在 `openc910-1` 上相对完整 9 点+注意力 `D_9pt_attn` 误差回升 `+0.563 ps`（`9.325` vs `8.762 ps`）、Top-1% 召回下降 `6.02 pp`（`37.13%` vs `43.15%`）。详见 [`p0_to_p2_comprehensive_experimental_review.md`](docs/timing_reports/p0_to_p2_comprehensive_experimental_review.md) 与 [`step6_completed_results.csv`](reproduction/timing/phase5_unified/step6_iccad_closure/step6_completed_results.csv)。
 - **Unified-V2 全面整合突破（混合骨干 + `detach()` 双头梯度解耦 + Full-`5,069` · 见 [`unified_v2_comparison_and_conclusions.md`](docs/timing_reports/unified_v2_comparison_and_conclusions.md)）**：
   1. ✅ **混合骨干与双头梯度隔离上线**：`[mean, max, log1p_sum, attn]` + 门控 Virtual Global Node（`--vnode-gate`）+ `detach()` 梯度隔离 `interval_head`，同训练集 `CircuitNet 80/20` MAE 骤降 `0.612 ps` 并登顶全场最高 `Top-1% = 59.62%`，`N28 753 DEF-Place` 3 折 MAE 降至 `4.576 ps`（门控版本 `Top-1% 73.23%`）。
   2. ✅ **Full-`5,069` 全量训练 + 5 家族/Path-CQR/§8.1 Closure 全线收尾**：N14 All-5 宏均 `MAE = 5.075 ps / R² = 0.8046 / Top-1% = 50.03%`，5/5 家族完胜 `CD_c64_proj`，`§8.1` 闭合在 4/5 家族反超教师基线，Path-CQR 边级校准区间再收紧 `15.8%–22.3%`。

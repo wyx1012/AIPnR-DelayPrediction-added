@@ -1,0 +1,16 @@
+arm,scale,seed,family,status,mae_ps,r2,top1_pct,lw_r2,az_mae_ps
+A_2pt_mean,n512,42,Vortex-small,completed,4.3461,0.7695,47.16,0.5731,0.2415
+A_2pt_mean,n512,42,Vortex-large,completed,2.4863,0.8055,54.54,0.6349,0.1298
+A_2pt_mean,n512,42,nvdla-small,completed,5.2018,0.7963,50.02,0.6533,0.2280
+A_2pt_mean,n512,42,nvdla-large,pending_gpu03_eval,,,,,
+A_2pt_mean,n512,42,openc910-1,completed,9.3246,0.8119,37.13,0.5788,0.2712
+D_9pt_attn_ref,n512,42,Vortex-small,completed,4.3198,0.7746,46.77,0.5837,0.2572
+D_9pt_attn_ref,n512,42,Vortex-large,completed,2.4742,0.8101,54.93,0.6444,0.1561
+D_9pt_attn_ref,n512,42,nvdla-small,completed,5.3095,0.7887,49.82,0.6422,0.6388
+D_9pt_attn_ref,n512,42,nvdla-large,completed,6.3646,0.6973,36.85,0.3911,0.3873
+D_9pt_attn_ref,n512,42,openc910-1,completed,8.7615,0.8381,43.15,0.6455,0.2478
+draw_r1_cld4688,n512,44,Vortex-small,completed,4.3639,0.7695,45.69,0.5711,0.2065
+draw_r1_cld4688,n512,44,Vortex-large,completed,2.5184,0.8069,53.28,0.6395,0.1238
+draw_r1_cld4688,n512,44,nvdla-small,completed,4.9651,0.8208,52.64,0.7035,0.1564
+draw_r1_cld4688,n512,44,nvdla-large,pending_eval,,,,,
+draw_r1_cld4688,n512,44,openc910-1,pending_eval,,,,,

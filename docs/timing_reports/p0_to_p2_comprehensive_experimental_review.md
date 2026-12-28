@@ -317,35 +317,57 @@
 #### 9.2 `P2-2`（条件性规划）：`Unified-V3` 双流推理与知识蒸馏
 - **决策状态**：按规划设定的前置判定条件（“仅当 `P0-5` 证实日常推理必须依赖 `gen` 且又不能承担 DDIM 时耗时才立即开发”），由于 `P0-5` 与 `P1-1` 已同时实证 **`+cond_full` (`DiffTiming-Fast`) 不带 DDIM 即达成最高点预测均值精度与仅 `3.72 ms` 空间开销**，因此论文主线已自洽闭环，`P2-2` 明确保留为后续架构演进方向，不构成当前投稿缺口。
 
-#### 9.3 Step 6（ICCAD 增补闭环）首批已完成阶段结果与进行中队列（截至 `2026-12-26 15:42 CST`）
+#### 9.3 Step 6（ICCAD 增补闭环）全量完成结果（`2026-12-28 终版`）
 
-- 对应明细 CSV：[`reproduction/timing/phase5_unified/step6_iccad_closure/step6_completed_results.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/step6_completed_results.csv)
+全部 5 条增补轨道已 100% 闭环（`P0 2×2: 9/9`、`P0 11ch: 18/18`、`P1 FO4: 192` 行汇总、`P1 分桶: 105 版图 × 18 权重`、`P2: 14/14` 下游 + `5/5` 上游预训练，零缺失）。汇总 CSV 位于 [`reproduction/timing/phase5_unified/step6_iccad_closure/`](../../reproduction/timing/phase5_unified/step6_iccad_closure/)。
 
-1. **`P0` 9 点几何 × 交叉注意力 2×2 消融 · 首组 `A_2pt_mean`（`n512`, `CLD_4688`, `seed 42`）vs. 完整基准 `D_9pt_attn`**
-   *(注：`gpu04` 24 GB 卡跳过 `nvdla-large` 防 OOM，待全部 9 组训练完后统一在 `gpu03` 98 GB 补评)*
+1. **`P0-A`：9 点 L 形几何 × 空间交叉注意力 2×2 正交消融（`n=512`, `CLD_4688`, 3 种子 `42/43/44` × 全 5 家族）**
+   - 汇总 CSV：[`p0_2x2_spatial_ablation_summary.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/p0_2x2_spatial_ablation_summary.csv)
 
-| 测试设计（`s42`） | `A_2pt_mean`（2 端点均值）MAE / R² / Top-1% / LW-R² / AZ | `D_9pt_attn`（完整 9 点+注意力）MAE / R² / Top-1% / LW-R² / AZ | `D` 相对 `A` 变化（MAE / Top-1%） |
-| :--- | :---: | :---: | :---: |
-| `Vortex-small` | `4.3461 / 0.7695 / 47.16% / 0.5731 / 0.2415` | `4.3198 / 0.7746 / 46.77% / 0.5837 / 0.2572` | `-0.0263 ps` / `-0.39 pp` |
-| `Vortex-large` | `2.4863 / 0.8055 / 54.54% / 0.6349 / 0.1298` | `2.4742 / 0.8101 / 54.93% / 0.6444 / 0.1561` | `-0.0121 ps` / `+0.39 pp` |
-| `nvdla-small` | `5.2018 / 0.7963 / 50.02% / 0.6533 / 0.2280` | `5.3095 / 0.7887 / 49.82% / 0.6422 / 0.6388` | `+0.1077 ps` / `-0.20 pp` |
-| **`openc910-1`** | **`9.3246 / 0.8119 / 37.13% / 0.5788 / 0.2712`** | **`8.7615 / 0.8381 / 43.15% / 0.6455 / 0.2478`** | **`-0.5631 ps (-6.04%)` / `+6.02 pp`** |
-| `nvdla-large` | *pending `gpu03` batch eval* | `6.3646 / 0.6973 / 36.85% / 0.3911 / 0.3873` | *待补评* |
+| 消融臂 | `Unseen-4` MAE (ps) ↓ | `Unseen-3` MAE (ps) ↓ | `Unseen-4` R² ↑ | `Top-1%` ↑ | `LW-R²` ↑ | `openc910-1` MAE (ps) ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`A_2pt_mean`** | `5.7826 ± 0.1099` | `6.8858 ± 0.1441` | `0.7797 ± 0.0066` | `45.12% ± 1.62%` | `0.5710` | `9.0536` |
+| **`B_2pt_attn`** | `5.7602 ± 0.0165` | `6.8437 ± 0.0274` | `0.7837 ± 0.0003` | `44.64% ± 0.43%` | `0.5803` | `9.0105` |
+| **`C_9pt_mean`** | **`5.6839 ± 0.0655`** | `6.7625 ± 0.0880` | **`0.7861 ± 0.0019`** | `45.80% ± 0.49%` | `0.5844` | `8.8152` |
+| **`D_9pt_attn`**（完整版） | `5.6876 ± 0.0346` | **`6.7591 ± 0.0459`** | `0.7860 ± 0.0028` | **`46.07% ± 0.78%`** | **`0.5850`** | **`8.7905`** |
 
-   - **初步信号**：在最核心的大型未见核心 `openc910-1` 上，去掉 9 点几何与注意力后误差显著恶化 `+0.563 ps`、`LW-R²` 下降 `0.0667`、Top-1% 召回下降 `6.02 pp`。其余 `B_2pt_attn` / `C_9pt_mean` 与 `s43/s44` 完成后再补齐 3 种子正交归因表。
+   - **归因结论**：**9 点 L 形几何采样**是主精度来源（`Unseen-4 -0.076 ~ -0.099 ps`、`openc910-1 -0.220 ~ -0.238 ps`）；**空间交叉注意力**显著收敛跨种子方差（SD 缩窄约 `2×–6×`）并在 9 点几何上取得最高 `Top-1%`（`46.07%`）与最低 `openc910-1` MAE（`8.7905 ps`）。
 
-2. **`P2-A` 独立平衡重抽样补齐 · `draw_r1_n512_cld4688_s44`（训练已完，评估导出中）**
-   - 已落盘 3 个设计：`Vortex-small` **`4.3639 / 0.7695 / 45.69% / 0.5711 / 0.2065`**、`Vortex-large` **`2.5184 / 0.8069 / 53.28% / 0.6395 / 0.1238`**、`nvdla-small` **`4.9651 / 0.8208 / 52.64% / 0.7035 / 0.1564`**（`nvdla-large` 与 `openc910-1` 正在导出）。
+2. **`P0-B`：N14 全量 11 通道从零对照（`RawFull-11ch` & `ScratchCond-11ch` 1.39M 参数同构 `MultiScaleConditioner`，3 种子 × 全 5 家族）**
+   - 汇总 CSV：[`step6_11ch_controls_summary.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/step6_11ch_controls_summary.csv)
 
-3. **其余正在运行的 Step 6 队列**
+| 规模 | 方法（均含全部 11 通道） | `Unseen-4` MAE (ps) ↓ | `Unseen-3` MAE (ps) ↓ | `Unseen-4` R² ↑ | `nvdla-small` | `nvdla-large` | **`openc910-1`** |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`512`** | `RawFull-11ch` | `6.0064 ± 0.1350` | `7.1326 ± 0.1907` | `0.7742` | `5.1823` | `6.2115` | `10.0039` |
+| **`512`** | `ScratchCond-11ch` | `6.0385 ± 0.1842` | `7.1746 ± 0.2469` | `0.7698` | `5.2569` | `6.2397` | `10.0273` |
+| **`512`** | **冻结扩散 `CLD_4688`** | **`5.6876 ± 0.0346`** | **`6.7591 ± 0.0459`** | **`0.7860`** | **`5.1380`** | `6.3487` | **`8.7905`** |
+| **`1024`** | `RawFull-11ch` | `5.6041 ± 0.0595` | `6.6355 ± 0.0818` | `0.8007` | `4.8210` | `5.7237` | `9.3618` |
+| **`1024`** | `ScratchCond-11ch` | `5.6865 ± 0.0429` | `6.7645 ± 0.0539` | `0.7890` | `4.8205` | `5.8831` | `9.5901` |
+| **`1024`** | **冻结扩散 `CLD_4688`** | **`5.420`** | — | — | — | — | — |
+| **`5069`** | `RawFull-11ch` | `5.5675 ± 0.0376` | `6.6247 ± 0.0601` | `0.7982` | `4.7468` | `5.7028` | `9.4245` |
+| **`5069`** | `ScratchCond-11ch` | `5.5890 ± 0.0726` | `6.6692 ± 0.0788` | `0.7973` | `4.7672` | `5.7021` | `9.5385` |
+| **`5069`** | **冻结扩散 `CLD_4688`** | **`5.408 ± 0.155`** | — | — | — | — | **`~8.26`** |
 
-| 轨道 | 节点/卡 | 当前状态 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `P0` 9 点×Attn 2×2 消融（余 8 组） | `gpu04:0` | 运行中 | `B_2pt_attn s42` 训练中，已自动跳过 `nvdla-large` 防 OOM |
-| `P1` `OpenC910` 物理分桶（18 权重 × 105 版图） | `gpu03:1` | 运行中 | `nvdla-small` 35/35 已完（`324` 行），`nvdla-large` 进行中 |
-| `P0` 11 通道同输入对照（`RawFull-11ch` / `ScratchCond-11ch`） | `gpu03:1` | 排队中 | 自动接在 `P1` 分桶完成后执行 |
-| `P1` 多 FO4 灵敏度分析（12 权重） | `mu01` CPU | 运行中 | `nvdla-small` 已完，`nvdla-large` 进行中 |
-| `P2` 重抽样 / `SupCond_100ep` / `LDM_4688` 多种子 | `gpu03:0` | 运行中 | `draw_r1 n512 cld4688 s44` 尾部评估导出中 |
+   - **核心发现**：即便给足全量 11 通道与同构 1.39M 参数 CNN 从零训练到**满规模 `n=5,069`**（`Unseen-4 = 5.568 / 5.589 ps`、`openc910-1 = 9.425 / 9.539 ps`），依然**弱于仅用 `n=1,024`（~1/5 下游时序标注）的冻结扩散 `CLD_4688`（`5.420 ps`）**，且在最大未见核心 `openc910-1` 上落后超过 `1.1–1.3 ps`，直接排除了“增益仅来自 11 通道输入或编码器参数量”的替代解释。
+
+3. **`P1-A`：`openc910-1` 物理分桶诊断（`SupCond_4688` vs `CLD_4688`，18 权重 × 105 版图）**
+   - 汇总 CSV：[`p1_bucketing_summary.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/p1_bucketing_summary.csv) · 明细 [`p1_bucketing_per_seed.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/p1_bucketing_per_seed.csv)
+   - **`CLD_4688` 相对 `SupCond_4688` 的净误差下降高度集中在极难物理子集**（以下为 `Sup - CLD` 均值与加权贡献占比，3 档规模全部 **`3/3` 种子全胜**）：
+     - **长线 `>66.53 µm`（仅占 `19.5%` 弧）**：`n=512` `+3.916 ps`（贡献 **`96.9%`** 总增益）· `n=1024` `+2.850 ps`（**`98.9%`**）· `n=5069` `+2.034 ps`（**`94.3%`**）。
+     - **高拥塞 `≥0.75`（占 `54.7%` 弧）**：`n=512` `+1.382 ps`（**`95.8%`**）· `n=1024` `+1.014 ps`（**`98.5%`**）· `n=5069` `+0.760 ps`（**`98.6%`**）。
+     - **高扇出 `fo>16`（占 `37.5%` 弧）**：`n=512` `+1.523 ps`（**`72.5%`**）· `n=1024` `+0.952 ps`（**`63.5%`**）· `n=5069` `+0.827 ps`（**`73.7%`**）。
+     - **重尾延时 `>50 ps`（仅占 `20.3%` 弧）**：`n=512` `+4.124 ps`（**`106.3%`**）· `n=1024` `+3.135 ps`（**`113.3%`**）· `n=5069` `+2.265 ps`（**`109.4%`**），抵消中低延时段 `<0.2 ps` 的微弱波动。
+
+4. **`P1-B`：多 FO4 门延迟代理灵敏度（`fo4_scale ∈ {0.0, 0.5, 1.0, 2.0}`，`MACRO_UNSEEN3` 12 权重）**
+   - 汇总 CSV：[`p1_fo4_sensitivity_summary.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/p1_fo4_sensitivity_summary.csv)
+   - 在完全移除单元门延迟的**纯互连口径（`fo4_scale = 0.0`）**直至 `2.0×` 全区间内，模型排序与扩散空间增益保持完全不变：`Unified-V2 +Fast / +Gen`（3 种子均值）在 `fo4=0.0` 下仍达 **`arrMAE = 25.96 / 25.59 ps`, `R² = 0.7830 / 0.7896`, `Viol F1 = 0.3851 / 0.4040`**（vs `TimingGCN-none 31.84 ps / 0.6785 / 0.2590`）；随 `fo4_scale` 升至 `2.0`，`R²` 升至 `0.9024 / 0.9052`、`Viol F1` 升至 `0.6339 / 0.6418`，排名完全单调稳健。
+
+5. **`P2-A` & `P2-D`：独立重抽样补齐与上游 3 种子预训练对比（`14/14` 下游全 5 家族 + `5/5` 上游权重）**
+   - 汇总 CSV：[`p2_resamples_and_upseed_summary.csv`](../../reproduction/timing/phase5_unified/step6_iccad_closure/p2_resamples_and_upseed_summary.csv)
+   - **`P2-A`（`draw_r1 / draw_r2` `CLD_4688` `s44`）**：`draw_r1` `n=512 / 1024` 为 `Unseen-4 5.7524 / 5.4937 ps`；`draw_r2` `n=512 / 1024` 为 `Unseen-4 5.9357 / 5.5487 ps`，跨重采样稳健。
+   - **`P2-D`（3 独立上游种子 `up42/43/44`：`SupCond_100ep` vs `CLD_4688`, `dn=42`）**：
+     - **`n=512`**：`CLD_4688` **`Unseen-4 = 5.8448 ± 0.1055 ps` / `Unseen-3 = 6.9540 ± 0.1311 ps`**，稳定优于满 100-epoch 的 `SupCond_100ep`（**`5.9254 ± 0.0343` / `7.0487 ± 0.0371 ps`**，净领先 `-0.081 / -0.095 ps`）。
+     - **`n=1024`**：`CLD_4688` **`Unseen-4 = 5.5916 ± 0.1562 ps` / `Unseen-3 = 6.6731 ± 0.1969 ps`**，与 `SupCond_100ep`（**`5.6092 ± 0.0940` / `6.6604 ± 0.1180 ps`**）趋于打平（`Unseen-4` 略优、`Unseen-3` 略高 `+0.013 ps`），且扩散预训练的上游种子方差高于监督预训练——此边界须如实报告。
 
 ---
 
@@ -368,5 +390,5 @@
 ### 十一、已公开发布的开源代码、模型权重与特征仓库
 
 - **GitHub 代码与实验报告仓库**（已彻底清理上游 CLDRoute 源码与历史，仅保留自研 `src/timing/`、`docs/`、`reproduction/timing/` 并标注外部依赖）：[`wyx1012/AIPnR-DelayPrediction-added`](https://github.com/wyx1012/AIPnR-DelayPrediction-added)
-- **HuggingFace 模型权重仓库**（**280/280** 去重 `.pt` 权重全齐，总计 **`2.143 GiB`**，含 `pretrain/` 14 个 + `downstream/` 266 个 + `SHA256SUMS.txt` + `CHECKPOINT_INDEX.json`）：[`yongxiao1012/DiffTiming-checkpoints`](https://huggingface.co/yongxiao1012/DiffTiming-checkpoints)
+- **HuggingFace 模型权重仓库**（**326/326** 去重 `.pt` 权重全齐，总计 **`2.98 GiB`**，含 `pretrain/` 19 个 + `downstream/` 307 个 + `SHA256SUMS.txt` + `CHECKPOINT_INDEX.json`，远端共 330 个文件）：[`yongxiao1012/DiffTiming-checkpoints`](https://huggingface.co/yongxiao1012/DiffTiming-checkpoints)
 - **HuggingFace 衍生特征与划分表仓库**（**20** 个独立可解压 `.tar` 分卷，**`39,307`** 文件 / **`52.457 GiB`** + **`62`** 个解引用划分表，含 `cond_cache_4688`、`conditioner_10k`、`conditioner_n28`、`cong_labels_n14`、`paths_n14/n28` 与 `island_cong_data`）：[`yongxiao1012/DiffTiming-dataset`](https://huggingface.co/datasets/yongxiao1012/DiffTiming-dataset)

@@ -17,12 +17,12 @@
 **DiffTiming** studies whether 2D spatial representations pretrained for routability/congestion prediction can transfer to arc-level post-route interconnect delay prediction (`driver → sink`, 4-channel SDF: `early-rise`, `late-rise`, `early-fall`, `late-fall`) **without reverse diffusion at inference (`Zero-DDIM`)**.
 
 - **DDIM-free transfer interface (`src/timing/routing_context.py`, `src/timing/unified_timing.py`)**: A frozen CLDRoute `MultiScaleConditioner` maps input layout rasters to `c64 ∈ ℝ^{128×64×64}` in one forward pass (`3.18–3.72 ms` on RTX 4090, `<0.3%` of end-to-end latency). Ordered **9-point bilinear sampling** (driver, sink, two one-bend elbows, midpoint, and four net bounding-box probes) aligns raw rasters and `c64` maps to directed arcs without post-route Steiner trees, fused via endpoint-queried **`SpatialCrossAttnFusion`** (`V=K`, scale-wise `LayerNorm`, `d_a=48`).
-- **Pluggable across four GNN backbones (`src/timing/external_baselines.py`, `src/timing/hetero_dag_model.py`)**: `CircuitNet2GNN`, `TimingGCN`, `PreRoutGNN`, and our **`Unified-V2`** hybrid heterogeneous DAG model (multi-aggregator fusion, gated virtual global node, `WaveSweepV2`, NNLS Elmore `asinh` residual, and `detach()`-decoupled point/interval heads).
+- **Pluggable across four GNN backbones (`src/timing/external_baselines.py`, `src/timing/hetero_dag_model.py`)**: `CircuitNet2GNN`, `TimingGCN`, `PreRoutGNN`, and our **`DT-GNN`** hybrid heterogeneous DAG model (multi-aggregator fusion, gated virtual global node, `WaveSweep`, NNLS Elmore `asinh` residual, and `detach()`-decoupled point/interval heads; implemented as `DTGNNTimingModel = UnifiedV2TimingModel` in `src/timing/unified_timing.py` for checkpoint compatibility).
 - **Two operating modes**: **`DiffTiming-Fast` (`+cond_full`)** uses `{raw, c64}` deterministically with zero DDIM steps (default); **`Gen` (`+cond_gen`)** optionally appends pixel-wise mean/variance `[μ_gen, σ²_gen]` from `N=8` DDIM congestion samples.
 
 > **快速导航与完整报告**：
 > - 综合评审与路线图：[`p0_to_p2_comprehensive_experimental_review.md`](docs/timing_reports/p0_to_p2_comprehensive_experimental_review.md) · [`DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md`](docs/DELAY_PREDICTION_PROGRESS_AND_ROADMAP.md) · [`CLDRoute_延时预测扩展实施方案.md`](docs/CLDRoute_延时预测扩展实施方案.md) · [`difftiming_evidence_audit_and_roadmap.md`](docs/timing_reports/difftiming_evidence_audit_and_roadmap.md)（[`.html`](docs/timing_reports/difftiming_evidence_audit_and_roadmap.html)）
-> - 核心对比报告：[`Unified-V2 全量结果 (.md)`](docs/timing_reports/unified_v2_comparison_and_conclusions.md)（[`.html`](docs/timing_reports/unified_v2_comparison_and_conclusions.html) / [`.pdf`](docs/timing_reports/unified_v2_comparison_and_conclusions.pdf)）· [`Phase 5 Plan B (.md)`](docs/timing_reports/phase5_comparison_and_conclusions.md)（[`.html`](docs/timing_reports/phase5_comparison_and_conclusions.html) / [`.pdf`](docs/timing_reports/phase5_comparison_and_conclusions.pdf)）
+> - 核心对比报告：[`DT-GNN 全量结果 (.md)`](docs/timing_reports/unified_v2_comparison_and_conclusions.md)（[`.html`](docs/timing_reports/unified_v2_comparison_and_conclusions.html) / [`.pdf`](docs/timing_reports/unified_v2_comparison_and_conclusions.pdf)）· [`Phase 5 Plan B (.md)`](docs/timing_reports/phase5_comparison_and_conclusions.md)（[`.html`](docs/timing_reports/phase5_comparison_and_conclusions.html) / [`.pdf`](docs/timing_reports/phase5_comparison_and_conclusions.pdf)）
 > - 汇报材料：[`21 页汇报 PPT`](docs/timing_reports/CLDRoute_Phase5_汇报.pptx) · [`逐页详解 (.html)`](docs/timing_reports/CLDRoute_Phase5_V2_PPT每页详细讲解.html)
 > - 汇总 CSV/JSON：[`aggregated_v2/`](reproduction/timing/phase5_unified/aggregated_v2/) · [`step5_p0_closure/`](reproduction/timing/phase5_unified/step5_p0_closure/) · [`step6_iccad_closure/`](reproduction/timing/phase5_unified/step6_iccad_closure/)
 
@@ -44,14 +44,14 @@ Injecting frozen CLDRoute spatial conditioning (`Fast, CLD_10368`) improves `Uns
 | PreRoutGNN (`Fast, CLD_10368`) | 10,368 | 7.225 ± 0.190 | 0.7461 | 44.81% | 5.997 ± 0.147 | 0.7638 | 48.34% | 8.083 |
 | TimingGCN (`none`) | — | 7.930 ± 0.005 | 0.7016 | 28.98% | 6.604 ± 0.046 | 0.7239 | 36.33% | 5.803 |
 | TimingGCN (`Fast, CLD_10368`) | 10,368 | 6.711 ± 0.213 | 0.7741 | 44.40% | 5.607 ± 0.142 | 0.7853 | 48.25% | 0.404 |
-| **Unified-V2 (`none`)** | — | 7.328 ± 0.176 | 0.7428 | 36.14% | 6.112 ± 0.115 | 0.7611 | 41.64% | 0.179 |
-| Unified-V2 (`PlaceCNN-7ch`) | — | 7.309 ± 0.205 | 0.7450 | 38.96% | 6.082 ± 0.167 | 0.7631 | 43.73% | 1.384 |
-| Unified-V2 (`RawFull-11ch`) | — | 6.625 ± 0.060 | 0.7893 | 42.49% | 5.568 ± 0.038 | 0.7982 | 46.43% | **0.247** |
-| Unified-V2 (`ScratchCond-11ch`) | — | 6.669 ± 0.079 | 0.7884 | 45.68% | 5.589 ± 0.073 | 0.7973 | 49.21% | 1.031 |
-| Unified-V2 (`SupCond_4688`) | 4,688 | 6.461 ± 0.112 | 0.7929 | 46.44% | 5.421 ± 0.080 | 0.8013 | 49.84% | 0.852 |
-| Unified-V2 (`Fast, CLD_10368`) | 10,368 | 6.507 ± 0.250 | 0.7949 | **46.76%** | 5.457 ± 0.187 | 0.8025 | **50.10%** | 1.641 |
-| Unified-V2 (`Fast, CLD_4688`) | 4,688 | **6.445 ± 0.186** | 0.7921 | 44.51% | **5.408 ± 0.155** | 0.8007 | 48.32% | 2.101 |
-| Unified-V2 (`Gen, CLD_10368`) | 10,368 | 6.463 ± 0.084 | **0.7960** | 45.62% | 5.419 ± 0.069 | **0.8051** | 49.24% | 0.596 |
+| **DT-GNN (`none`)** | — | 7.328 ± 0.176 | 0.7428 | 36.14% | 6.112 ± 0.115 | 0.7611 | 41.64% | 0.179 |
+| DT-GNN (`PlaceCNN-7ch`) | — | 7.309 ± 0.205 | 0.7450 | 38.96% | 6.082 ± 0.167 | 0.7631 | 43.73% | 1.384 |
+| DT-GNN (`RawFull-11ch`) | — | 6.625 ± 0.060 | 0.7893 | 42.49% | 5.568 ± 0.038 | 0.7982 | 46.43% | **0.247** |
+| DT-GNN (`ScratchCond-11ch`) | — | 6.669 ± 0.079 | 0.7884 | 45.68% | 5.589 ± 0.073 | 0.7973 | 49.21% | 1.031 |
+| DT-GNN (`SupCond_4688`) | 4,688 | 6.461 ± 0.112 | 0.7929 | 46.44% | 5.421 ± 0.080 | 0.8013 | 49.84% | 0.852 |
+| DT-GNN (`Fast, CLD_10368`) | 10,368 | 6.507 ± 0.250 | 0.7949 | **46.76%** | 5.457 ± 0.187 | 0.8025 | **50.10%** | 1.641 |
+| DT-GNN (`Fast, CLD_4688`) | 4,688 | **6.445 ± 0.186** | 0.7921 | 44.51% | **5.408 ± 0.155** | 0.8007 | 48.32% | 2.101 |
+| DT-GNN (`Gen, CLD_10368`) | 10,368 | 6.463 ± 0.084 | **0.7960** | 45.62% | 5.419 ± 0.069 | **0.8051** | 49.24% | 0.596 |
 
 *(AZ bold excludes `none` and `A1`; `PlaceCNN-7ch` uses 7 placement channels; `RawFull-11ch` / `ScratchCond-11ch` are matched 11-channel from-scratch controls including GR/eGR.)*
 
@@ -61,11 +61,11 @@ Injecting frozen CLDRoute spatial conditioning (`Fast, CLD_10368`) improves `Uns
 
 | Backbone / Budget (ep) | SupCond Unseen-3 | CLD_4688 Unseen-3 | MAE Red. | Extended-4 (Sup → CLD) | U3 Seed Wins | NVDLA-s / NVDLA-l / OpenC910 Δ (ps) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Unified-V2, 256 (15 ep†) | 7.505 ± 0.255 | 7.103 ± 0.166 | +5.36% | 6.294 → 5.984 | 3/3 | +0.179 / +0.135 / +0.892 |
+| DT-GNN, 256 (15 ep†) | 7.505 ± 0.255 | 7.103 ± 0.166 | +5.36% | 6.294 → 5.984 | 3/3 | +0.179 / +0.135 / +0.892 |
 | TimingGCN, 256 (15 ep†) | 7.563 ± 0.156 | 7.241 ± 0.125 | +4.25% | 6.295 → 6.049 | 3/3 | — |
-| Unified-V2, 512 (12 ep) | 7.015 ± 0.177 | 6.759 ± 0.046 | +3.65% | 5.891 → 5.688 | 3/3 | +0.015 / −0.037 / +0.790 |
-| Unified-V2, 1,024 (12 ep) | 6.631 ± 0.113 | **6.438 ± 0.031** | +2.92% | 5.577 → 5.420 | 3/3 | +0.083 / −0.064 / +0.562 |
-| Unified-V2, 5,069 (12 ep) | 6.461 ± 0.112 | 6.445 ± 0.186 | +0.25% | 5.421 → 5.408 | 1/3 | −0.202 / −0.188 / +0.439 |
+| DT-GNN, 512 (12 ep) | 7.015 ± 0.177 | 6.759 ± 0.046 | +3.65% | 5.891 → 5.688 | 3/3 | +0.015 / −0.037 / +0.790 |
+| DT-GNN, 1,024 (12 ep) | 6.631 ± 0.113 | **6.438 ± 0.031** | +2.92% | 5.577 → 5.420 | 3/3 | +0.083 / −0.064 / +0.562 |
+| DT-GNN, 5,069 (12 ep) | 6.461 ± 0.112 | 6.445 ± 0.186 | +0.25% | 5.421 → 5.408 | 1/3 | −0.202 / −0.188 / +0.439 |
 
 *(†Legacy 15-ep 256-layout batch, distinct from the nested 12-ep curve. With the fixed upstream checkpoint, `CLD_4688` trained on `1,024` timing-labeled layouts reaches `6.438 ps` on `Unseen-3` — close to full `5,069` (`6.445 ps`) and below both full-data 11-channel scratch controls (`6.625` / `6.669 ps`). Low-label budgets count downstream timing labels only.)*
 
@@ -117,9 +117,9 @@ At downstream seed `42`, the `1,024`-layout `CLD_4688` mean across three upstrea
 | :--- | :---: | :---: | :---: |
 | PreRoutGNN (`Fast`) | 337K / 1.39M | **1,162.0** | 10.09 |
 | TimingGCN (`Fast`) | 332K / 1.39M | 1,212.9 | **9.25** |
-| Unified-V2 (`none`, separate run) | 512K / 0 | 2,218.9 | 12.59 |
-| Unified-V2 (`Fast`, Zero-DDIM) | 551K / 1.39M | 1,904.9 | 12.76 |
-| Unified-V2 (`Gen`, DDIM-100, additive est.) | 565K / 26.37M | 13,195.0 (`~6.9×`) | 12.77 |
+| DT-GNN (`none`, separate run) | 512K / 0 | 2,218.9 | 12.59 |
+| DT-GNN (`Fast`, Zero-DDIM) | 551K / 1.39M | 1,904.9 | 12.76 |
+| DT-GNN (`Gen`, DDIM-100, additive est.) | 565K / 26.37M | 13,195.0 (`~6.9×`) | 12.77 |
 
 **14nm FO4 endpoint arrival-time proxy (`Unseen-3`, 105 layouts; 95th-pct clock; not signoff STA):**
 
@@ -131,10 +131,10 @@ At downstream seed `42`, the `1,024`-layout `CLD_4688` mean across three upstrea
 | TimingGCN (`none`, s42) | 31.78 | 0.7831 | 0.399 | 53.9 |
 | TimingGCN (`Fast`, s42) | 28.18 (−11.3%) | 0.8388 | 0.467 | **35.9** |
 | TimingGCN (`Gen`, s42) | 27.15 | 0.8485 | 0.478 | 36.6 |
-| Unified-V2 (`Fast`, 3 seeds) | 25.92 ± 0.81 | 0.8551 | 0.518 | 39.3 |
-| Unified-V2 (`Gen`, 3 seeds) | **25.55 ± 0.09** | **0.8594** | **0.531** | 38.8 |
+| DT-GNN (`Fast`, 3 seeds) | 25.92 ± 0.81 | 0.8551 | 0.518 | 39.3 |
+| DT-GNN (`Gen`, 3 seeds) | **25.55 ± 0.09** | **0.8594** | **0.531** | 38.8 |
 
-Across `fo4_scale ∈ {0.0, 0.5, 1.0, 2.0}`, `Fast` improved all four endpoint metrics over `none` on both external backbones (minimum reductions / gains — **TimingGCN**: `≥3.59 ps` MAE, `≥13.1 ps` Regret@5%, `+0.0386` $R^2$, `+0.059` Viol F1; **PreRoutGNN**: `≥4.54 ps` MAE, `≥13.0 ps` Regret@5%, `+0.0412` $R^2$, `+0.100` Viol F1). Across the four FO4 scales, the best arrival-time MAE, $R^2$, and violation F1 came from the `Unified-V2` family, while `TimingGCN (Fast)` led on Regret@5%.
+Across `fo4_scale ∈ {0.0, 0.5, 1.0, 2.0}`, `Fast` improved all four endpoint metrics over `none` on both external backbones (minimum reductions / gains — **TimingGCN**: `≥3.59 ps` MAE, `≥13.1 ps` Regret@5%, `+0.0386` $R^2$, `+0.059` Viol F1; **PreRoutGNN**: `≥4.54 ps` MAE, `≥13.0 ps` Regret@5%, `+0.0412` $R^2$, `+0.100` Viol F1). Across the four FO4 scales, the best arrival-time MAE, $R^2$, and violation F1 came from the `DT-GNN` family, while `TimingGCN (Fast)` led on Regret@5%.
 
 ---
 
@@ -152,7 +152,7 @@ Across `fo4_scale ∈ {0.0, 0.5, 1.0, 2.0}`, `Fast` improved all four endpoint m
 
 This standalone **DiffTiming** repository contains **no** upstream CLDRoute source code, figures (`assets/`), or unrelated DRC/baseline scripts.
 
-- **`src/timing/`**: Core pipeline (`build_manifest.py`, `dataset.py`, `stages.py`, `layout_cache.py`, `routing_context.py`, `model.py`), `Unified-V1`/`V2` (`hetero_dag_model.py`, `unified_timing.py`), external adapters (`external_baselines.py`), Phase 3/4/5 scripts (`ablation_models.py`, `ablation_engine.py`, `phase4_{closure,risk_map,uncertainty}.py`, `path_cqr.py`), and the **5 sanitized Step 6 ICCAD closure scripts**:
+- **`src/timing/`**: Core pipeline (`build_manifest.py`, `dataset.py`, `stages.py`, `layout_cache.py`, `routing_context.py`, `model.py`), `DT-GNN` / legacy `Unified-V1` (`hetero_dag_model.py`, `unified_timing.py`), external adapters (`external_baselines.py`), Phase 3/4/5 scripts (`ablation_models.py`, `ablation_engine.py`, `phase4_{closure,risk_map,uncertainty}.py`, `path_cqr.py`), and the **5 sanitized Step 6 ICCAD closure scripts**:
   - `run_step6_p0_2x2_spatial_ablation.py` — `2×2` probe × attention ablation (`N14-512`, `CLD_4688`)
   - `run_step6_p0_11ch_controls.py` — matched 11-channel `RawFull-11ch` & `ScratchCond-11ch` controls
   - `run_step6_p1_openc910_bucketing.py` — cross-design long-wire / congestion / heavy-tail post-hoc bucketing
@@ -199,7 +199,7 @@ export DIFFTIMING_PYTHON="$(which python)"
 4. **Phase 3 Boundary Ablations (4 tracks)** — 去 `GR/eGR` 剥离、Group A 扇出限幅（`max_fanout=324`）、早期 STA `d_place` + `asinh` 残差、`5,069` 长训 `--clamp-fanout/+geom` 修复。详见 [`phase3_boundary_ablation_report.md`](docs/timing_reports/phase3_boundary_ablation_report.md)。
 5. **Phase 4 Extensions (§8.1 Endpoint / §8.2 Risk Map / §8.3 Quantile CQR)** — 拓扑 Endpoint WNS/TNS（[`phase4_closure.py`](src/timing/phase4_closure.py)）、`5,253` 张 `256×256` P95 风险图与 `TimingControlNet`（[`phase4_risk_map.py`](src/timing/phase4_risk_map.py)）、分位数不确定性与 Split CQR（[`phase4_uncertainty.py`](src/timing/phase4_uncertainty.py)）。详见 [`phase4_extensions_report.md`](docs/timing_reports/phase4_extensions_report.md)。
 6. **Phase 5 Plan B (`Unified-V1` + 外部 SOTA 正交矩阵 + `Path-CQR`)** — 统一异构主干、CircuitNet `80/20`、N28 `753 DEF-place` 与分跳路径级 CQR（[`path_cqr.py`](src/timing/path_cqr.py)）。详见 [`phase5_unified_plan_b_report.md`](docs/timing_reports/phase5_unified_plan_b_report.md)、[`phase5_comparison_and_conclusions.md`](docs/timing_reports/phase5_comparison_and_conclusions.md)、[`reproduction/timing/phase5_unified/aggregated/`](reproduction/timing/phase5_unified/aggregated/)。
-7. **Unified-V2 (Hybrid Hetero-DAG + `detach()` 双头解耦 + Full-`5,069`)** — `CircuitNet 80/20` 达 `MAE 4.636 ps / Top-1% 59.62%`，N14 All-5 宏均 `5.075 ps / R² 0.8046 / Top-1% 50.03%`。详见 [`unified_v2_comparison_and_conclusions.md`](docs/timing_reports/unified_v2_comparison_and_conclusions.md)、[`reproduction/timing/phase5_unified/aggregated_v2/`](reproduction/timing/phase5_unified/aggregated_v2/)。
+7. **DT-GNN (Hybrid Hetero-DAG + `detach()` 双头解耦 + Full-`5,069`)** — `CircuitNet 80/20` 达 `MAE 4.636 ps / Top-1% 59.62%`，N14 All-5 宏均 `5.075 ps / R² 0.8046 / Top-1% 50.03%`。详见 [`unified_v2_comparison_and_conclusions.md`](docs/timing_reports/unified_v2_comparison_and_conclusions.md)、[`reproduction/timing/phase5_unified/aggregated_v2/`](reproduction/timing/phase5_unified/aggregated_v2/)。
 8. **Step 5 P0/P1 Multi-Seed Closure (`2026-12-26`)** — 等量 `4,688` 预训练对照、四架构 `Full-5069` 3-seed 全闭环、`P2-1` 嵌套曲线与 N28 双严格 3 折孤岛（`45/45`）。详见 [`step5_p0_closure/`](reproduction/timing/phase5_unified/step5_p0_closure/) 与 [`p0_to_p2_comprehensive_experimental_review.md`](docs/timing_reports/p0_to_p2_comprehensive_experimental_review.md)。
 9. **Step 6 ICCAD Closure (`2026-12-28`, 100% Complete)** — `2×2` 空间接口消融、11 通道从零对照、`OpenC910` 物理分桶、多 FO4 端点灵敏度、`draw_r1/r2` 重采样与 `100 ep` 3 上游种子审计。汇总 CSV 见 [`step6_iccad_closure/`](reproduction/timing/phase5_unified/step6_iccad_closure/)，对应运行脚本已全部同步至 `src/timing/run_step6_*.py`。
 

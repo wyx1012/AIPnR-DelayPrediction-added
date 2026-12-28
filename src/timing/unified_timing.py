@@ -1206,3 +1206,6 @@ if __name__ == "__main__":
     args = build_parser().parse_args()
     setup(args.seed, "cuda:0" if torch.cuda.is_available() else "cpu")
     train_and_eval(args)
+
+# Paper display-name alias (preserves UnifiedV2TimingModel for checkpoint compatibility).
+DTGNNTimingModel = UnifiedV2TimingModel

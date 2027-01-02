@@ -121,20 +121,21 @@ At downstream seed `42`, the `1,024`-layout `CLD_4688` mean across three upstrea
 | DT-GNN (`Fast`, Zero-DDIM) | 551K / 1.39M | 1,904.9 | 12.76 |
 | DT-GNN (`Gen`, DDIM-100, additive est.) | 565K / 26.37M | 13,195.0 (`~6.9×`) | 12.77 |
 
-**14nm FO4 endpoint arrival-time proxy (`Unseen-3`, 105 layouts; 95th-pct clock; not signoff STA):**
+**14nm FO4 endpoint arrival-time proxy (`Unseen-3`, 105 layouts; 95th-pct clock; not signoff STA; 3-seed bold):**
 
 | Model / Mode | Arr MAE (ps) ↓ | $R^2$ ↑ | Viol F1 ↑ | Regret@5% (ps) ↓ |
 | :--- | :---: | :---: | :---: | :---: |
-| CircuitNet2GNN (`none`, s42) | 31.30 | 0.7909 | 0.377 | 53.9 |
-| PreRoutGNN (`none`, s42) | 33.07 | 0.7720 | 0.337 | 55.5 |
-| PreRoutGNN (`Fast`, s42) | 28.51 (−13.8%) | 0.8327 | 0.456 | 39.7 |
-| TimingGCN (`none`, s42) | 31.78 | 0.7831 | 0.399 | 53.9 |
-| TimingGCN (`Fast`, s42) | 28.18 (−11.3%) | 0.8388 | 0.467 | **35.9** |
-| TimingGCN (`Gen`, s42) | 27.15 | 0.8485 | 0.478 | 36.6 |
+| CircuitNet2GNN (`none`, 3 seeds) | 31.26 ± 0.06 | 0.7912 | 0.365 | 53.9 |
+| CircuitNet2GNN (`Fast`, 3 seeds) | 30.67 ± 1.14 (−1.9%) | 0.8133 | 0.352 | 39.7 |
+| PreRoutGNN (`none`, 3 seeds) | 32.03 ± 1.32 | 0.7845 | 0.323 | 53.6 |
+| PreRoutGNN (`Fast`, 3 seeds) | 28.96 ± 1.38 (−9.6%) | 0.8294 | 0.436 | 39.0 |
+| TimingGCN (`none`, 3 seeds) | 31.38 ± 1.21 | 0.7901 | 0.401 | 52.2 |
+| TimingGCN (`Fast`, 3 seeds) | 28.39 ± 1.16 (−9.5%) | 0.8352 | 0.454 | **37.0** |
+| TimingGCN (`Gen`, s42 ref) | 27.15 | 0.8485 | 0.478 | 36.6 |
 | DT-GNN (`Fast`, 3 seeds) | 25.92 ± 0.81 | 0.8551 | 0.518 | 39.3 |
 | DT-GNN (`Gen`, 3 seeds) | **25.55 ± 0.09** | **0.8594** | **0.531** | 38.8 |
 
-Across `fo4_scale ∈ {0.0, 0.5, 1.0, 2.0}`, `Fast` improved all four endpoint metrics over `none` on both external backbones (minimum reductions / gains — **TimingGCN**: `≥3.59 ps` MAE, `≥13.1 ps` Regret@5%, `+0.0386` $R^2$, `+0.059` Viol F1; **PreRoutGNN**: `≥4.54 ps` MAE, `≥13.0 ps` Regret@5%, `+0.0412` $R^2$, `+0.100` Viol F1). Across the four FO4 scales, the best arrival-time MAE, $R^2$, and violation F1 came from the `DT-GNN` family, while `TimingGCN (Fast)` led on Regret@5%.
+Across `fo4_scale ∈ {0.0, 0.5, 1.0, 2.0}` (3-seed means `42/43/44`), `Fast` improved all four endpoint metrics over `none` on both **TimingGCN** (`≥2.99 ps` MAE, `≥12.1 ps` Regret@5%, `+0.0314` $R^2$, `+0.049` Viol F1) and **PreRoutGNN** (`≥3.05 ps` MAE, `≥12.1 ps` Regret@5%, `+0.0305` $R^2$, `+0.092` Viol F1); on **CircuitNet2GNN**, `Fast` improved MAE (`≥0.59 ps`), Regret@5% (`≥11.0 ps`), and $R^2$ (`≥+0.0162`) across all four scales while Viol F1 shifted `−0.001` to `−0.016`. Across all four FO4 scales, `DT-GNN (Gen)` led on arrival-time MAE, $R^2$, and violation F1, while `TimingGCN (Fast)` led on Regret@5% among 3-seed arms.
 
 ---
 
